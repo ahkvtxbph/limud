@@ -124,7 +124,7 @@ def leaf_text(U, ref, opts=None, version=None):
     d = get_json('https://www.sefaria.org/api/v3/texts/' + urllib.parse.quote(ref) + '?version=' + urllib.parse.quote(q)) or {}
     v = (d.get('versions') or [None])[0]
     time.sleep(0.25)
-    segs = flatten(v.get('text')) if v else []
+    segs = [U.safe_html(x) for x in flatten(v.get('text'))] if v else []   # stored HTML: allowlist only
     m = {'versionTitle': v.get('versionTitle'), 'license': v.get('license')} if v else None
     if m and m['versionTitle'] in (opts.get('licenses') or {}): m['license'] = opts['licenses'][m['versionTitle']]
     if version is None and (not m or not segs or not license_ok(m['license'])):

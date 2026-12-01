@@ -663,6 +663,7 @@ def update(U):
             return
         pages[prayer], revs[prayer] = html, rev
     data = tidy(convert(pages))
+    for l in data['leaves']: l['s'] = [U.safe_html(x) for x in l['s']]   # stored HTML: allowlist only
     old = U.read_json('src-siddur-baladi.json')
     # sanity: every prayer is there, and nothing big disappeared
     have = {l['p'].split(',')[0] for l in data['leaves']}
