@@ -96,6 +96,46 @@ def flat(n, out=None):
         out.append(n)
     return out
 
+# ---------------------------------------------------------------- safe HTML
+# Texts from Sefaria / Wikisource are shown with innerHTML, so before they are stored only plain
+# formatting is kept: an allowlist of tags and attributes. Anything else (scripts, event handlers,
+# links, frames, images…) is dropped; the text inside unknown tags stays.
+SAFE_TAGS = {'b', 'i', 'u', 'em', 'strong', 'small', 'big', 'br', 'span', 'sup', 'sub', 'p', 'div',
+             'h2', 'h3', 'h4', 'dl', 'dt', 'dd', 'ul', 'ol', 'li', 'table', 'tbody', 'tr', 'td', 'th'}
+DROP_WITH_CONTENT = {'script', 'style', 'iframe', 'object', 'embed', 'noscript', 'template', 'svg', 'math', 'textarea', 'select'}
+SAFE_ATTRS = {'class', 'id', 'lang', 'dir', 'data-w', 'data-n', 'style'}
+_TAG = re.compile(r'<(/?)([a-zA-Z][a-zA-Z0-9]*)((?:\s+[^\s=/>]+(?:\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s"\'>]+))?)*)\s*(/?)>')
+_ATTR = re.compile(r'([^\s=/>]+)(?:\s*=\s*("[^"]*"|\'[^\']*\'|[^\s"\'>]+))?')
+_SAFE_STYLE = re.compile(r'^[\w\s\-:;.,%#()\'"]*$')
+
+def _attr_ok(name, val):
+    if name not in SAFE_ATTRS: return False
+    if name == 'style':      # font sizes and families only — no url(), expression(), @import, escapes
+        v = val.lower()
+        return bool(_SAFE_STYLE.match(val)) and not any(x in v for x in ('url', 'expression', 'import', 'javascript', '\\', 'behavior'))
+    return True
+
+def safe_html(s):
+    """Allowlist sanitizer; text that is already safe comes back unchanged (character for character)."""
+    if not isinstance(s, str) or '<' not in s: return s
+    s = re.sub(r'<!--.*?(-->|$)', '', s, flags=re.S)
+    for t in DROP_WITH_CONTENT:
+        s = re.sub(rf'<{t}\b.*?(</{t}\s*>|$)', '', s, flags=re.S | re.I)
+    out, pos = [], 0
+    for m in _TAG.finditer(s):
+        out.append(s[pos:m.start()].replace('<', '&lt;'))
+        pos = m.end()
+        close, tag, attrs, selfclose = m.group(1), m.group(2).lower(), m.group(3), m.group(4)
+        if tag not in SAFE_TAGS: continue
+        pairs = [(a.group(1).lower(), a.group(2)) for a in _ATTR.finditer(attrs)]
+        if close: out.append(f'</{m.group(2)}>' if not attrs.strip() else f'</{tag}>'); continue
+        if all(_attr_ok(n, (v or '').strip('"\'')) for n, v in pairs):
+            out.append(m.group(0)); continue                          # nothing to remove: keep as is
+        kept = ''.join(f' {n}={v}' if v is not None else f' {n}' for n, v in pairs if _attr_ok(n, (v or '').strip('"\'')))
+        out.append(f'<{tag}{kept}{" /" if selfclose else ""}>')
+    out.append(s[pos:].replace('<', '&lt;'))
+    return ''.join(out)
+
 def dumps(obj):
     # one item per line, so a change shows up in GitHub as a change of just that line
     s = json.dumps(obj, ensure_ascii=False, indent=0, separators=(',', ':'))
@@ -367,6 +407,7 @@ def update_baladi():
     d = http_json(url)
     html = (((d.get('parse') or {}).get('text') or {}).get('*')) or ''
     html = re.sub(r'<!--.*?-->', '', html, flags=re.S).strip()   # Wikipedia's server notes change on every request
+    html = safe_html(html)
     if len(html) < 2000:
         problems.append('**ברכת המזון — תימן (בלדי)**: התקבל טקסט קצר מדי מוויקיטקסט — הקובץ לא עודכן.')
         return
