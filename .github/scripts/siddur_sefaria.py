@@ -14,7 +14,11 @@ reads the same text, just from the site. Used by update_sources.py once a week (
 import json, os, re, time, urllib.parse
 
 BOOKS = [   # key (as in siddur.js), Sefaria title, Hebrew name, options
-    ('sefard', 'Siddur Sefard', 'סידור נוסח ספרד', {}),
+    # Sefaria's main edition (Torat Emet) is CC-BY-NC since 12/2026: the Metsudah siddur (CC-BY) where it has the
+    # piece, otherwise the same piece from free sources (SEFARD_SUBS); the rest (not shown by the site) is left out
+    ('sefard', 'Siddur Sefard', 'סידור נוסח ספרד', {'prefer': ['The Metsudah siddur, 1981'], 'omit_unfree': True,
+        'omit': ['Siddur Sefard, Upon Arising, Introductory Prayers'],   # on Wikisource only without vowel points
+        'substitute': 'SEFARD_SUBS'}),
     ('edot', 'Siddur Edot HaMizrach', 'סידור עדות המזרח', {}),
     # Sefaria's main Hebrew edition (Torat Emet) has no stated licence: the Metsudah siddur (CC-BY) instead
     ('ashkenaz', 'Siddur Ashkenaz', 'סידור נוסח אשכנז', {'prefer': [
@@ -30,13 +34,109 @@ BOOKS = [   # key (as in siddur.js), Sefaria title, Hebrew name, options
             # Sefaria's only editions of these two have no free licence (Siddur Veshinantam: none stated;
             # Torat Emet: CC-BY-NC since 12/2026) — the same sections of Siddur Ashkenaz on Hebrew Wikisource (CC-BY-SA)
             "Siddur Ashkenaz, Weekday, Maariv, Additions for Motza'ei Shabbat, Veyiten Lekha":
-                {'wikisource': ('סידור/נוסח אשכנז/שבת/ערבית למוצאי שבת', 'ויתן_לך')},
+                {'parts': [('ws', 'סידור/נוסח אשכנז/שבת/ערבית למוצאי שבת', 'ויתן_לך', {'deep': False})]},
             'Siddur Ashkenaz, Shabbat, Kabbalat Shabbat, Bameh Madlikin':
-                {'wikisource': ('סידור/נוסח אשכנז/שבת/קבלת שבת', 'במה_מדליקין')},
+                {'parts': [('ws', 'סידור/נוסח אשכנז/שבת/קבלת שבת', 'במה_מדליקין', {'deep': False})]},
         }}),
     # Sefaria's edition is the Hebrew Wikisource text (סידור תורה אור) — Wikisource is CC-BY-SA
     ('chabad', 'Weekday Siddur Chabad', 'סידור נוסח חב״ד', {'licenses': {'Wikisource': 'CC-BY-SA'}}),
 ]
+# ---------------------------------------------------------------- Siddur Sefard: free sources for the pieces
+# whose only Sefaria edition is Torat Emet (CC-BY-NC). WS = Siddur Nusach Sefard on Hebrew Wikisource.
+WS_SEF = 'סידור/נוסח ספרד/'
+WS_ALL = WS_SEF + 'תפילות כל השנה'          # the whole weekday/festival order on one page
+WS_WEEK = WS_SEF + 'חול/שחרית'
+CHABAD = {'licenses': {'Wikisource': 'CC-BY-SA'}}   # Siddur Torah Or (Wikisource) via Sefaria, as the Chabad siddur
+KETER_FROM = r'^\s*כשהש.ץ חוזר'                      # the Kedusha "Keter" of Musaf: identical in Nusach Ari
+NO_YAALEH = (r'יעלה ויב', r'^\s*ותחזינה')            # Musaf: no Ya'aleh VeYavo
+# the day labels of Wikisource's festival Musaf, in the words siddur.js understands (sdClassify)
+REGALIM_LABELS = [
+    (r'<small>ביו"ט ראשון \(ושני\) של פסח:</small>', '<small>ביום טוב ראשון של פסח:</small>'),
+    (r'<small>בשאר ימי פסח:</small>', '<small>בחול המועד פסח ובשביעי של פסח:</small>'),
+    (r'<small>ביו"ט של סוכות:</small>', '<small>ביום טוב של סוכות:</small>'),
+    (r'<small>בט"ז בתשרי \(בא"י\):</small>', '<small>ליום א׳ דחול המועד סוכות:</small>'),
+    (r'<small>בי"ז בתשרי:</small>', '<small>ליום ב׳ דחול המועד סוכות:</small>'),
+    (r'<small>בי"ח בתשרי:</small>', '<small>ליום ג׳ דחול המועד סוכות:</small>'),
+    (r'<small>בי"ט בתשרי:</small>', '<small>ליום ד׳ דחול המועד סוכות:</small>'),
+    (r"<small>בכ' בתשרי:</small>", '<small>ליום ה׳ דחול המועד סוכות:</small>'),
+    (r'<small>בהושענא רבה:</small>', '<small>להושענא רבה (חול המועד סוכות):</small>'),
+]
+def _amidah_frame(middle, keter_leaf):
+    """A Musaf Amidah: the weekday blessings of Nusach Sefard around a middle blessing; the Kedusha
+    "Keter" (said only in the repetition) from the Chabad siddur, where Wikisource's Sefard pages lack it."""
+    return [
+        ('label', '<small>כִּי שֵׁם יְהֹוָה אֶקְרָא הָבוּ גֹדֶל לֵאלֹהֵינוּ</small>'),
+        ('ws', WS_ALL, 'אבות', {'drop': r'^\s*במנחה'}),
+        ('ws', WS_ALL, 'גבורות'),
+        ('leaf', keter_leaf, 'Wikisource', dict(CHABAD, **{'from': KETER_FROM, 'to': r'^\s*אתה קדוש'})),
+        ('ws', WS_ALL, 'קדושת_השם', {'from': r'^\s*אתה קדוש'}),
+    ] + middle + [
+        ('ws', WS_ALL, 'עבודה', {'skip': NO_YAALEH}),
+        ('ws', WS_ALL, 'הודאה'),
+        ('ws', WS_ALL, 'ברכת_כהנים'),
+        ('ws', WS_ALL, 'שלום'),
+        ('ws', WS_ALL, 'אלוהי_נצור'),
+    ]
+
+SEFARD_SUBS = {
+    'Siddur Sefard, Additional Prayers , Supplications After Prayers':
+        {'parts': [('ws', WS_SEF + 'הוספות לאחר התפילה', 'תפילה_לאחר_התפילה')]},
+    'Siddur Sefard, Additional Prayers , Chapter of Song':
+        {'parts': [('label', '<small>הקדמה</small>'), ('ws', 'פרק שירה הקדמה', None)]
+                + [x for t in 'אבגדהו' for x in (('label', f'<small>פרק {t}</small>'), ('ws', 'פרק שירה ' + t, None, {'drop': r'^\s*ראו גם|בקשה לאחר קריאת'}))]},
+    'Siddur Sefard, Weekday Mincha, Torah Reading for Fast Day':
+        {'parts': [('label', '<small>בתענית ציבור מוציאים ספר תורה וקוראים "ויחל" (שמות לב, יא–יד; לד, א–י):</small>'),
+                   ('tanakh', 'Exodus 32:11-14'), ('tanakh', 'Exodus 34:1-10'),
+                   ('label', '<small>ומפטירים "דרשו" (ישעיהו נה, ו – נו, ח):</small>'),
+                   ('tanakh', 'Isaiah 55:6-56:8')]},
+    'Siddur Sefard, Kiddush Levanah':
+        {'parts': [('ws', WS_SEF + 'קידוש לבנה', None)]},
+    'Siddur Sefard, Shaking Lulav':
+        {'parts': [('leaf', 'Weekday Siddur Chabad, Lulav', 'Wikisource', CHABAD)]},
+    'Siddur Sefard, Rosh Chodesh, Hallel':
+        {'parts': [('ws', WS_SEF + 'שחרית לחג השבועות', 'הלל_שלם')]},
+    'Siddur Sefard, Rosh Chodesh, Song of the Day':
+        {'parts': [('leaf', 'Siddur Sefard, Weekday Shacharit, Song of the Day', 'The Metsudah siddur, 1981')]},
+    'Siddur Sefard, Rosh Chodesh, Barchi Nafshi':
+        {'parts': [('leaf', 'Siddur Sefard, Weekday Shacharit, Barchi Nafshi', 'The Metsudah siddur, 1981')]},
+    'Siddur Sefard, Rosh Chodesh, Torah Reading':
+        {'parts': [('leaf', 'Siddur Sefard, Weekday Shacharit, Torah Reading', 'The Metsudah siddur, 1981',
+                    {'from': r'^\s*כשפותחין', 'to': r'^\s*בעת הגבהת'}),
+                   ('label', '<small>קריאה לראש חודש (במדבר כח, א–טו) — ארבעה עולים:</small>'),
+                   ('tanakh', 'Numbers 28:1-15'),
+                   ('leaf', 'Siddur Sefard, Weekday Shacharit, Torah Reading', 'The Metsudah siddur, 1981',
+                    {'from': r'^\s*בעת הגבהת', 'to': r'^\s*בשני וחמישי'})]},
+    "Siddur Sefard, Rosh Chodesh, Ashrei Uva L'Tziyon":
+        {'parts': [('ws', WS_WEEK, 'אשרי_2'), ('ws', WS_WEEK, 'קדושה_דסידרא')]},
+    'Siddur Sefard, Rosh Chodesh, Returning Sefer Torah':
+        {'parts': [('ws', WS_WEEK, 'הכנסת_ספר_התורה', {'from': r'יהללו את שם', 'to': r'מזמור לדוד'}),
+                   ('ws', WS_WEEK, 'הכנסת_ספר_התורה', {'from': r'לדוד מזמור', 'sub': [(r'^<small>בחול:</small>(<br>)?', '')]})]},
+    'Siddur Sefard, Rosh Chodesh, Mussaf':
+        {'parts': _amidah_frame([('ws', WS_ALL, 'מוסף_ראש_חודש')], 'Weekday Siddur Chabad, Rosh Chodesh')},
+    'Siddur Sefard, Holidays, Yom Tov Musaf Amidah':
+        # shown on Chol HaMoed only (siddur.js): the Yom Tov days' verses are left out
+        {'parts': _amidah_frame([('ws', WS_ALL, 'מוסף_של_שלוש_רגלים', {'split': True, 'sub': REGALIM_LABELS,
+                                   'drop': r'^\s*(ביום טוב|בשבועות|בשמיני עצרת|בחול המועד סוכות \(בחו)'})],
+                                'Weekday Siddur Chabad, Musaf for Festivals')},
+    # no free Sefard text of the hoshanot: Ashkenaz (Eastern) on Wikisource — the same piyyutim, a slightly longer order
+    'Siddur Sefard, Sukkot, Order of Hoshanot':
+        {'parts': [('label', '<small>ההושענות לפי נוסח אשכנז מוויקיטקסט — בנוסח ספרד יש שינויים קלים.</small>')]},
+    'Siddur Sefard, Sukkot, First Day & Chol HaMoed':
+        {'parts': [x for a, name in (('ליום_ראשון_של_סוכות', 'למען אמתך'), ('ליום_שני_של_סוכות', 'אבן שתיה'),
+                                     ('ליום_שלישי_של_סוכות', 'אערוך שועי'), ('ליום_רביעי_של_סוכות', 'אום אני חומה'),
+                                     ('ליום_חמישי_של_סוכות', 'אל למושעות'), ('ליום_שישי_של_סוכות', 'אדון המושיע'),
+                                     ('הושענות_לשבת', 'אום נצורה'), ('כל_יום', 'בכל יום'))
+                   for x in (('label', f'<small>{name}</small>'), ('ws', 'הושענות/נוסח אשכנז (מזרחי)', a))]},
+    'Siddur Sefard, Sukkot, Hoshana Rabba':
+        {'parts': [('ws', 'הושענות/נוסח אשכנז (מזרחי)', 'הושענות_להושענא_רבה')]},
+    "Siddur Sefard, Fast Days, Selichot for Asara B'Tevet":
+        {'parts': [('ws', WS_SEF + 'סליחות לעשרה בטבת', None)]},
+    'Siddur Sefard, Fast Days, Selichot for Taanit Esther':
+        {'parts': [('ws', WS_SEF + 'סליחות לתענית אסתר', None)]},
+    'Siddur Sefard, Fast Days, Selichot for 17 Tamuz':
+        {'parts': [('ws', WS_SEF + 'סליחות לשבעה עשר בתמוז', None)]},
+}
+
 OK_LICENSES = ('public domain', 'cc0', 'cc-by', 'cc-by-sa')
 CHUNK_BYTES = 1_100_000
 
@@ -114,48 +214,75 @@ def ten_commandments(verses):
     short = [x.strip() + ('׃' if not x.strip().endswith('׃') else '') for x in v[11].split('׃') if x.strip()]
     return [v[0], ' '.join(v[1:5]), v[5], ' '.join(v[6:10]), v[10]] + short + [v[12]]
 
-_WS_PAGES = {}
-def wikisource_section(U, page, anchor):
-    """One section of a Hebrew Wikisource page (from the heading with this id to the next heading of any
-    level), as segments of plain siddur HTML: the text with <b>/<small>/<br>; instruction boxes and
-    variant labels as <small>; verse references and source links left out. [] when not found."""
-    if page not in _WS_PAGES:
-        d = U.http_json('https://he.wikisource.org/w/api.php?action=parse&page=' + urllib.parse.quote(page)
-                        + '&prop=text&disableeditsection=1&format=json')
-        _WS_PAGES[page] = (((d.get('parse') or {}).get('text') or {}).get('*')) or ''
-        time.sleep(0.5)
-    h = _WS_PAGES[page]
-    i = h.find(f'id="{anchor}"')
-    if i < 0: return []
-    i = h.find('</div>', h.find('</h', i)) + 6                         # after the heading's wrapper
-    j = h.find('<div class="mw-heading', i)
-    sec = h[i:j if j > 0 else len(h)]
-    sec = re.sub(r'<!--.*?-->|<link[^>]*>', '', sec, flags=re.S)
-    sec = re.sub(r'<sup[^>]*class="reference"[^>]*>.*?</sup>', '', sec, flags=re.S)             # footnote marks
-    sec = re.sub(r'<span class="psuq\d*"[^>]*>(.*?)</span>', r'\1', sec, flags=re.S)          # quoted words
-    sec = re.sub(r'<span style="color:\s*Gray;?">\s*<sup>.*?</sup>\s*</span>', '', sec, flags=re.S | re.I)   # (verse refs)
-    sec = re.sub(r'<small>\s*<font color="green">.*?</font>\s*</small>\s*(<br\s*/?>)?', '', sec, flags=re.S | re.I)  # source line
-    sec = re.sub(r'<span style="font-family:\s*narkisim;?">(.*?)</span>', r'<small>\1</small>', sec, flags=re.S)  # instructions
-    sec = re.sub(r'<div style="background:\s*#F3F6FB[^"]*">(.*?)</div>', r'<p><small>\1</small></p>', sec, flags=re.S | re.I)
-    sec = re.sub(r'<span style="font-size:\s*83%;?">(.*?)</span>', r'<small>\1</small>', sec, flags=re.S)  # mishnah numbers
-    out = []
-    for block in re.split(r'</?(?:p|div)\b[^>]*>', sec):
-        b = re.sub(r'<br\s*/?>', '<br>', block)
-        b = re.sub(r'<(?!/?(?:b|small|br)>)[^>]+>', '', b)              # every other tag: text only
-        b = re.sub(r'(<small>)+', '<small>', b); b = re.sub(r'(</small>)+', '</small>', b)
-        b = re.sub(r'<small>\s*</small>', '', b)
-        b = re.sub(r'[ \t\r\n\u00a0]+', ' ', b).strip()
-        b = re.sub(r'^(?:<br>\s*)+|(?:\s*<br>)+$', '', b).strip()
-        if re.search(r'[א-ת]', b): out.append(U.safe_html(b))
-    return out
+# ---------------------------------------------------------------- pieces made of other free texts
+# A substitute is a list of parts, each giving segments:
+#   ('ws', page, anchor, opts)   a section of a Hebrew Wikisource page (siddur_wikisource.py; anchor None = whole page)
+#   ('leaf', ref, version, opts) a piece of a Sefaria text in a given (free) edition
+#   ('tanakh', ref, opts)        verses from Sefaria's "Tanach with Nikkud" (Public Domain), one segment per verse
+#   ('label', html)              a short heading / instruction line of the site's own
+# opts: from / to (regex on the plain text: start at the first segment that matches, stop before the
+# first that matches after it), drop (regex: leave those segments out), licenses (as in BOOKS).
+def _plain(h):
+    return re.sub(r'[֑-ׇ]', '', re.sub(r'<[^>]+>', ' ', h or ''))
+
+def _cut(segs, o):
+    if o.get('split'):                             # one line per segment (so each line keeps its own condition)
+        segs = [y for x in segs for y in re.split(r'<br\s*/?>', x) if y.strip()]
+    for pat, rep in o.get('sub') or ():            # (regex, replacement) on the HTML
+        segs = [re.sub(pat, rep, x) for x in segs]
+    if o.get('from'):
+        i = next((k for k, x in enumerate(segs) if re.search(o['from'], _plain(x))), None)
+        segs = segs[i:] if i is not None else []
+    if o.get('to') and segs:
+        j = next((k for k, x in enumerate(segs) if k > 0 and re.search(o['to'], _plain(x))), None)
+        if j is not None: segs = segs[:j]
+    if o.get('drop'): segs = [x for x in segs if not re.search(o['drop'], _plain(x))]
+    if o.get('skip') and segs:                  # (from, to): leave out a run in the middle
+        a = next((k for k, x in enumerate(segs) if re.search(o['skip'][0], _plain(x))), None)
+        if a is not None:
+            b = next((k for k, x in enumerate(segs) if k > a and re.search(o['skip'][1], _plain(x))), len(segs))
+            segs = segs[:a] + segs[b:]
+    return segs
+
+def compose(U, parts):
+    """-> (segments, [(source, licence)]) or (None, why) when a part is missing or not free."""
+    import siddur_wikisource as W
+    out, src = [], []
+    for part in parts:
+        kind = part[0]
+        if kind == 'label':
+            out.append(part[1]); continue
+        if kind == 'ws':
+            _, page, anchor, o = (part + ({},))[:4]
+            segs = W.piece(U, page, anchor, o.get('deep', True), o.get('until'))
+            book_ = re.sub(r' (הקדמה|[א-ת])$', '', '/'.join(page.split('/')[:2]))   # 'סידור/נוסח ספרד', 'פרק שירה'
+            m = {'versionTitle': 'ויקיטקסט — ' + book_, 'license': 'CC-BY-SA'}
+        elif kind == 'leaf':
+            _, ref, version, o = (part + ({},))[:4]
+            segs, m = leaf_text(U, ref, {'licenses': o.get('licenses') or {}}, version)
+        elif kind == 'tanakh':
+            _, ref, o = (part + ({},))[:3]
+            segs, m = leaf_text(U, ref, {}, 'Tanach with Nikkud')
+            if m and not m.get('license'): m['license'] = 'Public Domain'
+        else:
+            raise ValueError(kind)
+        segs = _cut(segs or [], o)
+        if not m or not segs: return None, f'{kind} {part[1]}: no text'
+        if not license_ok(m['license']): return None, f'{kind} {part[1]}: licence {m["license"]}'
+        out += segs
+        if (m['versionTitle'], m['license']) not in src: src.append((m['versionTitle'], m['license']))
+    return out, src
 
 def leaf_text(U, ref, opts=None, version=None):
     opts = opts or {}
     sub = (opts.get('substitute') or {}).get(ref)
-    if sub and version is None and 'wikisource' in sub:
-        page, anchor = sub['wikisource']
-        segs = wikisource_section(U, page, anchor)
-        if segs: return segs, {'versionTitle': 'ויקיטקסט — ' + page, 'license': 'CC-BY-SA'}
+    if sub and version is None and 'parts' in sub:
+        segs, src = compose(U, sub['parts'])
+        if segs and not src: src = [('לימוד יומי', 'Public Domain')]    # only the site's own lines
+        if segs:
+            lic = 'CC-BY-SA' if any(l == 'CC-BY-SA' for _, l in src) else ('CC-BY' if any(l.startswith('CC-BY') for _, l in src) else 'Public Domain')
+            return segs, {'versionTitle': ' + '.join(t for t, _ in src), 'license': lic}
+        print('substitute failed:', ref, src)
     if sub and version is None and 'from' in sub:
         segs, m = leaf_text(U, sub['from'], {}, sub.get('version'))
         if m and segs and license_ok(m['license']):
@@ -179,9 +306,14 @@ def update_book(U, key, book, he, opts=None):
     leaves = leaves_of(U, book)
     if not leaves: raise RuntimeError('no table of contents')
     texts, meta, remote = {}, None, []
+    omitted = []
     for i, l in enumerate(leaves):
+        if l['r'] in (opts.get('omit') or ()):
+            l['omit'] = True; omitted.append(l['r']); continue
         segs, m = leaf_text(U, l['r'], opts)
         if m is None or (not segs and not license_ok(m['license'])): continue   # a heading with no text of its own
+        if not license_ok(m['license']) and opts.get('omit_unfree'):
+            l['omit'] = True; omitted.append(l['r']); continue                  # not shown by the site: left out
         if not license_ok(m['license']):
             remote.append({'r': l['r'], 'v': m['versionTitle']})    # no free edition: the page reads it from Sefaria
             if len(remote) > max(3, len(leaves) // 10):
@@ -192,6 +324,7 @@ def update_book(U, key, book, he, opts=None):
             meta.setdefault('others', set()).add(m['versionTitle'])
         if segs: texts[l['r']] = segs
     if not texts: raise RuntimeError('no text')
+    leaves = [l for l in leaves if not l.get('omit')]
     # chunks of ~1MB, in book order
     chunks, cur, size = [], {}, 0
     for l in leaves:
@@ -205,6 +338,7 @@ def update_book(U, key, book, he, opts=None):
              'alsoVersions': sorted(meta.get('others') or []),      # pieces from another (free) edition
              'note': 'נוצר אוטומטית מספריא — לא לערוך ידנית',
              'remote': remote,        # pieces with no free edition — still read from Sefaria by the page
+             'omitted': len(omitted), # pieces with no free edition that the site does not show — left out
              'leaves': [{k: l[k] for k in ('r', 'p', 'h', 'c') if k in l} for l in leaves]}
     old = U.read_json(f'src-siddur-{key}.json')
     old_texts = {}
@@ -236,11 +370,14 @@ def update_book(U, key, book, he, opts=None):
         line += f'\n  - {len(remote)} קטעים בלי מהדורה חופשית נשארים בטעינה מספריא: ' + ', '.join(x['r'].split(', ', 1)[-1] for x in remote)
     if old and changed:
         line += '\n  - לדוגמה: ' + ', '.join(sorted(changed)[:6])
+    if omitted and (not old or old.get('omitted') != len(omitted)):
+        line += f'\n  - {len(omitted)} קטעים בלי מהדורה חופשית הושמטו (אינם מוצגים בדף הסידור)'
     U.report.append(line)
     return None
 
 def update(U):
     for key, book, he, opts in BOOKS:
+        if opts.get('substitute') == 'SEFARD_SUBS': opts = dict(opts, substitute=SEFARD_SUBS)
         try:
             skipped = update_book(U, key, book, he, opts)
             if skipped:
