@@ -3,7 +3,7 @@
 "Shulchan Arukh, Orach Chayim":{
 "he":"שולחן ערוך — אורח חיים",
 "file":"halacha-data-oc.json",
-"v":"2c840ba8e467",
+"v":"c11dfe474937",
 "counts":[
 9,
 6,
@@ -3404,5 +3404,5 @@
 }
 ]
 },
-"updated":"2026-11-14"
+"updated":"2026-12-06"
 }

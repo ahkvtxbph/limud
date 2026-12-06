@@ -1929,9 +1929,9 @@
 ]
 },
 "Mishnah Berakhot":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 5,
 8,
@@ -1948,14 +1948,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":9,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Peah":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 6,
 8,
@@ -1971,14 +1971,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":8,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Demai":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 4,
 5,
@@ -1993,14 +1993,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":7,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Kilayim":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 9,
 11,
@@ -2017,14 +2017,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":9,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Sheviit":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 8,
 10,
@@ -2042,14 +2042,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":10,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Terumot":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 10,
 6,
@@ -2068,14 +2068,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":11,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Maasrot":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 8,
 8,
@@ -2088,14 +2088,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":5,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Maaser Sheni":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 7,
 10,
@@ -2108,14 +2108,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":5,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Challah":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 9,
 8,
@@ -2127,14 +2127,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":4,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Orlah":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 9,
 17,
@@ -2145,33 +2145,33 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":3,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Bikkurim":{
-"versionTitle":"Version of the Gemara - vocalized",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
-0,
-0,
-0,
-5
+11,
+11,
+12,
+0
 ],
 "parts":[
 {
 "file":"data-mishnah-1.json",
 "from":1,
 "to":4,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Shabbat":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 11,
 7,
@@ -2203,14 +2203,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":24,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Eruvin":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 10,
 6,
@@ -2228,14 +2228,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":10,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Pesachim":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 7,
 8,
@@ -2253,14 +2253,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":10,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Shekalim":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 7,
 5,
@@ -2276,14 +2276,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":8,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Yoma":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 8,
 7,
@@ -2299,14 +2299,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":8,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Sukkah":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 11,
 9,
@@ -2319,14 +2319,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":5,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Beitzah":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 10,
 10,
@@ -2339,14 +2339,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":5,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Rosh Hashanah":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 9,
 9,
@@ -2358,14 +2358,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":4,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Taanit":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 7,
 10,
@@ -2377,14 +2377,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":4,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Megillah":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 11,
 6,
@@ -2396,14 +2396,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":4,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Moed Katan":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 10,
 5,
@@ -2414,14 +2414,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":3,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Chagigah":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 8,
 7,
@@ -2432,14 +2432,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":3,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Yevamot":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 4,
 10,
@@ -2463,14 +2463,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":16,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Ketubot":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 10,
 10,
@@ -2491,14 +2491,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":13,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Nedarim":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 4,
 5,
@@ -2517,14 +2517,14 @@
 "file":"data-mishnah-1.json",
 "from":1,
 "to":11,
-"v":"36a78b5d1b69"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Nazir":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 7,
 10,
@@ -2538,17 +2538,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-2.json",
+"file":"data-mishnah-1.json",
 "from":1,
 "to":9,
-"v":"4164cd0240dd"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Sotah":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 9,
 6,
@@ -2562,17 +2562,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-2.json",
+"file":"data-mishnah-1.json",
 "from":1,
 "to":9,
-"v":"4164cd0240dd"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Gittin":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 6,
 7,
@@ -2586,17 +2586,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-2.json",
+"file":"data-mishnah-1.json",
 "from":1,
 "to":9,
-"v":"4164cd0240dd"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Kiddushin":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 10,
 10,
@@ -2605,17 +2605,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-2.json",
+"file":"data-mishnah-1.json",
 "from":1,
 "to":4,
-"v":"4164cd0240dd"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Bava Kamma":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 4,
 6,
@@ -2630,17 +2630,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-2.json",
+"file":"data-mishnah-1.json",
 "from":1,
 "to":10,
-"v":"4164cd0240dd"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Bava Metzia":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 8,
 11,
@@ -2655,17 +2655,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-2.json",
+"file":"data-mishnah-1.json",
 "from":1,
 "to":10,
-"v":"4164cd0240dd"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Bava Batra":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 6,
 14,
@@ -2680,17 +2680,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-2.json",
+"file":"data-mishnah-1.json",
 "from":1,
 "to":10,
-"v":"4164cd0240dd"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Sanhedrin":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 6,
 5,
@@ -2706,17 +2706,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-2.json",
+"file":"data-mishnah-1.json",
 "from":1,
 "to":11,
-"v":"4164cd0240dd"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Makkot":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 10,
 8,
@@ -2724,17 +2724,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-2.json",
+"file":"data-mishnah-1.json",
 "from":1,
 "to":3,
-"v":"4164cd0240dd"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Shevuot":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 7,
 5,
@@ -2747,17 +2747,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-2.json",
+"file":"data-mishnah-1.json",
 "from":1,
 "to":8,
-"v":"4164cd0240dd"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Eduyot":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 14,
 10,
@@ -2770,17 +2770,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-2.json",
+"file":"data-mishnah-1.json",
 "from":1,
 "to":8,
-"v":"4164cd0240dd"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Avodah Zarah":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 9,
 7,
@@ -2790,17 +2790,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-2.json",
+"file":"data-mishnah-1.json",
 "from":1,
 "to":5,
-"v":"4164cd0240dd"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Avot":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 18,
 16,
@@ -2811,17 +2811,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-2.json",
+"file":"data-mishnah-1.json",
 "from":1,
 "to":6,
-"v":"4164cd0240dd"
+"v":"d7cd7a815975"
 }
 ]
 },
 "Mishnah Horayot":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 5,
 7,
@@ -2832,14 +2832,14 @@
 "file":"data-mishnah-2.json",
 "from":1,
 "to":3,
-"v":"4164cd0240dd"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Zevachim":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 4,
 5,
@@ -2861,14 +2861,14 @@
 "file":"data-mishnah-2.json",
 "from":1,
 "to":14,
-"v":"4164cd0240dd"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Menachot":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 4,
 5,
@@ -2889,14 +2889,14 @@
 "file":"data-mishnah-2.json",
 "from":1,
 "to":13,
-"v":"4164cd0240dd"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Chullin":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 7,
 10,
@@ -2916,14 +2916,14 @@
 "file":"data-mishnah-2.json",
 "from":1,
 "to":12,
-"v":"4164cd0240dd"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Bekhorot":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 7,
 9,
@@ -2940,14 +2940,14 @@
 "file":"data-mishnah-2.json",
 "from":1,
 "to":9,
-"v":"4164cd0240dd"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Arakhin":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 4,
 6,
@@ -2964,14 +2964,14 @@
 "file":"data-mishnah-2.json",
 "from":1,
 "to":9,
-"v":"4164cd0240dd"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Temurah":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 6,
 3,
@@ -2983,17 +2983,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-3.json",
+"file":"data-mishnah-2.json",
 "from":1,
 "to":7,
-"v":"35c01191511d"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Keritot":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 7,
 6,
@@ -3004,17 +3004,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-3.json",
+"file":"data-mishnah-2.json",
 "from":1,
 "to":6,
-"v":"35c01191511d"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Meilah":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 4,
 9,
@@ -3025,17 +3025,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-3.json",
+"file":"data-mishnah-2.json",
 "from":1,
 "to":6,
-"v":"35c01191511d"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Tamid":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 4,
 5,
@@ -3047,17 +3047,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-3.json",
+"file":"data-mishnah-2.json",
 "from":1,
 "to":7,
-"v":"35c01191511d"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Middot":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 9,
 6,
@@ -3067,17 +3067,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-3.json",
+"file":"data-mishnah-2.json",
 "from":1,
 "to":5,
-"v":"35c01191511d"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Kinnim":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 4,
 5,
@@ -3085,17 +3085,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-3.json",
+"file":"data-mishnah-2.json",
 "from":1,
 "to":3,
-"v":"35c01191511d"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Kelim":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 9,
 8,
@@ -3130,17 +3130,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-3.json",
+"file":"data-mishnah-2.json",
 "from":1,
 "to":30,
-"v":"35c01191511d"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Oholot":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 8,
 7,
@@ -3163,17 +3163,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-3.json",
+"file":"data-mishnah-2.json",
 "from":1,
 "to":18,
-"v":"35c01191511d"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Negaim":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 6,
 5,
@@ -3192,17 +3192,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-3.json",
+"file":"data-mishnah-2.json",
 "from":1,
 "to":14,
-"v":"35c01191511d"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Parah":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 4,
 5,
@@ -3219,17 +3219,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-3.json",
+"file":"data-mishnah-2.json",
 "from":1,
 "to":12,
-"v":"35c01191511d"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Tahorot":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 9,
 8,
@@ -3244,17 +3244,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-3.json",
+"file":"data-mishnah-2.json",
 "from":1,
 "to":10,
-"v":"35c01191511d"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Mikvaot":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 8,
 10,
@@ -3269,17 +3269,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-3.json",
+"file":"data-mishnah-2.json",
 "from":1,
 "to":10,
-"v":"35c01191511d"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Niddah":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 7,
 7,
@@ -3294,17 +3294,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-3.json",
+"file":"data-mishnah-2.json",
 "from":1,
 "to":10,
-"v":"35c01191511d"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Makhshirin":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 6,
 11,
@@ -3315,17 +3315,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-3.json",
+"file":"data-mishnah-2.json",
 "from":1,
 "to":6,
-"v":"35c01191511d"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Zavim":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 6,
 4,
@@ -3335,17 +3335,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-3.json",
+"file":"data-mishnah-2.json",
 "from":1,
 "to":5,
-"v":"35c01191511d"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Tevul Yom":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 5,
 8,
@@ -3354,17 +3354,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-3.json",
+"file":"data-mishnah-2.json",
 "from":1,
 "to":4,
-"v":"35c01191511d"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Yadayim":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 5,
 4,
@@ -3373,17 +3373,17 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-3.json",
+"file":"data-mishnah-2.json",
 "from":1,
 "to":4,
-"v":"35c01191511d"
+"v":"15663bf59364"
 }
 ]
 },
 "Mishnah Oktzin":{
-"versionTitle":"Torat Emet 357",
+"versionTitle":"Mishnah, ed. Romm, Vilna 1913",
 "license":"Public Domain",
-"pin":null,
+"pin":"Mishnah, ed. Romm, Vilna 1913",
 "counts":[
 6,
 10,
@@ -3391,10 +3391,10 @@
 ],
 "parts":[
 {
-"file":"data-mishnah-3.json",
+"file":"data-mishnah-2.json",
 "from":1,
 "to":3,
-"v":"35c01191511d"
+"v":"15663bf59364"
 }
 ]
 },
@@ -5249,7 +5249,7 @@
 "file":"data-rambam-1.json",
 "from":1,
 "to":370,
-"v":"de4e51601254"
+"v":"92dbd6a8f425"
 }
 ]
 },
@@ -5278,7 +5278,7 @@
 "file":"data-rambam-1.json",
 "from":1,
 "to":14,
-"v":"de4e51601254"
+"v":"92dbd6a8f425"
 }
 ]
 },
@@ -5541,7 +5541,7 @@
 "file":"data-rambam-1.json",
 "from":1,
 "to":248,
-"v":"de4e51601254"
+"v":"92dbd6a8f425"
 }
 ]
 },
@@ -5601,14 +5601,14 @@
 "file":"data-rambam-1.json",
 "from":1,
 "to":45,
-"v":"de4e51601254"
+"v":"92dbd6a8f425"
 }
 ]
 },
 "Mishneh Torah, Foreign Worship and Customs of the Nations":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 3,
 10,
@@ -5628,14 +5628,14 @@
 "file":"data-rambam-1.json",
 "from":1,
 "to":12,
-"v":"de4e51601254"
+"v":"92dbd6a8f425"
 }
 ]
 },
 "Mishneh Torah, Foundations of the Torah":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 12,
 12,
@@ -5653,36 +5653,36 @@
 "file":"data-rambam-1.json",
 "from":1,
 "to":10,
-"v":"de4e51601254"
+"v":"92dbd6a8f425"
 }
 ]
 },
 "Mishneh Torah, Human Dispositions":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah - Hebrew",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah - Hebrew",
 "counts":[
 7,
-7,
-3,
-23,
-13,
-10,
-8
+0,
+0,
+0,
+0,
+0,
+0
 ],
 "parts":[
 {
 "file":"data-rambam-1.json",
 "from":1,
 "to":7,
-"v":"de4e51601254"
+"v":"92dbd6a8f425"
 }
 ]
 },
 "Mishneh Torah, Repentance":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 4,
 11,
@@ -5693,21 +5693,21 @@
 8,
 8,
 2,
-6
+7
 ],
 "parts":[
 {
 "file":"data-rambam-1.json",
 "from":1,
 "to":10,
-"v":"de4e51601254"
+"v":"92dbd6a8f425"
 }
 ]
 },
 "Mishneh Torah, Torah Study":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 13,
 7,
@@ -5722,7 +5722,7 @@
 "file":"data-rambam-1.json",
 "from":1,
 "to":7,
-"v":"de4e51601254"
+"v":"92dbd6a8f425"
 }
 ]
 },
@@ -5748,7 +5748,7 @@
 "file":"data-rambam-1.json",
 "from":1,
 "to":11,
-"v":"de4e51601254"
+"v":"92dbd6a8f425"
 }
 ]
 },
@@ -5766,7 +5766,7 @@
 "file":"data-rambam-1.json",
 "from":1,
 "to":3,
-"v":"de4e51601254"
+"v":"92dbd6a8f425"
 }
 ]
 },
@@ -5784,14 +5784,14 @@
 "file":"data-rambam-1.json",
 "from":1,
 "to":3,
-"v":"de4e51601254"
+"v":"92dbd6a8f425"
 }
 ]
 },
 "Mishneh Torah, Prayer and the Priestly Blessing":{
-"versionTitle":"Torat Emet 370",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 10,
 19,
@@ -5814,14 +5814,14 @@
 "file":"data-rambam-1.json",
 "from":1,
 "to":15,
-"v":"de4e51601254"
+"v":"92dbd6a8f425"
 }
 ]
 },
 "Mishneh Torah, Reading the Shema":{
-"versionTitle":"Torat Emet 370",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 13,
 17,
@@ -5830,10 +5830,10 @@
 ],
 "parts":[
 {
-"file":"data-rambam-2.json",
+"file":"data-rambam-1.json",
 "from":1,
 "to":4,
-"v":"f1c58f22c621"
+"v":"92dbd6a8f425"
 }
 ]
 },
@@ -5855,10 +5855,10 @@
 ],
 "parts":[
 {
-"file":"data-rambam-2.json",
+"file":"data-rambam-1.json",
 "from":1,
 "to":10,
-"v":"f1c58f22c621"
+"v":"92dbd6a8f425"
 }
 ]
 },
@@ -5875,17 +5875,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-2.json",
+"file":"data-rambam-1.json",
 "from":1,
 "to":5,
-"v":"f1c58f22c621"
+"v":"92dbd6a8f425"
 }
 ]
 },
 "Mishneh Torah, Eruvin":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 22,
 16,
@@ -5898,17 +5898,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-2.json",
+"file":"data-rambam-1.json",
 "from":1,
 "to":8,
-"v":"f1c58f22c621"
+"v":"92dbd6a8f425"
 }
 ]
 },
 "Mishneh Torah, Fasts":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 17,
 18,
@@ -5918,17 +5918,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-2.json",
+"file":"data-rambam-1.json",
 "from":1,
 "to":5,
-"v":"f1c58f22c621"
+"v":"92dbd6a8f425"
 }
 ]
 },
 "Mishneh Torah, Leavened and Unleavened Bread":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 10,
 19,
@@ -5942,17 +5942,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-2.json",
+"file":"data-rambam-1.json",
 "from":1,
 "to":9,
-"v":"f1c58f22c621"
+"v":"92dbd6a8f425"
 }
 ]
 },
 "Mishneh Torah, Rest on a Holiday":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 24,
 18,
@@ -5968,14 +5968,14 @@
 "file":"data-rambam-2.json",
 "from":1,
 "to":8,
-"v":"f1c58f22c621"
+"v":"3d4a2beb376d"
 }
 ]
 },
 "Mishneh Torah, Rest on the Tenth of Tishrei":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 7,
 11,
@@ -5986,14 +5986,14 @@
 "file":"data-rambam-2.json",
 "from":1,
 "to":3,
-"v":"f1c58f22c621"
+"v":"3d4a2beb376d"
 }
 ]
 },
 "Mishneh Torah, Sabbath":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 19,
 25,
@@ -6028,17 +6028,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-3.json",
+"file":"data-rambam-2.json",
 "from":1,
 "to":30,
-"v":"f86d9a67be97"
+"v":"3d4a2beb376d"
 }
 ]
 },
 "Mishneh Torah, Sanctification of the New Month":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 8,
 10,
@@ -6062,17 +6062,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-3.json",
+"file":"data-rambam-2.json",
 "from":1,
 "to":19,
-"v":"f86d9a67be97"
+"v":"3d4a2beb376d"
 }
 ]
 },
 "Mishneh Torah, Scroll of Esther and Hanukkah":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 14,
 18,
@@ -6081,17 +6081,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-3.json",
+"file":"data-rambam-2.json",
 "from":1,
 "to":4,
-"v":"f86d9a67be97"
+"v":"3d4a2beb376d"
 }
 ]
 },
 "Mishneh Torah, Sheqel Dues":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 10,
 10,
@@ -6100,17 +6100,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-3.json",
+"file":"data-rambam-2.json",
 "from":1,
 "to":4,
-"v":"f86d9a67be97"
+"v":"3d4a2beb376d"
 }
 ]
 },
 "Mishneh Torah, Shofar, Sukkah and Lulav":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 8,
 10,
@@ -6123,17 +6123,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-3.json",
+"file":"data-rambam-2.json",
 "from":1,
 "to":8,
-"v":"f86d9a67be97"
+"v":"3d4a2beb376d"
 }
 ]
 },
 "Mishneh Torah, Divorce":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 28,
 20,
@@ -6151,17 +6151,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-4.json",
+"file":"data-rambam-2.json",
 "from":1,
 "to":13,
-"v":"e8c77206ce41"
+"v":"3d4a2beb376d"
 }
 ]
 },
 "Mishneh Torah, Levirate Marriage and Release":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 23,
 21,
@@ -6174,17 +6174,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-4.json",
+"file":"data-rambam-2.json",
 "from":1,
 "to":8,
-"v":"e8c77206ce41"
+"v":"3d4a2beb376d"
 }
 ]
 },
 "Mishneh Torah, Marriage":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 8,
 27,
@@ -6214,35 +6214,35 @@
 ],
 "parts":[
 {
-"file":"data-rambam-4.json",
+"file":"data-rambam-3.json",
 "from":1,
 "to":25,
-"v":"e8c77206ce41"
+"v":"e7f8298ad8b9"
 }
 ]
 },
 "Mishneh Torah, Virgin Maiden":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 15,
 17,
-12
+0
 ],
 "parts":[
 {
-"file":"data-rambam-4.json",
+"file":"data-rambam-3.json",
 "from":1,
 "to":3,
-"v":"e8c77206ce41"
+"v":"e7f8298ad8b9"
 }
 ]
 },
 "Mishneh Torah, Woman Suspected of Infidelity":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 20,
 16,
@@ -6251,17 +6251,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-4.json",
+"file":"data-rambam-3.json",
 "from":1,
 "to":4,
-"v":"e8c77206ce41"
+"v":"e7f8298ad8b9"
 }
 ]
 },
 "Mishneh Torah, Forbidden Foods":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 24,
 24,
@@ -6283,17 +6283,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-5.json",
+"file":"data-rambam-3.json",
 "from":1,
 "to":17,
-"v":"6d844a5ba482"
+"v":"e7f8298ad8b9"
 }
 ]
 },
 "Mishneh Torah, Forbidden Intercourse":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 23,
 14,
@@ -6311,7 +6311,7 @@
 19,
 33,
 13,
-21,
+20,
 30,
 23,
 20,
@@ -6320,17 +6320,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-5.json",
+"file":"data-rambam-3.json",
 "from":1,
 "to":22,
-"v":"6d844a5ba482"
+"v":"e7f8298ad8b9"
 }
 ]
 },
 "Mishneh Torah, Ritual Slaughter":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 29,
 22,
@@ -6349,17 +6349,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-5.json",
+"file":"data-rambam-3.json",
 "from":1,
 "to":14,
-"v":"6d844a5ba482"
+"v":"e7f8298ad8b9"
 }
 ]
 },
 "Mishneh Torah, Appraisals and Devoted Property":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 23,
 13,
@@ -6372,17 +6372,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-5.json",
+"file":"data-rambam-3.json",
 "from":1,
 "to":8,
-"v":"6d844a5ba482"
+"v":"e7f8298ad8b9"
 }
 ]
 },
 "Mishneh Torah, Nazariteship":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 17,
 22,
@@ -6397,17 +6397,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-5.json",
+"file":"data-rambam-3.json",
 "from":1,
 "to":10,
-"v":"6d844a5ba482"
+"v":"e7f8298ad8b9"
 }
 ]
 },
 "Mishneh Torah, Oaths":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 13,
 19,
@@ -6424,20 +6424,20 @@
 ],
 "parts":[
 {
-"file":"data-rambam-6.json",
+"file":"data-rambam-3.json",
 "from":1,
 "to":12,
-"v":"71158c2295b7"
+"v":"e7f8298ad8b9"
 }
 ]
 },
 "Mishneh Torah, Vows":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 30,
-19,
+6,
 12,
 16,
 16,
@@ -6452,17 +6452,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-6.json",
+"file":"data-rambam-3.json",
 "from":1,
 "to":13,
-"v":"71158c2295b7"
+"v":"e7f8298ad8b9"
 }
 ]
 },
 "Mishneh Torah, Diverse Species":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 9,
 17,
@@ -6477,17 +6477,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-6.json",
+"file":"data-rambam-4.json",
 "from":1,
 "to":10,
-"v":"71158c2295b7"
+"v":"6e55c4dcbdba"
 }
 ]
 },
 "Mishneh Torah, First Fruits and other Gifts to Priests Outside the Sanctuary":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 16,
 21,
@@ -6504,17 +6504,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-6.json",
+"file":"data-rambam-4.json",
 "from":1,
 "to":12,
-"v":"71158c2295b7"
+"v":"6e55c4dcbdba"
 }
 ]
 },
 "Mishneh Torah, Gifts to the Poor":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 15,
 20,
@@ -6529,17 +6529,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-6.json",
+"file":"data-rambam-4.json",
 "from":1,
 "to":10,
-"v":"71158c2295b7"
+"v":"6e55c4dcbdba"
 }
 ]
 },
 "Mishneh Torah, Heave Offerings":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 26,
 17,
@@ -6559,17 +6559,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-6.json",
+"file":"data-rambam-4.json",
 "from":1,
 "to":15,
-"v":"71158c2295b7"
+"v":"6e55c4dcbdba"
 }
 ]
 },
 "Mishneh Torah, Sabbatical Year and the Jubilee":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 22,
 14,
@@ -6587,17 +6587,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-6.json",
+"file":"data-rambam-4.json",
 "from":1,
 "to":13,
-"v":"71158c2295b7"
+"v":"6e55c4dcbdba"
 }
 ]
 },
 "Mishneh Torah, Second Tithes and Fourth Year's Fruit":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 14,
 16,
@@ -6613,17 +6613,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-7.json",
+"file":"data-rambam-4.json",
 "from":1,
 "to":11,
-"v":"6d40ffb5016a"
+"v":"6e55c4dcbdba"
 }
 ]
 },
 "Mishneh Torah, Tithes":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 16,
 8,
@@ -6642,17 +6642,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-7.json",
+"file":"data-rambam-4.json",
 "from":1,
 "to":14,
-"v":"6d40ffb5016a"
+"v":"6e55c4dcbdba"
 }
 ]
 },
 "Mishneh Torah, Admission into the Sanctuary":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 17,
 12,
@@ -6666,17 +6666,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-7.json",
+"file":"data-rambam-4.json",
 "from":1,
 "to":9,
-"v":"6d40ffb5016a"
+"v":"6e55c4dcbdba"
 }
 ]
 },
 "Mishneh Torah, Daily Offerings and Additional Offerings":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 12,
 15,
@@ -6691,17 +6691,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-7.json",
+"file":"data-rambam-4.json",
 "from":1,
 "to":10,
-"v":"6d40ffb5016a"
+"v":"6e55c4dcbdba"
 }
 ]
 },
 "Mishneh Torah, Sacrifices Rendered Unfit":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 37,
 26,
@@ -6725,17 +6725,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-7.json",
+"file":"data-rambam-4.json",
 "from":1,
 "to":19,
-"v":"6d40ffb5016a"
+"v":"6e55c4dcbdba"
 }
 ]
 },
 "Mishneh Torah, Sacrificial Procedure":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 19,
 15,
@@ -6759,17 +6759,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-7.json",
+"file":"data-rambam-4.json",
 "from":1,
 "to":19,
-"v":"6d40ffb5016a"
+"v":"6e55c4dcbdba"
 }
 ]
 },
 "Mishneh Torah, Service on the Day of Atonement":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 8,
 7,
@@ -6779,17 +6779,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-7.json",
+"file":"data-rambam-4.json",
 "from":1,
 "to":5,
-"v":"6d40ffb5016a"
+"v":"6e55c4dcbdba"
 }
 ]
 },
 "Mishneh Torah, The Chosen Temple":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 20,
 18,
@@ -6802,17 +6802,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-7.json",
+"file":"data-rambam-4.json",
 "from":1,
 "to":8,
-"v":"6d40ffb5016a"
+"v":"6e55c4dcbdba"
 }
 ]
 },
 "Mishneh Torah, Things Forbidden on the Altar":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 12,
 16,
@@ -6824,17 +6824,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-8.json",
+"file":"data-rambam-4.json",
 "from":1,
 "to":7,
-"v":"6c6b489bd220"
+"v":"6e55c4dcbdba"
 }
 ]
 },
 "Mishneh Torah, Trespass":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 13,
 16,
@@ -6847,17 +6847,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-8.json",
+"file":"data-rambam-5.json",
 "from":1,
 "to":8,
-"v":"6c6b489bd220"
+"v":"13b209469b61"
 }
 ]
 },
 "Mishneh Torah, Vessels of the Sanctuary and Those who Serve Therein":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 19,
 13,
@@ -6872,17 +6872,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-8.json",
+"file":"data-rambam-5.json",
 "from":1,
 "to":10,
-"v":"6c6b489bd220"
+"v":"13b209469b61"
 }
 ]
 },
 "Mishneh Torah, Festival Offering":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 11,
 14,
@@ -6890,19 +6890,19 @@
 ],
 "parts":[
 {
-"file":"data-rambam-8.json",
+"file":"data-rambam-5.json",
 "from":1,
 "to":3,
-"v":"6c6b489bd220"
+"v":"13b209469b61"
 }
 ]
 },
 "Mishneh Torah, Firstlings":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
-19,
+18,
 19,
 13,
 21,
@@ -6913,17 +6913,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-8.json",
+"file":"data-rambam-5.json",
 "from":1,
 "to":8,
-"v":"6c6b489bd220"
+"v":"13b209469b61"
 }
 ]
 },
 "Mishneh Torah, Offerings for Those with Incomplete Atonement":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 13,
 14,
@@ -6933,17 +6933,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-8.json",
+"file":"data-rambam-5.json",
 "from":1,
 "to":5,
-"v":"6c6b489bd220"
+"v":"13b209469b61"
 }
 ]
 },
 "Mishneh Torah, Offerings for Unintentional Transgressions":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 5,
 16,
@@ -6963,17 +6963,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-8.json",
+"file":"data-rambam-5.json",
 "from":1,
 "to":15,
-"v":"6c6b489bd220"
+"v":"13b209469b61"
 }
 ]
 },
 "Mishneh Torah, Paschal Offering":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 20,
 15,
@@ -6988,17 +6988,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-8.json",
+"file":"data-rambam-5.json",
 "from":1,
 "to":10,
-"v":"6c6b489bd220"
+"v":"13b209469b61"
 }
 ]
 },
 "Mishneh Torah, Substitution":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 21,
 4,
@@ -7007,17 +7007,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-8.json",
+"file":"data-rambam-5.json",
 "from":1,
 "to":4,
-"v":"6c6b489bd220"
+"v":"13b209469b61"
 }
 ]
 },
 "Mishneh Torah, Defilement by Leprosy":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 11,
 9,
@@ -7038,17 +7038,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-8.json",
+"file":"data-rambam-5.json",
 "from":1,
 "to":16,
-"v":"6c6b489bd220"
+"v":"13b209469b61"
 }
 ]
 },
 "Mishneh Torah, Defilement by a Corpse":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 15,
 16,
@@ -7078,17 +7078,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-9.json",
+"file":"data-rambam-5.json",
 "from":1,
 "to":25,
-"v":"f7807bd2cb34"
+"v":"13b209469b61"
 }
 ]
 },
 "Mishneh Torah, Defilement of Foods":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 25,
 28,
@@ -7109,17 +7109,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-9.json",
+"file":"data-rambam-5.json",
 "from":1,
 "to":16,
-"v":"f7807bd2cb34"
+"v":"13b209469b61"
 }
 ]
 },
 "Mishneh Torah, Immersion Pools":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 12,
 23,
@@ -7135,17 +7135,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-9.json",
+"file":"data-rambam-5.json",
 "from":1,
 "to":11,
-"v":"f7807bd2cb34"
+"v":"13b209469b61"
 }
 ]
 },
 "Mishneh Torah, Other Sources of Defilement":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 17,
 12,
@@ -7170,17 +7170,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-9.json",
+"file":"data-rambam-5.json",
 "from":1,
 "to":20,
-"v":"f7807bd2cb34"
+"v":"13b209469b61"
 }
 ]
 },
 "Mishneh Torah, Red Heifer":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 15,
 8,
@@ -7200,17 +7200,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-9.json",
+"file":"data-rambam-5.json",
 "from":1,
 "to":15,
-"v":"f7807bd2cb34"
+"v":"13b209469b61"
 }
 ]
 },
 "Mishneh Torah, Those Who Defile Bed or Seat":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 16,
 10,
@@ -7228,17 +7228,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-9.json",
+"file":"data-rambam-5.json",
 "from":1,
 "to":13,
-"v":"f7807bd2cb34"
+"v":"13b209469b61"
 }
 ]
 },
 "Mishneh Torah, Vessels":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 13,
 8,
@@ -7271,17 +7271,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-10.json",
+"file":"data-rambam-6.json",
 "from":1,
 "to":28,
-"v":"456bddc8d55a"
+"v":"d141862adc5c"
 }
 ]
 },
 "Mishneh Torah, Damages to Property":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 11,
 20,
@@ -7290,7 +7290,7 @@
 10,
 13,
 13,
-14,
+0,
 14,
 14,
 13,
@@ -7300,17 +7300,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-10.json",
+"file":"data-rambam-6.json",
 "from":1,
 "to":14,
-"v":"456bddc8d55a"
+"v":"d141862adc5c"
 }
 ]
 },
 "Mishneh Torah, Murderer and the Preservation of Life":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 16,
 16,
@@ -7328,17 +7328,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-10.json",
+"file":"data-rambam-6.json",
 "from":1,
 "to":13,
-"v":"456bddc8d55a"
+"v":"d141862adc5c"
 }
 ]
 },
 "Mishneh Torah, One Who Injures a Person or Property":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 19,
 20,
@@ -7351,17 +7351,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-10.json",
+"file":"data-rambam-6.json",
 "from":1,
 "to":8,
-"v":"456bddc8d55a"
+"v":"d141862adc5c"
 }
 ]
 },
 "Mishneh Torah, Robbery and Lost Property":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 13,
 16,
@@ -7384,17 +7384,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-10.json",
+"file":"data-rambam-6.json",
 "from":1,
 "to":18,
-"v":"456bddc8d55a"
+"v":"d141862adc5c"
 }
 ]
 },
 "Mishneh Torah, Theft":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 18,
 18,
@@ -7408,17 +7408,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-10.json",
+"file":"data-rambam-6.json",
 "from":1,
 "to":9,
-"v":"456bddc8d55a"
+"v":"d141862adc5c"
 }
 ]
 },
 "Mishneh Torah, Agents and Partners":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 9,
 9,
@@ -7433,17 +7433,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-10.json",
+"file":"data-rambam-6.json",
 "from":1,
 "to":10,
-"v":"456bddc8d55a"
+"v":"d141862adc5c"
 }
 ]
 },
 "Mishneh Torah, Neighbors":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 5,
 18,
@@ -7456,23 +7456,23 @@
 13,
 8,
 7,
-17,
+16,
 14,
 5
 ],
 "parts":[
 {
-"file":"data-rambam-11.json",
+"file":"data-rambam-6.json",
 "from":1,
 "to":14,
-"v":"8da875b1c032"
+"v":"d141862adc5c"
 }
 ]
 },
 "Mishneh Torah, Ownerless Property and Gifts":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 15,
 18,
@@ -7489,17 +7489,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-11.json",
+"file":"data-rambam-6.json",
 "from":1,
 "to":12,
-"v":"8da875b1c032"
+"v":"d141862adc5c"
 }
 ]
 },
 "Mishneh Torah, Sales":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 20,
 10,
@@ -7520,7 +7520,7 @@
 9,
 14,
 10,
-15,
+14,
 23,
 17,
 15,
@@ -7534,17 +7534,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-11.json",
+"file":"data-rambam-6.json",
 "from":1,
 "to":30,
-"v":"8da875b1c032"
+"v":"d141862adc5c"
 }
 ]
 },
 "Mishneh Torah, Slaves":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 10,
 12,
@@ -7558,17 +7558,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-11.json",
+"file":"data-rambam-6.json",
 "from":1,
 "to":9,
-"v":"8da875b1c032"
+"v":"d141862adc5c"
 }
 ]
 },
 "Mishneh Torah, Borrowing and Deposit":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 10,
 11,
@@ -7581,17 +7581,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-11.json",
+"file":"data-rambam-6.json",
 "from":1,
 "to":8,
-"v":"8da875b1c032"
+"v":"d141862adc5c"
 }
 ]
 },
 "Mishneh Torah, Creditor and Debtor":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 8,
 8,
@@ -7619,21 +7619,21 @@
 11,
 14,
 12,
-17
+0
 ],
 "parts":[
 {
-"file":"data-rambam-11.json",
+"file":"data-rambam-7.json",
 "from":1,
 "to":27,
-"v":"8da875b1c032"
+"v":"bfd56d246d8f"
 }
 ]
 },
 "Mishneh Torah, Hiring":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 6,
 12,
@@ -7646,22 +7646,22 @@
 11,
 7,
 9,
-14,
+13,
 7
 ],
 "parts":[
 {
-"file":"data-rambam-12.json",
+"file":"data-rambam-7.json",
 "from":1,
 "to":13,
-"v":"2d68feb58d39"
+"v":"bfd56d246d8f"
 }
 ]
 },
 "Mishneh Torah, Inheritances":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 13,
 17,
@@ -7677,17 +7677,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-12.json",
+"file":"data-rambam-7.json",
 "from":1,
 "to":11,
-"v":"2d68feb58d39"
+"v":"bfd56d246d8f"
 }
 ]
 },
 "Mishneh Torah, Plaintiff and Defendant":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 17,
 12,
@@ -7708,17 +7708,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-12.json",
+"file":"data-rambam-7.json",
 "from":1,
 "to":16,
-"v":"2d68feb58d39"
+"v":"bfd56d246d8f"
 }
 ]
 },
 "Mishneh Torah, Kings and Wars":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 12,
 6,
@@ -7735,17 +7735,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-12.json",
+"file":"data-rambam-7.json",
 "from":1,
 "to":12,
-"v":"2d68feb58d39"
+"v":"bfd56d246d8f"
 }
 ]
 },
 "Mishneh Torah, Mourning":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 11,
 15,
@@ -7764,17 +7764,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-12.json",
+"file":"data-rambam-7.json",
 "from":1,
 "to":14,
-"v":"2d68feb58d39"
+"v":"bfd56d246d8f"
 }
 ]
 },
 "Mishneh Torah, Rebels":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 5,
 9,
@@ -7786,17 +7786,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-12.json",
+"file":"data-rambam-7.json",
 "from":1,
 "to":7,
-"v":"2d68feb58d39"
+"v":"bfd56d246d8f"
 }
 ]
 },
 "Mishneh Torah, Testimony":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 6,
 5,
@@ -7823,17 +7823,17 @@
 ],
 "parts":[
 {
-"file":"data-rambam-12.json",
+"file":"data-rambam-7.json",
 "from":1,
 "to":22,
-"v":"2d68feb58d39"
+"v":"bfd56d246d8f"
 }
 ]
 },
 "Mishneh Torah, The Sanhedrin and the Penalties within their Jurisdiction":{
-"versionTitle":"Torat Emet 363",
-"license":"Public Domain",
-"pin":null,
+"versionTitle":"Wikisource Mishneh Torah",
+"license":"CC-BY-SA",
+"pin":"Wikisource Mishneh Torah",
 "counts":[
 10,
 14,
@@ -7864,10 +7864,10 @@
 ],
 "parts":[
 {
-"file":"data-rambam-13.json",
+"file":"data-rambam-7.json",
 "from":1,
 "to":26,
-"v":"98b1ee554c81"
+"v":"bfd56d246d8f"
 }
 ]
 },
@@ -21137,7 +21137,7 @@
 "file":"data-rashi-bavli-18.json",
 "from":1,
 "to":226,
-"v":"0cbaea9b84e2"
+"v":"46c6deb03401"
 }
 ],
 "talmud":true
@@ -31974,5 +31974,5 @@
 }
 ]
 },
-"updated":"2026-11-28"
+"updated":"2026-12-06"
 }
