@@ -5,19 +5,12 @@
 "alsoVersions":[
 "Daat Siddur Ashkenaz",
 "Tanach with Nikkud (Exodus 20:2-14)",
-"The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981"
+"The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981",
+"ויקיטקסט — סידור/נוסח אשכנז/שבת/ערבית למוצאי שבת",
+"ויקיטקסט — סידור/נוסח אשכנז/שבת/קבלת שבת"
 ],
 "note":"נוצר אוטומטית מספריא — לא לערוך ידנית",
-"remote":[
-{
-"r":"Siddur Ashkenaz, Weekday, Maariv, Additions for Motza'ei Shabbat, Veyiten Lekha",
-"v":"Siddur Veshinantam "
-},
-{
-"r":"Siddur Ashkenaz, Shabbat, Kabbalat Shabbat, Bameh Madlikin",
-"v":"Torat Emet 357"
-}
-],
+"remote":[],
 "leaves":[
 {
 "r":"Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Modeh Ani",
@@ -1022,7 +1015,8 @@
 {
 "r":"Siddur Ashkenaz, Weekday, Maariv, Additions for Motza'ei Shabbat, Veyiten Lekha",
 "p":"Weekday, Maariv, Additions for Motza'ei Shabbat, Veyiten Lekha",
-"h":"סידור אשכנז, ימי חול, מעריב, תוספות למוצאי שבת, ויתן לך"
+"h":"סידור אשכנז, ימי חול, מעריב, תוספות למוצאי שבת, ויתן לך",
+"c":0
 },
 {
 "r":"Siddur Ashkenaz, Weekday, Maariv, Sefirat HaOmer",
@@ -1135,7 +1129,8 @@
 {
 "r":"Siddur Ashkenaz, Shabbat, Kabbalat Shabbat, Bameh Madlikin",
 "p":"Shabbat, Kabbalat Shabbat, Bameh Madlikin",
-"h":"סידור אשכנז, שבת, קבלת שבת, במה מדליקין"
+"h":"סידור אשכנז, שבת, קבלת שבת, במה מדליקין",
+"c":0
 },
 {
 "r":"Siddur Ashkenaz, Shabbat, Kabbalat Shabbat, Kaddish DeRabbanan",
@@ -2644,7 +2639,7 @@
 "r":"Siddur Ashkenaz, Festivals, Selichot, Seventeen of Tamuz",
 "p":"Festivals, Selichot, Seventeen of Tamuz",
 "h":"סידור אשכנז, חגים, סליחות, שבעה עשר בתמוז",
-"c":0
+"c":1
 },
 {
 "r":"Siddur Ashkenaz, Festivals, Selichot, Yom Kippur Katan",

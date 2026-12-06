@@ -27,10 +27,12 @@ BOOKS = [   # key (as in siddur.js), Sefaria title, Hebrew name, options
             # the Tanakh edition itself is Public Domain), split into the ten commandments
             'Siddur Ashkenaz, Weekday, Shacharit, Post Service, Ten Commandments':
                 {'from': 'Exodus 20:2-14', 'version': 'Tanach with Nikkud', 'make': lambda v: ten_commandments(v)},
-            # Siddur Veshinantam (no licence): the same passages as in the free Siddur Sefard
-            # (word for word, apart from a few spellings), without its heading and instruction
+            # Sefaria's only editions of these two have no free licence (Siddur Veshinantam: none stated;
+            # Torat Emet: CC-BY-NC since 12/2026) — the same sections of Siddur Ashkenaz on Hebrew Wikisource (CC-BY-SA)
             "Siddur Ashkenaz, Weekday, Maariv, Additions for Motza'ei Shabbat, Veyiten Lekha":
-                {'from': 'Siddur Sefard, Third Meal, Motzaei Shabbat Prayers', 'make': lambda v: v[2:]},
+                {'wikisource': ('סידור/נוסח אשכנז/שבת/ערבית למוצאי שבת', 'ויתן_לך')},
+            'Siddur Ashkenaz, Shabbat, Kabbalat Shabbat, Bameh Madlikin':
+                {'wikisource': ('סידור/נוסח אשכנז/שבת/קבלת שבת', 'במה_מדליקין')},
         }}),
     # Sefaria's edition is the Hebrew Wikisource text (סידור תורה אור) — Wikisource is CC-BY-SA
     ('chabad', 'Weekday Siddur Chabad', 'סידור נוסח חב״ד', {'licenses': {'Wikisource': 'CC-BY-SA'}}),
@@ -112,10 +114,49 @@ def ten_commandments(verses):
     short = [x.strip() + ('׃' if not x.strip().endswith('׃') else '') for x in v[11].split('׃') if x.strip()]
     return [v[0], ' '.join(v[1:5]), v[5], ' '.join(v[6:10]), v[10]] + short + [v[12]]
 
+_WS_PAGES = {}
+def wikisource_section(U, page, anchor):
+    """One section of a Hebrew Wikisource page (from the heading with this id to the next heading of any
+    level), as segments of plain siddur HTML: the text with <b>/<small>/<br>; instruction boxes and
+    variant labels as <small>; verse references and source links left out. [] when not found."""
+    if page not in _WS_PAGES:
+        d = U.http_json('https://he.wikisource.org/w/api.php?action=parse&page=' + urllib.parse.quote(page)
+                        + '&prop=text&disableeditsection=1&format=json')
+        _WS_PAGES[page] = (((d.get('parse') or {}).get('text') or {}).get('*')) or ''
+        time.sleep(0.5)
+    h = _WS_PAGES[page]
+    i = h.find(f'id="{anchor}"')
+    if i < 0: return []
+    i = h.find('</div>', h.find('</h', i)) + 6                         # after the heading's wrapper
+    j = h.find('<div class="mw-heading', i)
+    sec = h[i:j if j > 0 else len(h)]
+    sec = re.sub(r'<!--.*?-->|<link[^>]*>', '', sec, flags=re.S)
+    sec = re.sub(r'<sup[^>]*class="reference"[^>]*>.*?</sup>', '', sec, flags=re.S)             # footnote marks
+    sec = re.sub(r'<span class="psuq\d*"[^>]*>(.*?)</span>', r'\1', sec, flags=re.S)          # quoted words
+    sec = re.sub(r'<span style="color:\s*Gray;?">\s*<sup>.*?</sup>\s*</span>', '', sec, flags=re.S | re.I)   # (verse refs)
+    sec = re.sub(r'<small>\s*<font color="green">.*?</font>\s*</small>\s*(<br\s*/?>)?', '', sec, flags=re.S | re.I)  # source line
+    sec = re.sub(r'<span style="font-family:\s*narkisim;?">(.*?)</span>', r'<small>\1</small>', sec, flags=re.S)  # instructions
+    sec = re.sub(r'<div style="background:\s*#F3F6FB[^"]*">(.*?)</div>', r'<p><small>\1</small></p>', sec, flags=re.S | re.I)
+    sec = re.sub(r'<span style="font-size:\s*83%;?">(.*?)</span>', r'<small>\1</small>', sec, flags=re.S)  # mishnah numbers
+    out = []
+    for block in re.split(r'</?(?:p|div)\b[^>]*>', sec):
+        b = re.sub(r'<br\s*/?>', '<br>', block)
+        b = re.sub(r'<(?!/?(?:b|small|br)>)[^>]+>', '', b)              # every other tag: text only
+        b = re.sub(r'(<small>)+', '<small>', b); b = re.sub(r'(</small>)+', '</small>', b)
+        b = re.sub(r'<small>\s*</small>', '', b)
+        b = re.sub(r'[ \t\r\n\u00a0]+', ' ', b).strip()
+        b = re.sub(r'^(?:<br>\s*)+|(?:\s*<br>)+$', '', b).strip()
+        if re.search(r'[א-ת]', b): out.append(U.safe_html(b))
+    return out
+
 def leaf_text(U, ref, opts=None, version=None):
     opts = opts or {}
     sub = (opts.get('substitute') or {}).get(ref)
-    if sub and version is None:
+    if sub and version is None and 'wikisource' in sub:
+        page, anchor = sub['wikisource']
+        segs = wikisource_section(U, page, anchor)
+        if segs: return segs, {'versionTitle': 'ויקיטקסט — ' + page, 'license': 'CC-BY-SA'}
+    if sub and version is None and 'from' in sub:
         segs, m = leaf_text(U, sub['from'], {}, sub.get('version'))
         if m and segs and license_ok(m['license']):
             segs = sub['make'](segs)
