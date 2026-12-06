@@ -1,45 +1,5 @@
 {
 "Halakhah Yomit":{
-"2026-11-21":{
-"ref":"Shulchan Arukh, Orach Chayim 299:3-5",
-"he":"שולחן ערוך, אורח חיים רצ״ט:ג׳-ה׳",
-"en":"Shulchan Arukh, Orach Chayim 299:3-5"
-},
-"2026-11-22":{
-"ref":"Shulchan Arukh, Orach Chayim 299:6-8",
-"he":"שולחן ערוך, אורח חיים רצ״ט:ו׳-ח׳",
-"en":"Shulchan Arukh, Orach Chayim 299:6-8"
-},
-"2026-11-23":{
-"ref":"Shulchan Arukh, Orach Chayim 299:9-300:1",
-"he":"שולחן ערוך, אורח חיים רצ״ט:ט׳-ש׳:א׳",
-"en":"Shulchan Arukh, Orach Chayim 299:9-300:1"
-},
-"2026-11-24":{
-"ref":"Shulchan Arukh, Orach Chayim 301:1-3",
-"he":"שולחן ערוך, אורח חיים ש״א:א׳-ג׳",
-"en":"Shulchan Arukh, Orach Chayim 301:1-3"
-},
-"2026-11-25":{
-"ref":"Shulchan Arukh, Orach Chayim 301:4-6",
-"he":"שולחן ערוך, אורח חיים ש״א:ד׳-ו׳",
-"en":"Shulchan Arukh, Orach Chayim 301:4-6"
-},
-"2026-11-26":{
-"ref":"Shulchan Arukh, Orach Chayim 301:7-9",
-"he":"שולחן ערוך, אורח חיים ש״א:ז׳-ט׳",
-"en":"Shulchan Arukh, Orach Chayim 301:7-9"
-},
-"2026-11-27":{
-"ref":"Shulchan Arukh, Orach Chayim 301:10-12",
-"he":"שולחן ערוך, אורח חיים ש״א:י׳-י״ב",
-"en":"Shulchan Arukh, Orach Chayim 301:10-12"
-},
-"2026-11-28":{
-"ref":"Shulchan Arukh, Orach Chayim 301:13-15",
-"he":"שולחן ערוך, אורח חיים ש״א:י״ג-ט״ו",
-"en":"Shulchan Arukh, Orach Chayim 301:13-15"
-},
 "2026-11-29":{
 "ref":"Shulchan Arukh, Orach Chayim 301:16-18",
 "he":"שולחן ערוך, אורח חיים ש״א:ט״ז-י״ח",
@@ -639,6 +599,46 @@
 "ref":"Shulchan Arukh, Orach Chayim 322:6-323:2",
 "he":"שולחן ערוך, אורח חיים שכ״ב:ו׳-שכ״ג:ב׳",
 "en":"Shulchan Arukh, Orach Chayim 322:6-323:2"
+},
+"2027-03-29":{
+"ref":"Shulchan Arukh, Orach Chayim 323:3-5",
+"he":"שולחן ערוך, אורח חיים שכ״ג:ג׳-ה׳",
+"en":"Shulchan Arukh, Orach Chayim 323:3-5"
+},
+"2027-03-30":{
+"ref":"Shulchan Arukh, Orach Chayim 323:6-8",
+"he":"שולחן ערוך, אורח חיים שכ״ג:ו׳-ח׳",
+"en":"Shulchan Arukh, Orach Chayim 323:6-8"
+},
+"2027-03-31":{
+"ref":"Shulchan Arukh, Orach Chayim 323:9-324:1",
+"he":"שולחן ערוך, אורח חיים שכ״ג:ט׳-שכ״ד:א׳",
+"en":"Shulchan Arukh, Orach Chayim 323:9-324:1"
+},
+"2027-04-01":{
+"ref":"Shulchan Arukh, Orach Chayim 324:2-4",
+"he":"שולחן ערוך, אורח חיים שכ״ד:ב׳-ד׳",
+"en":"Shulchan Arukh, Orach Chayim 324:2-4"
+},
+"2027-04-02":{
+"ref":"Shulchan Arukh, Orach Chayim 324:5-7",
+"he":"שולחן ערוך, אורח חיים שכ״ד:ה׳-ז׳",
+"en":"Shulchan Arukh, Orach Chayim 324:5-7"
+},
+"2027-04-03":{
+"ref":"Shulchan Arukh, Orach Chayim 324:8-10",
+"he":"שולחן ערוך, אורח חיים שכ״ד:ח׳-י׳",
+"en":"Shulchan Arukh, Orach Chayim 324:8-10"
+},
+"2027-04-04":{
+"ref":"Shulchan Arukh, Orach Chayim 324:11-13",
+"he":"שולחן ערוך, אורח חיים שכ״ד:י״א-י״ג",
+"en":"Shulchan Arukh, Orach Chayim 324:11-13"
+},
+"2027-04-05":{
+"ref":"Shulchan Arukh, Orach Chayim 324:14-325:1",
+"he":"שולחן ערוך, אורח חיים שכ״ד:י״ד-שכ״ה:א׳",
+"en":"Shulchan Arukh, Orach Chayim 324:14-325:1"
 }
 }
 }
