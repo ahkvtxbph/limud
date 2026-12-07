@@ -26,7 +26,11 @@ permalink: /tv/
 html, body{height:100%; overflow:hidden; background:var(--bg); color:var(--text); font-family:var(--font);}
 body{display:flex; align-items:center; justify-content:center;}
 .board{width:calc(var(--u) * 100); height:calc(var(--u) * 56.25); display:grid; gap:calc(var(--u) * 1.2);
-  grid-template-rows:auto 1fr auto; padding:calc(var(--u) * 1.6) calc(var(--u) * 2);}
+  grid-template-rows:auto 1fr auto auto; padding:calc(var(--u) * 1.6) calc(var(--u) * 2);}
+/* the news strip (Rotter's scoops widget): its own size is fixed (30px high), so it is scaled up with the board */
+.ticker{position:relative; overflow:hidden; border-radius:calc(var(--u) * .5); background:#fff;}
+.ticker[hidden]{display:none;}
+.ticker iframe{position:absolute; top:0; right:0; border:0; height:30px; transform-origin:top right;}
 
 /* top: date — clock — parasha */
 .top{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:calc(var(--u) * 2);}
@@ -249,6 +253,8 @@ body.pointer .gear{opacity:.8;}
     </section>
   </div>
 
+  <div class="ticker" id="tv-ticker" hidden></div>
+
   <footer class="foot">
     <span><span class="dot" id="tv-dot"></span><span id="tv-status"></span></span>
     <div class="alert" id="tv-alert"></div>
@@ -264,6 +270,8 @@ body.pointer .gear{opacity:.8;}
     <p>בוחרים עם החיצים בשלט ולוחצים OK. ההגדרות נשמרות במכשיר.</p>
     <h3>דפים שמוצגים</h3>
     <div class="toggles" id="tv-page-toggles"></div>
+    <h3>פס סקופים מרוטר <small class="src">(מוסתר בשבת ובחג ובלי אינטרנט)</small></h3>
+    <div class="toggles" id="tv-scoops-toggles"></div>
     <h3>החלפת דף כל</h3>
     <div class="toggles" id="tv-rotate-toggles"></div>
     <h3>מיקום <small class="src" id="tv-loc-note"></small></h3>
@@ -565,6 +573,7 @@ function sheetFromCsv(text){
       else if(/זמנ/.test(name)) out.pages.zmanim = yes(value);
       else if(/הודע/.test(name)) out.pages.messages = yes(value);
       else if(/שיעור/.test(name)) out.pages.lessons = yes(value);
+      else if(/סקופ|רוטר/.test(name)) out.scoops = yes(value);
       else if(/החלפה/.test(name) && parseInt(value, 10) > 0) out.rotate = parseInt(value, 10);
       else if(/עיר|מיקום/.test(name)) out.city = value;
     }
@@ -625,6 +634,47 @@ function pageOn(key){
 }
 function rotateSec(){ return store('tv-rotate') || (tvSheet && tvSheet.rotate) || 20; }
 function visiblePages(){ const v = TV_PAGES.filter(p => pageOn(p.key)); return v.length ? v : [TV_PAGES[0]]; }
+
+/* ---------- the news strip: Rotter's scoops (https://rotter.net/widgets/) ----------
+   On unless turned off here or in the sheet ("הגדרה, סקופים מרוטר, לא"). Never on Shabbat or Yom Tov
+   (from candle lighting to havdalah) and not when the device is offline. The frame is removed while
+   hidden, so nothing from it runs then. */
+const TV_SCOOPS_URL = 'https://rotter.net/widgets/scoops.html?layout=line';
+function scoopsOn(){
+  const local = store('tv-scoops');
+  if(local !== null && local !== undefined) return !!local;
+  if(tvSheet && tvSheet.scoops !== undefined) return tvSheet.scoops;
+  return true;
+}
+function inRestNow(now){
+  try{
+    const rp = tvRestPeriod(now);
+    return !!(rp && rp.candles && rp.havdala && now >= rp.candles && now < rp.havdala);
+  }catch(e){ return false; }
+}
+function drawScoops(now){
+  const box = $('tv-ticker');
+  const show = scoopsOn() && navigator.onLine !== false && !inRestNow(now || new Date());
+  if(!show){
+    if(!box.hidden){ box.hidden = true; box.innerHTML = ''; }
+    return;
+  }
+  if(!box.firstChild){
+    const f = document.createElement('iframe');
+    f.src = TV_SCOOPS_URL;
+    f.title = 'סקופים מרוטר.נט';
+    f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    f.setAttribute('tabindex', '-1');                       // the remote's arrows stay on the board
+    box.appendChild(f);
+  }
+  box.hidden = false;
+  const k = Math.max(1, Math.min(3, window.innerWidth / 1280, window.innerHeight / 720));   // 30px on a 720p screen, larger on bigger ones
+  const f = box.firstChild;
+  f.style.width = (100 / k) + '%';
+  f.style.transform = 'scale(' + k + ')';
+  box.style.height = Math.round(30 * k) + 'px';
+}
 let tvPageIdx = 0, tvPageTimer = null;
 function showPage(){
   const vis = visiblePages();
@@ -657,6 +707,7 @@ function untilText(ms){
 }
 function drawAll(){
   const now = new Date();
+  drawScoops(now);
   const badClock = now.getFullYear() < 2025;
   $('tv-alert').textContent = badClock ? 'השעון של המכשיר לא מכוון — הזמנים בלוח לא נכונים. חברו לאינטרנט או כוונו את השעה.' : '';
   $('tv-alert').classList.toggle('on', badClock);
@@ -880,6 +931,7 @@ async function loadSiteData(){
 function drawSettings(){
   const pages = store('tv-pages') || {};
   $('tv-page-toggles').innerHTML = TV_PAGES.map(p => '<button data-page="' + p.key + '" class="' + (pageOn(p.key) ? 'sel' : '') + '">' + p.he + '</button>').join('');
+  $('tv-scoops-toggles').innerHTML = '<button data-scoops="1" class="' + (scoopsOn() ? 'sel' : '') + '">' + (scoopsOn() ? 'מוצג' : 'מוסתר') + '</button>';
   $('tv-rotate-toggles').innerHTML = TV_ROTATE.map(s => '<button data-rot="' + s + '" class="' + (rotateSec() === s ? 'sel' : '') + '">' + s + ' שניות</button>').join('');
   $('tv-cities').innerHTML = TV_CITIES.map((c, i) => '<button data-i="' + i + '"' + (c.name === tvLoc.name ? ' class="sel"' : '') + '>' + c.name + '</button>').join('');
   const def = defaultLocation();
@@ -904,10 +956,11 @@ $('tv-settings').addEventListener('click', e => {
     store('tv-pages', pages);
     if(!TV_PAGES.some(p => pageOn(p.key))){ store('tv-pages', before); return; }      // keep at least one page
     startRotation();
-  }else if(b.dataset.rot){ store('tv-rotate', +b.dataset.rot); startRotation(); }
+  }else if(b.dataset.scoops){ store('tv-scoops', !scoopsOn()); drawScoops(); }
+  else if(b.dataset.rot){ store('tv-rotate', +b.dataset.rot); startRotation(); }
   else if(b.dataset.i !== undefined){ tvLoc = TV_CITIES[+b.dataset.i]; store('tv-location', tvLoc); drawAll(); loadCandles(true).then(drawAll); loadTvSun().then(drawAll); }
   else if(b.id === 'tv-reset'){
-    try{ ['tv-pages', 'tv-rotate', 'tv-location'].forEach(k => localStorage.removeItem(k)); }catch(e){}
+    try{ ['tv-pages', 'tv-rotate', 'tv-location', 'tv-scoops'].forEach(k => localStorage.removeItem(k)); }catch(e){}
     tvResolveLocation().then(l => { tvLoc = l; drawAll(); drawSettings(); }); startRotation();
   }
   else if(b.id === 'tv-close'){ closeSettings(); return; }
@@ -970,6 +1023,7 @@ let pointerTimer = null;
   setInterval(() => loadSheet().then(async () => { if(!store('tv-location')) tvLoc = await tvResolveLocation(); drawAll(); showPage(); }), 5 * 60 * 1000);
   window.addEventListener('online', () => { loadSiteData().then(drawAll); });
   window.addEventListener('offline', drawAll);
+  window.addEventListener('resize', () => drawScoops());
   setInterval(() => { const d = new Date(); if(d.getHours() === 3 && d.getMinutes() < 2 && navigator.onLine !== false) location.reload(); }, 60000);
 })();
 </script>

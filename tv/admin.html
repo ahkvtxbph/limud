@@ -132,6 +132,8 @@ code{background:var(--tint); padding:1px 5px; border-radius:4px; font-size:14px;
       <select id="s-city"></select>
       <label class="f">דפים שמוצגים בטלוויזיה</label>
       <div class="toggles" id="s-pages"></div>
+      <label class="f">פס סקופים מרוטר בתחתית המסך</label>
+      <div class="toggles"><label><input type="checkbox" id="s-scoops"> מוצג (מוסתר אוטומטית בשבת ובחג)</label></div>
       <label class="f" for="s-rotate">החלפת דף כל</label>
       <select id="s-rotate"><option value="10">10 שניות</option><option value="20">20 שניות</option><option value="30">30 שניות</option><option value="60">דקה</option></select>
     </details>
@@ -232,13 +234,14 @@ function daysValue(days){
   return [s, sh ? 'שבת' : ''].filter(Boolean).join(',');
 }
 function fromRows(rows){
-  const m = { settings: { city: '', pages: {}, rotate: '20' }, weekday: [], shabbat: [], lesson: [], message: [], extra: [] };
+  const m = { settings: { city: '', pages: {}, rotate: '20', scoops: true }, weekday: [], shabbat: [], lesson: [], message: [], extra: [] };
   const yes = v => /^(כן|yes|true|1|v|✓)$/i.test(String(v).trim());
   rows.forEach(r => {
     const [type, name, value, extra] = r.map(x => String(x || '').trim());
     if(/^הגדר/.test(type)){
       if(/^עיר|^מיקום/.test(name)){ m.settings.city = value; return; }
       if(/החלפה/.test(name)){ m.settings.rotate = value; return; }
+      if(/סקופ|רוטר/.test(name)){ m.settings.scoops = yes(value); return; }
       const p = /תפיל/.test(name) ? 'prayers' : /שיעור/.test(name) ? 'lessons' : /הודע/.test(name) ? 'messages' : /זמנ/.test(name) ? 'zmanim' : null;
       if(p){ m.settings.pages[p] = yes(value); return; }
     }
@@ -261,6 +264,7 @@ function toRows(m){
   if(m.settings.city) rows.push(['הגדרה', 'עיר', m.settings.city, '']);
   PAGES.forEach(p => rows.push(['הגדרה', p.row, m.settings.pages[p.key] === false ? 'לא' : 'כן', '']));
   rows.push(['הגדרה', 'החלפה כל', String(m.settings.rotate || 20), '']);
+  rows.push(['הגדרה', 'סקופים מרוטר', m.settings.scoops === false ? 'לא' : 'כן', '']);
   m.weekday.forEach(x => rows.push(['חול', x.name, timeValue(x), '']));
   m.shabbat.forEach(x => rows.push(['שבת', x.name, timeValue(x), x.eve ? 'ערב שבת' : 'שבת']));
   m.lesson.forEach(x => rows.push(['שיעור', x.name, timeValue(x), daysValue(x.days)]));
@@ -360,6 +364,7 @@ function drawList(kind){
 function drawSettings(){
   $('s-city').innerHTML = '<option value="">— לא נקבעה (לפי הבחירה בטלוויזיה) —</option>' + TV_CITIES.map(c => '<option' + (c.name === model.settings.city ? ' selected' : '') + '>' + c.name + '</option>').join('');
   $('s-pages').innerHTML = PAGES.map(p => '<label><input type="checkbox" data-page="' + p.key + '"' + (model.settings.pages[p.key] !== false ? ' checked' : '') + '> ' + p.he + '</label>').join('');
+  $('s-scoops').checked = model.settings.scoops !== false;
   $('s-rotate').value = ['10', '20', '30', '60'].indexOf(String(model.settings.rotate)) !== -1 ? String(model.settings.rotate) : '20';
 }
 function drawAll(){ drawSettings(); ['weekday', 'shabbat', 'lesson', 'message'].forEach(drawList); updateState(); }
@@ -420,6 +425,7 @@ document.querySelectorAll('.sec[data-kind]').forEach(sec => {
 function confirmDelete(it){ const n = it.name || it.title; return !n || window.confirm('למחוק את "' + n + '"?'); }
 $('s-city').addEventListener('change', () => { model.settings.city = $('s-city').value; ['weekday', 'shabbat', 'lesson'].forEach(drawList); updateState(); });
 $('s-rotate').addEventListener('change', () => { model.settings.rotate = $('s-rotate').value; updateState(); });
+$('s-scoops').addEventListener('change', () => { model.settings.scoops = $('s-scoops').checked; updateState(); });
 $('s-pages').addEventListener('change', e => {
   const k = e.target.dataset.page; if(!k) return;
   model.settings.pages[k] = e.target.checked;
