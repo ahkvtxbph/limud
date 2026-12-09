@@ -128,9 +128,11 @@ code{background:var(--tint); padding:1px 5px; border-radius:4px; font-size:14px;
       <div id="shot-box" class="hidden" style="margin-top:12px;">
         <img id="shot-img" alt="זמני התפילות — תמונה לשיתוף" style="width:100%; max-width:420px; border-radius:10px; border:1px solid var(--line-strong); display:block;">
         <div class="row-actions" style="flex-wrap:wrap; margin-top:8px;">
-          <button class="small primary" id="shot-share">שיתוף (וואטסאפ, מייל…)</button>
+          <button class="small primary" id="shot-share">שיתוף התמונה</button>
+          <button class="small" id="shot-text">שיתוף כטקסט</button>
           <a id="shot-dl" download="zmanei-tefilot.png"><button class="small">הורדת התמונה</button></a>
         </div>
+        <div id="shot-msg"></div>
         <p class="hint" style="font-size:13px; color:#5b6b7b; margin-top:6px;">התמונה נוצרת מהנתונים השמורים בגיליון — אם שיניתם משהו, שמרו קודם.</p>
       </div>
     </section>
@@ -494,7 +496,7 @@ $('e-logout').addEventListener('click', () => { store('tv-admin', null); locatio
 /* ---------- a picture of the prayer times, to share ----------
    The board itself (/tv/, in a hidden frame) works out the times — fixed ones and those by the day's
    zmanim — and this page draws them on a picture: weekdays and the coming Shabbat, with its parasha. */
-let shotBlob = null;
+let shotBlob = null, shotBoard = null;
 function waitFor(test, ms){
   return new Promise(res => {
     const t0 = Date.now();
@@ -576,6 +578,7 @@ $('e-shot').addEventListener('click', async () => {
   $('e-shot').disabled = true; note('e-msg', 'מכין את התמונה… (כמה שניות)', 'ok');
   try{
     const b = await readBoard();
+    shotBoard = b;
     const c = drawShot(b);
     shotBlob = await new Promise(r => c.toBlob(r, 'image/png'));
     const url = URL.createObjectURL(shotBlob);
@@ -585,15 +588,42 @@ $('e-shot').addEventListener('click', async () => {
   }catch(e){ note('e-msg', 'לא הצלחתי ליצור את התמונה. בדקו את החיבור לאינטרנט ונסו שוב.'); }
   $('e-shot').disabled = false;
 });
+// the times as text (WhatsApp formatting) — for browsers that can't share a picture (Firefox on Android)
+function shotText(b){
+  const lines = ['*זמני התפילות — ' + b.place + '*', ''];
+  const add = (title, note, name, list) => {
+    lines.push('*' + title + '*' + (note ? ' (' + note + ')' : ''));
+    if(name) lines.push('_' + name + '_');
+    list.forEach(r => lines.push(r.head ? '_' + r.head + '_' : r.name + ' — ' + r.time));
+    lines.push('');
+  };
+  add('תפילות ימי החול', b.wkNote, '', b.wk);
+  if(b.sh.length) add(b.shTitle || 'תפילות שבת', b.shNote, b.shName, b.sh);
+  lines.push('limood.org.il');
+  return lines.join('\n');
+}
+async function shareText(){
+  if(!shotBoard) return;
+  const text = shotText(shotBoard);
+  if(navigator.share){
+    try{ await navigator.share({ title: 'זמני התפילות', text }); return; }catch(e){ if(e && e.name === 'AbortError') return; }
+  }
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');   // no share menu: straight to WhatsApp
+}
 $('shot-share').addEventListener('click', async () => {
   if(!shotBlob) return;
   const file = new File([shotBlob], 'zmanei-tefilot.png', { type: 'image/png' });
   if(navigator.canShare && navigator.canShare({ files: [file] })){
-    try{ await navigator.share({ files: [file], title: 'זמני התפילות', text: 'זמני התפילות — limood.org.il' }); }catch(e){}
-  }else{
-    note('e-msg', 'השיתוף הישיר לא נתמך בדפדפן הזה — לחצו "הורדת התמונה" ושתפו אותה מהגלריה.', 'ok');
+    try{ await navigator.share({ files: [file], title: 'זמני התפילות' }); return; }catch(e){ if(e && e.name === 'AbortError') return; }
   }
+  // this browser (e.g. Firefox on Android) can't hand a picture to other apps: the picture opens by itself
+  // — a long press on it offers "share" / "save" — and the text can be shared instead
+  const w = window.open(URL.createObjectURL(shotBlob), '_blank');
+  note('shot-msg', 'הדפדפן הזה (למשל Firefox) לא פותח שיתוף של תמונות. ' +
+    (w ? 'התמונה נפתחה בלשונית חדשה — לחיצה ארוכה עליה ← "שיתוף" או "שמירה". ' : 'לחצו "הורדת התמונה" ושתפו אותה מהגלריה. ') +
+    'אפשר גם "שיתוף כטקסט", או לפתוח את דף הניהול בכרום — שם יש שיתוף ישיר.', 'ok');
 });
+$('shot-text').addEventListener('click', shareText);
 $('e-copy').addEventListener('click', async () => {
   const link = location.origin + '/tv/?sheet=' + encodeURIComponent(conn.url);
   try{ await navigator.clipboard.writeText(link); note('e-msg', 'הקישור הועתק. פותחים אותו פעם אחת בדפדפן של הטלוויזיה (או באפליקציה).', 'ok'); }
