@@ -1,3 +1,8 @@
+/* The board's Google sheet (the admin script, Code.gs): used by every screen that was not given another
+   one (?sheet=…) — so the TV app, which opens the board without a link, shows it too. Reading only;
+   changes need the admin password. */
+const TV_DEFAULT_SHEET = 'https://script.google.com/macros/s/AKfycbxDvcJ2z_SaZ1HlbSPglPLy97rR3OTTX7dS8B7TrV3B-XHWN84IPXZlhQgUC5PyBOkr/exec';
+
 /* Shared by the TV board (/tv/) and its admin page (/tv/admin.html): the places to choose from.
    Jerusalem and Tel Aviv first, the rest in alphabetical order. */
 const TV_CITIES = (function(){

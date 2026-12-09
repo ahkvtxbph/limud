@@ -492,6 +492,7 @@ window.addEventListener('beforeunload', e => { if(model && JSON.stringify(toRows
 (function start(){
   const s = store('tv-admin');
   if(s && s.url){ $('c-url').value = s.url; }
+  else if(typeof TV_DEFAULT_SHEET === 'string') $('c-url').value = TV_DEFAULT_SHEET;      // the board's own sheet
   if(s && s.url && s.password) connect(s.url, s.password, true);
 })();
 </script>

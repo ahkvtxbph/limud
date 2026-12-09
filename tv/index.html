@@ -594,7 +594,7 @@ function sheetFromCsv(text){
   return out;
 }
 function sheetUrl(){
-  const s = new URLSearchParams(location.search).get('sheet') || store('tv-sheet-url');
+  const s = new URLSearchParams(location.search).get('sheet') || store('tv-sheet-url') || (typeof TV_DEFAULT_SHEET === 'string' ? TV_DEFAULT_SHEET : '');
   if(!s) return null;
   if(/^https:\/\/(docs\.google\.com|script\.google\.com)\//.test(s)) return s;     // a published sheet, or the admin script (Code.gs)
   if(/^[\w-]{20,}$/.test(s)) return 'https://docs.google.com/spreadsheets/d/e/' + s + '/pub?output=csv';
