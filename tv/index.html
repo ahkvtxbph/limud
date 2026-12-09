@@ -140,6 +140,8 @@ body.pointer .gear{opacity:.8;}
 .ptimes li .t.rel{font-size:.8em; font-weight:700; color:inherit; direction:rtl; text-align:left;}
 .ptimes li.next{background:var(--now); color:var(--now-text);}
 .ptimes li.next .how{color:var(--now-text);}
+.sh-name{font-size:calc(var(--u) * 2.1 * var(--fit, 1)); font-weight:700; color:var(--gold-soft); margin-bottom:calc(var(--u) * .3);}
+.sh-name:empty{display:none;}
 .ptimes h3{font-size:calc(var(--u) * 1.8); color:var(--gold); margin:calc(var(--u) * .6) 0 calc(var(--u) * .2);}
 
 /* messages */
@@ -241,6 +243,7 @@ body.pointer .gear{opacity:.8;}
       </section>
       <section class="panel">
         <h2><span id="tv-sh-title">תפילות שבת</span> <small id="tv-sh-note"></small></h2>
+        <div class="sh-name" id="tv-sh-name"></div>
         <ul class="ptimes" id="tv-sh"></ul>
       </section>
     </section>
@@ -870,7 +873,12 @@ function drawPrayerTimes(now, rp){
     const fri = rp.start, sat = rp.shabbatDay || addDays(rp.start, 1);
     const zf = tvZmanim(fri), zs = tvZmanim(sat);
     $('tv-sh-title').textContent = rp.shabbatDay ? 'תפילות שבת' : 'תפילות החג';
-    $('tv-sh-note').textContent = (rp.names.join(' · ')) + ', ' + noYearHeb(sat);
+    $('tv-sh-note').textContent = noYearHeb(sat);
+    // which Shabbat / festival: its parasha, and what falls on it (Chanukah, Rosh Chodesh, Shabbat Mevarchim …)
+    const par = rp.shabbatDay && tvParasha && tvParasha.days && tvParasha.days[isoLocal(rp.shabbatDay)];
+    const festivals = rp.names.filter(n => n !== 'שבת');
+    $('tv-sh-name').textContent = [par && par.length ? 'פרשת ' + par.join('–') : ''].concat(festivals, shabbatSpecial(rp, now))
+      .filter((x, i, a) => x && a.indexOf(x) === i).join(' · ');
     const items = sh.shabbat.map(x => {
       const eve = x.day === 'ערב שבת';
       return Object.assign({ name: x.name, eve }, resolveTime(x.value, eve ? zf : zs, rp, eve ? fri : sat));
