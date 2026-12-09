@@ -1023,6 +1023,8 @@ let pointerTimer = null;
   setInterval(() => loadSheet().then(async () => { if(!store('tv-location')) tvLoc = await tvResolveLocation(); drawAll(); showPage(); }), 5 * 60 * 1000);
   window.addEventListener('online', () => { loadSiteData().then(drawAll); });
   window.addEventListener('offline', drawAll);
+  // a copy of the board for times without internet (tv/sw.js)
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('/tv/sw.js', { scope: '/tv/' }).catch(() => {});
   window.addEventListener('resize', () => drawScoops());
   setInterval(() => { const d = new Date(); if(d.getHours() === 3 && d.getMinutes() < 2 && navigator.onLine !== false) location.reload(); }, 60000);
 })();
