@@ -27,10 +27,20 @@ html, body{height:100%; overflow:hidden; background:var(--bg); color:var(--text)
 body{display:flex; align-items:center; justify-content:center;}
 .board{width:calc(var(--u) * 100); height:calc(var(--u) * 56.25); display:grid; gap:calc(var(--u) * 1.2);
   grid-template-rows:auto 1fr auto auto; padding:calc(var(--u) * 1.6) calc(var(--u) * 2);}
-/* the news strip (Rotter's scoops widget): its own size is fixed (30px high), so it is scaled up with the board */
-.ticker{position:relative; overflow:hidden; border-radius:calc(var(--u) * .5); background:#fff;}
+/* the zmanim strip: today's times (after nightfall, tomorrow's) scrolling along the bottom of every page */
+.ticker{position:relative; overflow:hidden; border-radius:calc(var(--u) * .5); background:var(--panel-2);
+  border:1px solid var(--line); height:calc(var(--u) * 3.4); font-size:calc(var(--u) * 1.9);}
 .ticker[hidden]{display:none;}
-.ticker iframe{position:absolute; top:0; right:0; border:0; height:30px; transform-origin:top right;}
+.ticker .lbl{position:absolute; top:0; bottom:0; right:0; z-index:2; display:flex; align-items:center; padding:0 calc(var(--u) * 1);
+  background:var(--gold); color:#14263A; font-weight:700; white-space:nowrap; box-shadow:calc(var(--u) * -.6) 0 calc(var(--u) * .8) var(--panel-2);}
+.ticker .track{position:absolute; top:0; bottom:0; right:0; display:flex; align-items:center; white-space:nowrap; will-change:transform;}
+.ticker .seg{display:flex; align-items:center;}
+.ticker .it{margin:0 calc(var(--u) * 1.1);}
+.ticker .it b{color:var(--gold-soft); font-variant-numeric:tabular-nums; margin-right:.4em; direction:ltr; unicode-bidi:isolate;}
+.ticker .it.past{opacity:.5;}
+.ticker .it.next{background:var(--now); color:var(--now-text); border-radius:calc(var(--u) * .4); padding:0 calc(var(--u) * .6);}
+.ticker .it.next b{color:var(--now-text);}
+.ticker .sep{color:var(--gold); opacity:.7;}
 
 /* top: date — clock — parasha */
 .top{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:calc(var(--u) * 2);}
@@ -110,7 +120,7 @@ body.pointer .gear{opacity:.8;}
 .pages{position:relative; min-height:0;}
 .page{position:absolute; inset:0; display:none; opacity:0; transition:opacity .6s;}
 .page.on{display:grid; opacity:1;}
-.page.main{grid-template-columns:1.25fr 1fr 1fr; gap:calc(var(--u) * 1.4);}
+.page.main{grid-template-columns:1fr 1fr; gap:calc(var(--u) * 1.4);}
 .page.two{grid-template-columns:1fr 1fr; gap:calc(var(--u) * 1.4);}
 .dots{display:flex; gap:calc(var(--u) * .5); align-items:center;}
 .dots i{width:calc(var(--u) * .8); height:calc(var(--u) * .8); border-radius:50%; background:var(--line); display:inline-block;}
@@ -202,10 +212,6 @@ body.pointer .gear{opacity:.8;}
   <div class="pages" id="tv-pages">
     <!-- page 1: the day -->
     <main class="page main" data-page="zmanim">
-      <section class="panel">
-        <h2><span id="tv-zmanim-title">זמני היום</span> <small id="tv-zmanim-note"></small></h2>
-        <ul class="zmanim" id="tv-zmanim"></ul>
-      </section>
       <section class="panel prayer">
         <h2>היום בתפילה</h2>
         <div class="now" id="tv-prayer-now"></div>
@@ -253,7 +259,7 @@ body.pointer .gear{opacity:.8;}
     </section>
   </div>
 
-  <div class="ticker" id="tv-ticker" hidden></div>
+  <div class="ticker" id="tv-ticker" hidden><div class="track" id="tv-ticker-track"></div><div class="lbl" id="tv-ticker-lbl">זמני היום</div></div>
 
   <footer class="foot">
     <span><span class="dot" id="tv-dot"></span><span id="tv-status"></span></span>
@@ -270,7 +276,7 @@ body.pointer .gear{opacity:.8;}
     <p>בוחרים עם החיצים בשלט ולוחצים OK. ההגדרות נשמרות במכשיר.</p>
     <h3>דפים שמוצגים</h3>
     <div class="toggles" id="tv-page-toggles"></div>
-    <h3>פס סקופים מרוטר <small class="src">(מוסתר בשבת ובחג ובלי אינטרנט)</small></h3>
+    <h3>פס זמני היום <small class="src">(בתחתית כל הדפים)</small></h3>
     <div class="toggles" id="tv-scoops-toggles"></div>
     <h3>החלפת דף כל</h3>
     <div class="toggles" id="tv-rotate-toggles"></div>
@@ -309,7 +315,7 @@ body.pointer .gear{opacity:.8;}
    Address options: ?city=ירושלים or ?lat=..&lon=..&name=..
    ===================================================================== */
 // TV_CITIES — in /tv/common.js
-const TV_PAGES = [{ key: 'zmanim', he: 'זמני היום' }, { key: 'prayers', he: 'זמני תפילות' }, { key: 'lessons', he: 'שיעורים' }, { key: 'messages', he: 'הודעות' }];
+const TV_PAGES = [{ key: 'zmanim', he: 'היום' }, { key: 'prayers', he: 'זמני תפילות' }, { key: 'lessons', he: 'שיעורים' }, { key: 'messages', he: 'הודעות' }];
 const TV_ROTATE = [10, 20, 30, 60];
 const DAY = 86400000;
 const $ = id => document.getElementById(id);
@@ -569,11 +575,11 @@ function sheetFromCsv(text){
   parseCsv(text).forEach(([type, name, value, extra]) => {
     if(!type || !name) return;
     if(/^הגדר/.test(type)){
-      if(/תפיל/.test(name)) out.pages.prayers = yes(value);
+      if(/פס זמני|סקופ|רוטר/.test(name)) out.scoops = yes(value);        // the strip ("סקופים מרוטר": its former name) — before "זמנ"
+      else if(/תפיל/.test(name)) out.pages.prayers = yes(value);
       else if(/זמנ/.test(name)) out.pages.zmanim = yes(value);
       else if(/הודע/.test(name)) out.pages.messages = yes(value);
       else if(/שיעור/.test(name)) out.pages.lessons = yes(value);
-      else if(/סקופ|רוטר/.test(name)) out.scoops = yes(value);
       else if(/החלפה/.test(name) && parseInt(value, 10) > 0) out.rotate = parseInt(value, 10);
       else if(/עיר|מיקום/.test(name)) out.city = value;
     }
@@ -633,47 +639,46 @@ function pageOn(key){
   return true;
 }
 function rotateSec(){ return store('tv-rotate') || (tvSheet && tvSheet.rotate) || 20; }
-function visiblePages(){ const v = TV_PAGES.filter(p => pageOn(p.key)); return v.length ? v : [TV_PAGES[0]]; }
+function visiblePages(){ const v = visiblePagesWithContent(); return v.length ? v : [TV_PAGES[0]]; }
 
-/* ---------- the news strip: Rotter's scoops (https://rotter.net/widgets/) ----------
-   On unless turned off here or in the sheet ("הגדרה, סקופים מרוטר, לא"). Never on Shabbat or Yom Tov
-   (from candle lighting to havdalah) and not when the device is offline. The frame is removed while
-   hidden, so nothing from it runs then. */
-const TV_SCOOPS_URL = 'https://rotter.net/widgets/scoops.html?layout=line';
+/* ---------- pages with nothing to show (no lessons, no current messages) leave the rotation ---------- */
+const tvEmpty = {};
+function visiblePagesWithContent(){ return TV_PAGES.filter(p => pageOn(p.key) && !tvEmpty[p.key]); }
+
+/* ---------- the zmanim strip: today's times scrolling along the bottom, on every page ----------
+   On unless turned off here or in the sheet ("הגדרה, פס זמני היום, לא"). */
 function scoopsOn(){
   const local = store('tv-scoops');
   if(local !== null && local !== undefined) return !!local;
   if(tvSheet && tvSheet.scoops !== undefined) return tvSheet.scoops;
   return true;
 }
-function inRestNow(now){
-  try{
-    const rp = tvRestPeriod(now);
-    return !!(rp && rp.candles && rp.havdala && now >= rp.candles && now < rp.havdala);
-  }catch(e){ return false; }
-}
+let tvTickerSig = '', tvTickerAnim = null;
 function drawScoops(now){
+  now = now || new Date();
   const box = $('tv-ticker');
-  const show = scoopsOn() && navigator.onLine !== false && !inRestNow(now || new Date());
-  if(!show){
-    if(!box.hidden){ box.hidden = true; box.innerHTML = ''; }
-    return;
-  }
-  if(!box.firstChild){
-    const f = document.createElement('iframe');
-    f.src = TV_SCOOPS_URL;
-    f.title = 'סקופים מרוטר.נט';
-    f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
-    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-    f.setAttribute('tabindex', '-1');                       // the remote's arrows stay on the board
-    box.appendChild(f);
-  }
+  if(!scoopsOn()){ box.hidden = true; tvTickerSig = ''; if(tvTickerAnim){ tvTickerAnim.cancel(); tvTickerAnim = null; } return; }
   box.hidden = false;
-  const k = Math.max(1, Math.min(3, window.innerWidth / 1280, window.innerHeight / 720));   // 30px on a 720p screen, larger on bigger ones
-  const f = box.firstChild;
-  f.style.width = (100 / k) + '%';
-  f.style.transform = 'scale(' + k + ')';
-  box.style.height = Math.round(30 * k) + 'px';
+  const z = tvZmanim(addDays(now, 0));
+  const tomorrow = z && now >= z.tzeit;
+  const zs = tomorrow ? tvZmanim(addDays(now, 1)) : z;
+  const next = zs ? zs.list.find(x => x.time > now) : null;
+  const items = zs ? zs.list.map(x => '<span class="it' + (x === next ? ' next' : (x.time <= now ? ' past' : '')) + '">' + x.label + '<b>' + hm(x.time) + '</b></span>')
+                   : ['<span class="it">אין זמנים למיקום זה</span>'];
+  const label = (tomorrow ? 'זמני מחר' : 'זמני היום') + ' · ' + tvLoc.name;
+  const sig = label + items.join('') + window.innerWidth;
+  if(sig === tvTickerSig) return;                            // the same: let it keep running smoothly
+  tvTickerSig = sig;
+  $('tv-ticker-lbl').textContent = label;
+  const seg = '<span class="seg">' + items.join('<span class="sep">◆</span>') + '<span class="sep">◆</span></span>';
+  const track = $('tv-ticker-track');
+  track.innerHTML = seg;
+  const w = track.firstChild.getBoundingClientRect().width || 1;
+  track.innerHTML = seg.repeat(Math.ceil(box.clientWidth / w) + 1);   // enough copies to fill the strip, for a seamless loop
+  if(tvTickerAnim) tvTickerAnim.cancel();
+  const speed = Math.max(60, box.clientWidth / 14);         // px per second: across the screen in ~14 s
+  tvTickerAnim = track.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + w + 'px)' }],
+                               { duration: w / speed * 1000, iterations: Infinity });
 }
 let tvPageIdx = 0, tvPageTimer = null;
 function showPage(){
@@ -726,22 +731,6 @@ function drawAll(){
   const par = tvParasha && tvParasha.days && tvParasha.days[isoLocal(hebDay)];
   $('tv-parasha').textContent = par && par.length ? 'פרשת ' + par.join('–') : '';
   $('tv-place').textContent = '📍 ' + tvLoc.name;
-
-  // zmanim — after nightfall, tomorrow's
-  const ul = $('tv-zmanim');
-  const showTomorrow = z && now >= z.tzeit;
-  const zs = showTomorrow ? tvZmanim(addDays(now, 1)) : z;
-  $('tv-zmanim-title').textContent = showTomorrow ? 'זמני מחר' : 'זמני היום';
-  $('tv-zmanim-note').textContent = showTomorrow ? 'יום ' + WEEKDAY_NAMES[addDays(now, 1).getDay()] : '';
-  if(!zs){ ul.innerHTML = '<li>אין זמנים למיקום זה</li>'; }
-  else{
-    const next = zs.list.find(x => x.time > now);
-    ul.innerHTML = zs.list.map(x => {
-      const cls = x === next ? 'next' : (x.time <= now ? 'past' : '');
-      const inAttr = x === next ? ' data-in="' + untilText(x.time - now) + '"' : '';
-      return '<li class="' + cls + '"><span>' + x.label + '</span><span class="t"' + inAttr + '>' + hm(x.time) + '</span></li>';
-    }).join('');
-  }
 
   // what the prayer needs now
   const pn = tvPrayerNow(now, z);
@@ -809,12 +798,15 @@ function drawAll(){
 // a long list (many lessons) shrinks until it fits its panel, instead of being cut off
 function fitLists(){
   if(window.matchMedia('(max-aspect-ratio: 1/1)').matches) return;        // a phone scrolls
-  // the day's page: each panel's text gets smaller until all of it fits (a short screen, the news strip…)
+  // the day's page: each panel's text grows or shrinks to fill its panel (the largest size that still fits)
   document.querySelectorAll('.page.main .panel').forEach(panel => {
     const page = panel.closest('.page'), wasOn = page.classList.contains('on');
     if(!wasOn){ page.style.visibility = 'hidden'; page.classList.add('on'); }
-    let scale = 1; panel.style.removeProperty('--fit');
-    while(panel.scrollHeight > panel.clientHeight + 1 && scale > 0.55){ scale -= 0.05; panel.style.setProperty('--fit', scale.toFixed(2)); }
+    const fits = k => { panel.style.setProperty('--fit', k.toFixed(3)); return panel.scrollHeight <= panel.clientHeight + 1; };
+    let lo = 0.55, hi = 2.2;
+    if(fits(hi)) lo = hi;
+    else for(let i = 0; i < 9; i++){ const mid = (lo + hi) / 2; if(fits(mid)) lo = mid; else hi = mid; }
+    fits(lo);
     if(!wasOn){ page.classList.remove('on'); page.style.visibility = ''; }
   });
   ['tv-wk', 'tv-sh', 'tv-ls-today', 'tv-ls-all'].forEach(id => {
@@ -912,6 +904,12 @@ function drawLessons(now, rp){
     return '<li><span>' + sdEsc(x.name) + '<span class="how">' + sdEsc(x.d.label) + '</span></span><span class="t' + (fixed ? '' : ' rel') + '">' + sdEsc(t) + '</span></li>';
   }).join('') || '<li><span>אין שיעורים קבועים</span></li>';
   $('tv-ls-demo').innerHTML = sh.demo ? '<span class="demo">הדגמה</span>' : '';
+  setEmpty('lessons', !lessons.length);
+}
+function setEmpty(key, empty){
+  if(!!tvEmpty[key] === empty) return;
+  tvEmpty[key] = empty;
+  showPage();                                   // the rotation and its dots follow at once
 }
 function drawMessages(now){
   const sh = tvSheet || TV_DEMO;
@@ -925,6 +923,7 @@ function drawMessages(now){
   $('tv-msgs').innerHTML = list.length ? list.map(x => '<article class="msg"><h3>' + sdEsc(x.title) + '</h3><p>' + sdEsc(x.text) + '</p></article>').join('')
     : '<article class="msg"><p>אין הודעות כרגע.</p></article>';
   $('tv-msg-demo').innerHTML = sh.demo ? '<span class="demo">הדגמה</span>' : '';
+  setEmpty('messages', !list.length);
 }
 
 /* ---------- the site's files ---------- */
