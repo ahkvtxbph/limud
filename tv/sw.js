@@ -31,7 +31,10 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const key = keyOf(url);
-    const fromNet = fetch(req).then(r => {
+    // the page itself and unversioned files: ask the server whether they changed (a short 304 when not),
+    // so a new version reaches the TV at once and not after the browser's 10-minute cache
+    const fresh = req.mode === 'navigate' || !/[?&]build=/.test(url.search);
+    const fromNet = (fresh ? fetch(url.href, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(req)).then(r => {
       if(r && r.ok && r.type === 'basic') cache.put(key, r.clone()).catch(() => {});
       return r;
     });
