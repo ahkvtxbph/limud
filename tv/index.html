@@ -49,7 +49,7 @@ body{display:flex; align-items:center; justify-content:center;}
 .clock .sec{font-size:.42em; color:var(--muted); margin-inline-start:.15em;}
 .dates{text-align:right;}
 .dates .wd{font-size:calc(var(--u) * 2.2); color:var(--gold);}
-.dates .heb{font-size:calc(var(--u) * 3.4); font-weight:700; line-height:1.15;}
+.dates .heb{font-size:calc(var(--u) * 3.4); font-weight:700; line-height:1.15; white-space:nowrap;}
 .dates .greg{font-size:calc(var(--u) * 1.9); color:var(--muted);}
 .side{text-align:left;}
 .side .parasha{font-size:calc(var(--u) * 3.2); font-weight:700; color:var(--gold-soft);}
@@ -115,7 +115,7 @@ body.pointer .gear{opacity:.8;}
 .settings .close{margin-top:calc(var(--u) * 1.2); width:100%;}
 
 /* labels of the day — under the date */
-.dates .labels{font-size:calc(var(--u) * 1.9); color:var(--gold); margin-top:calc(var(--u) * .3);}
+.top .labels{grid-column:1 / -1; text-align:right; font-size:calc(var(--u) * 1.9); color:var(--gold); margin-top:calc(var(--u) * .3);}
 .shabbat .special{font-size:calc(var(--u) * 1.7 * var(--fit, 1)); color:var(--gold); margin-bottom:calc(var(--u) * .5);}
 
 /* pages: one at a time on a TV, in turn */
@@ -187,7 +187,7 @@ body.pointer .gear{opacity:.8;}
   .ptimes li{font-size:calc(var(--u) * 4.6);}
   .ptimes h3, .page-title{font-size:calc(var(--u) * 4.6);}
   .msg h3{font-size:calc(var(--u) * 5);} .msg p{font-size:calc(var(--u) * 4.2);}
-  .dates .labels, .shabbat .special{font-size:calc(var(--u) * 4);}
+  .top .labels, .shabbat .special{font-size:calc(var(--u) * 4);}
   .toggles button{font-size:16px;}
   .msgs{grid-template-columns:1fr;}
   .settings .box{width:94vw;}
@@ -203,13 +203,13 @@ body.pointer .gear{opacity:.8;}
       <div class="wd" id="tv-weekday"></div>
       <div class="heb" id="tv-heb"></div>
       <div class="greg" id="tv-greg"></div>
-      <div class="labels" id="tv-labels"></div>
     </div>
     <div class="clock" id="tv-clock">--:--</div>
     <div class="side">
       <div class="parasha" id="tv-parasha"></div>
       <div class="place" id="tv-place"></div>
     </div>
+    <div class="labels" id="tv-labels"></div>
   </header>
 
   <div class="pages" id="tv-pages">
@@ -443,6 +443,33 @@ function dayLabels(day){
     if(i.category === 'holiday' && h && !/^ראש חודש|^ערב |^חנוכה/.test(h) && !labels.some(l => l.indexOf(h) !== -1 || h.indexOf(l) !== -1)) labels.push(h);
   });
   return labels;
+}
+
+// one line that must not wrap ("אור ל-ל׳ בכסלו תשפ״ז"): smaller until it fits its column
+function fitWidth(el){
+  el.style.fontSize = '';
+  const base = parseFloat(getComputedStyle(el).fontSize);
+  for(let k = 1; k > 0.6 && el.scrollWidth > el.clientWidth + 1; k -= 0.05) el.style.fontSize = (base * (k - 0.05)) + 'px';
+}
+// the day's labels in the site's words (shared.js): "ראש חודש טבת (יום א׳)", and Chanukah by the civil
+// day — "היום דולק נר ה׳, הערב מדליקים נר ו׳"
+function siteStyleLabels(labels, now, hebDay){
+  return labels.map(l => {
+    if(l === 'ראש חודש'){
+      try{ return getRoshChodeshLabel(hebDay, tvTz() || 'Asia/Jerusalem') || l; }catch(e){ return l; }
+    }
+    if(/^חנוכה — נר /.test(l)){
+      const g = sdDeriveFlags(tvFacts(addDays(now, 0)), 'ashkenaz', 'shacharit');   // the Hebrew day of the civil date
+      const n = g.chanukah ? g.chanukahDay : 0;
+      if(n >= 8) return 'חנוכה — היום נר ' + hebNum(8) + ' (היום האחרון, אין הדלקה הערב)';
+      if(n >= 1) return 'חנוכה — היום דולק נר ' + hebNum(n) + ', הערב מדליקים נר ' + hebNum(n + 1);
+      return 'חנוכה — הערב מדליקים נר ' + hebNum(1) + ' (הנר הראשון)';
+    }
+    return l;
+  }).concat(labels.some(l => /^חנוכה/.test(l)) ? [] : (() => {      // the day before: "ערב חנוכה", as the site
+    const g = sdDeriveFlags(tvFacts(addDays(hebDay, 1)), 'ashkenaz', 'shacharit');
+    return g.chanukah && g.chanukahDay === 1 ? ['ערב חנוכה'] : [];
+  })());
 }
 
 /* ---------- the next Shabbat / Yom Tov ---------- */
@@ -727,9 +754,10 @@ function drawAll(){
   // the date, and what today is (Rosh Chodesh, Chanukah …)
   const wd = WEEKDAY_NAMES[hebDay.getDay()];
   $('tv-weekday').textContent = afterSunset ? 'אור ליום ' + wd : 'יום ' + wd;
-  try{ $('tv-heb').textContent = getHebrewDisplay(hebDay); }catch(e){ $('tv-heb').textContent = ''; }
+  try{ $('tv-heb').textContent = (afterSunset ? 'אור ל-' : '') + getHebrewDisplay(hebDay); }catch(e){ $('tv-heb').textContent = ''; }
+  fitWidth($('tv-heb'));
   $('tv-greg').textContent = now.toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric' });
-  $('tv-labels').textContent = dayLabels(addDays(hebDay, 0)).join(' · ');
+  $('tv-labels').textContent = siteStyleLabels(dayLabels(addDays(hebDay, 0)), now, hebDay).join(' · ');
 
   const par = tvParasha && tvParasha.days && tvParasha.days[isoLocal(hebDay)];
   $('tv-parasha').textContent = par && par.length ? 'פרשת ' + par.join('–') : '';
