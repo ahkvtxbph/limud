@@ -121,9 +121,18 @@ code{background:var(--tint); padding:1px 5px; border-radius:4px; font-size:14px;
       <div class="row-actions" style="flex-wrap:wrap;">
         <button class="small" id="e-copy">העתקת קישור לטלוויזיה</button>
         <a href="/tv/" id="e-open" target="_blank" rel="noopener"><button class="small">פתיחת הלוח</button></a>
+        <button class="small" id="e-shot">📷 תמונת זמני התפילות לשיתוף</button>
         <button class="small ghost" id="e-logout">התנתקות</button>
       </div>
       <div id="e-msg"></div>
+      <div id="shot-box" class="hidden" style="margin-top:12px;">
+        <img id="shot-img" alt="זמני התפילות — תמונה לשיתוף" style="width:100%; max-width:420px; border-radius:10px; border:1px solid var(--line-strong); display:block;">
+        <div class="row-actions" style="flex-wrap:wrap; margin-top:8px;">
+          <button class="small primary" id="shot-share">שיתוף (וואטסאפ, מייל…)</button>
+          <a id="shot-dl" download="zmanei-tefilot.png"><button class="small">הורדת התמונה</button></a>
+        </div>
+        <p class="hint" style="font-size:13px; color:#5b6b7b; margin-top:6px;">התמונה נוצרת מהנתונים השמורים בגיליון — אם שיניתם משהו, שמרו קודם.</p>
+      </div>
     </section>
 
     <details class="card sec" open>
@@ -482,6 +491,109 @@ $('c-pass').addEventListener('keydown', e => { if(e.key === 'Enter') $('c-go').c
 $('sb-save').addEventListener('click', save);
 $('sb-undo').addEventListener('click', () => { if(window.confirm('לבטל את כל השינויים שלא נשמרו?')){ model = fromRows(JSON.parse(saved)); note('e-msg', ''); drawAll(); } });
 $('e-logout').addEventListener('click', () => { store('tv-admin', null); location.reload(); });
+/* ---------- a picture of the prayer times, to share ----------
+   The board itself (/tv/, in a hidden frame) works out the times — fixed ones and those by the day's
+   zmanim — and this page draws them on a picture: weekdays and the coming Shabbat, with its parasha. */
+let shotBlob = null;
+function waitFor(test, ms){
+  return new Promise(res => {
+    const t0 = Date.now();
+    (function tick(){ let v = null; try{ v = test(); }catch(e){} if(v || Date.now() - t0 > ms) return res(v); setTimeout(tick, 250); })();
+  });
+}
+function rowsOf(list){
+  const out = [];
+  if(!list) return out;
+  [...list.children].forEach(el => {
+    if(el.tagName === 'H3'){ out.push({ head: el.textContent.trim() }); return; }
+    const how = el.querySelector('.how'), t = el.querySelector('.t');
+    const first = el.querySelector('span');
+    let name = first ? first.textContent : el.textContent;
+    if(how) name = name.replace(how.textContent, '');
+    out.push({ name: name.trim(), how: how ? how.textContent.trim() : '', time: t ? t.textContent.trim() : '' });
+  });
+  return out;
+}
+async function readBoard(){
+  const f = document.createElement('iframe');
+  f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+  f.style.cssText = 'position:fixed; left:-4000px; top:0; width:1280px; height:720px; border:0;';
+  f.src = '/tv/?snapshot=1&sheet=' + encodeURIComponent(conn.url);
+  document.body.appendChild(f);
+  try{
+    const ok = await waitFor(() => { const d = f.contentDocument; return d && d.querySelector('#tv-wk li') && d.getElementById('tv-place').textContent.trim(); }, 20000);
+    if(!ok) throw new Error('timeout');
+    await new Promise(r => setTimeout(r, 2500));                     // the sheet and the site's data settle
+    const d = f.contentDocument, tx = id => (d.getElementById(id) || {}).textContent || '';
+    return {
+      place: tx('tv-place').replace('📍', '').trim(),
+      wkNote: tx('tv-wk-note').trim(), wk: rowsOf(d.getElementById('tv-wk')),
+      shTitle: tx('tv-sh-title').trim(), shNote: tx('tv-sh-note').trim(), shName: tx('tv-sh-name').trim(), sh: rowsOf(d.getElementById('tv-sh'))
+    };
+  }finally{ f.remove(); }
+}
+function drawShot(b){
+  const W = 1080, pad = 64, rowH = 76, gap = 12;
+  const rowsH = list => list.reduce((h, r) => h + (r.head ? 62 : rowH + gap), 0);
+  const H = 300 + 110 + rowsH(b.wk) + 150 + (b.shName ? 56 : 0) + rowsH(b.sh) + 120;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const F = (w, px) => w + ' ' + px + 'px "Assistant", "Heebo", system-ui, Arial, sans-serif';
+  x.fillStyle = '#0E2236'; x.fillRect(0, 0, W, H);
+  x.direction = 'rtl'; x.textBaseline = 'middle';
+  // header
+  x.fillStyle = '#D9B66B'; x.fillRect(0, 0, W, 10);
+  x.textAlign = 'right'; x.fillStyle = '#F4F1E8'; x.font = F(800, 72); x.fillText('זמני התפילות', W - pad, 110);
+  x.fillStyle = '#E9DCC0'; x.font = F(600, 40); x.fillText('📍 ' + b.place, W - pad, 185);
+  x.fillStyle = '#A9B8C8'; x.font = F(400, 30); x.fillText(new Date().toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric' }), W - pad, 240);
+  let y = 300;
+  function section(title, note, name, list){
+    x.textAlign = 'right'; x.fillStyle = '#D9B66B'; x.font = F(800, 46); x.fillText(title, W - pad, y + 30);
+    if(note){ x.textAlign = 'left'; x.direction = 'rtl'; x.fillStyle = '#A9B8C8'; x.font = F(400, 30); x.fillText(note, pad, y + 34); }
+    y += 70;
+    x.strokeStyle = '#2B4C6E'; x.lineWidth = 2; x.beginPath(); x.moveTo(pad, y); x.lineTo(W - pad, y); x.stroke();
+    y += 20;
+    if(name){ x.textAlign = 'right'; x.fillStyle = '#E9DCC0'; x.font = F(700, 36); x.fillText(name, W - pad, y + 22); y += 56; }
+    list.forEach(r => {
+      if(r.head){ x.textAlign = 'right'; x.fillStyle = '#D9B66B'; x.font = F(700, 34); x.fillText(r.head, W - pad, y + 30); y += 62; return; }
+      x.fillStyle = '#1B3A59'; roundRect(x, pad, y, W - 2 * pad, rowH, 14); x.fill();
+      x.textAlign = 'right'; x.direction = 'rtl'; x.fillStyle = '#F4F1E8'; x.font = F(600, 40); x.fillText(r.name, W - pad - 24, y + rowH / 2);
+      if(r.how){ const w = x.measureText(r.name).width; x.fillStyle = '#A9B8C8'; x.font = F(400, 24); x.fillText(r.how, W - pad - 24 - w - 16, y + rowH / 2 + 3); }
+      x.textAlign = 'left'; x.direction = 'ltr'; x.fillStyle = '#F4F1E8'; x.font = F(800, 42); x.fillText(r.time, pad + 24, y + rowH / 2);
+      x.direction = 'rtl';
+      y += rowH + gap;
+    });
+    y += 40;
+  }
+  section('תפילות ימי החול', b.wkNote, '', b.wk);
+  if(b.sh.length) section(b.shTitle || 'תפילות שבת', b.shNote, b.shName, b.sh);
+  x.textAlign = 'center'; x.direction = 'ltr'; x.fillStyle = '#D9B66B'; x.font = F(700, 30); x.fillText('limood.org.il', W / 2, H - 50);
+  return c;
+}
+function roundRect(x, l, t, w, h, r){ x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r); x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); }
+$('e-shot').addEventListener('click', async () => {
+  if(!conn) return;
+  $('e-shot').disabled = true; note('e-msg', 'מכין את התמונה… (כמה שניות)', 'ok');
+  try{
+    const b = await readBoard();
+    const c = drawShot(b);
+    shotBlob = await new Promise(r => c.toBlob(r, 'image/png'));
+    const url = URL.createObjectURL(shotBlob);
+    $('shot-img').src = url; $('shot-dl').href = url;
+    $('shot-box').classList.remove('hidden'); note('e-msg', '');
+    $('shot-box').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }catch(e){ note('e-msg', 'לא הצלחתי ליצור את התמונה. בדקו את החיבור לאינטרנט ונסו שוב.'); }
+  $('e-shot').disabled = false;
+});
+$('shot-share').addEventListener('click', async () => {
+  if(!shotBlob) return;
+  const file = new File([shotBlob], 'zmanei-tefilot.png', { type: 'image/png' });
+  if(navigator.canShare && navigator.canShare({ files: [file] })){
+    try{ await navigator.share({ files: [file], title: 'זמני התפילות', text: 'זמני התפילות — limood.org.il' }); }catch(e){}
+  }else{
+    note('e-msg', 'השיתוף הישיר לא נתמך בדפדפן הזה — לחצו "הורדת התמונה" ושתפו אותה מהגלריה.', 'ok');
+  }
+});
 $('e-copy').addEventListener('click', async () => {
   const link = location.origin + '/tv/?sheet=' + encodeURIComponent(conn.url);
   try{ await navigator.clipboard.writeText(link); note('e-msg', 'הקישור הועתק. פותחים אותו פעם אחת בדפדפן של הטלוויזיה (או באפליקציה).', 'ok'); }
