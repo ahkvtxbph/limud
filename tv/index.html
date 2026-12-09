@@ -82,9 +82,10 @@ body{display:flex; align-items:center; justify-content:center;}
 .rows li .t{font-weight:700; direction:ltr; font-variant-numeric:tabular-nums;}
 .rows li .sub{color:var(--muted); font-size:.8em;}
 .srcnote{font-size:calc(var(--u) * 1.2 * var(--fit, 1)); color:var(--muted); margin-top:calc(var(--u) * .4);}
-.upcoming{margin-top:auto; padding-top:calc(var(--u) * .8);}
+
 .upcoming h3{font-size:calc(var(--u) * 1.7 * var(--fit, 1)); color:var(--gold); margin-bottom:calc(var(--u) * .3);}
-.upcoming .rows li{font-size:calc(var(--u) * 1.55 * var(--fit, 1));}
+.upcoming .rows li{font-size:calc(var(--u) * 1.8 * var(--fit, 1)); flex-direction:column; padding:calc(var(--u) * .45 * var(--fit, 1)) 0;}
+.upcoming .rows li .sub{font-size:.8em;}
 
 /* bottom line */
 .foot{display:flex; justify-content:space-between; align-items:center; font-size:calc(var(--u) * 1.35); color:var(--muted);}
@@ -120,7 +121,8 @@ body.pointer .gear{opacity:.8;}
 .pages{position:relative; min-height:0;}
 .page{position:absolute; inset:0; display:none; opacity:0; transition:opacity .6s;}
 .page.on{display:grid; opacity:1;}
-.page.main{grid-template-columns:1fr 1fr; gap:calc(var(--u) * 1.4);}
+.page.main{grid-template-columns:1.1fr 1.1fr 1fr; gap:calc(var(--u) * 1.4);}
+.page.main.no-up{grid-template-columns:1fr 1fr;}
 .page.two{grid-template-columns:1fr 1fr; gap:calc(var(--u) * 1.4);}
 .dots{display:flex; gap:calc(var(--u) * .5); align-items:center;}
 .dots i{width:calc(var(--u) * .8); height:calc(var(--u) * .8); border-radius:50%; background:var(--line); display:inline-block;}
@@ -224,10 +226,10 @@ body.pointer .gear{opacity:.8;}
         <div class="special" id="tv-shabbat-special"></div>
         <ul class="rows" id="tv-shabbat"></ul>
         <div class="srcnote" id="tv-shabbat-src"></div>
-        <div class="upcoming">
-          <h3>בקרוב</h3>
-          <ul class="rows" id="tv-upcoming"></ul>
-        </div>
+      </section>
+      <section class="panel upcoming">
+        <h2>בקרוב</h2>
+        <ul class="rows" id="tv-upcoming"></ul>
       </section>
     </main>
     <!-- page 2: prayer times -->
@@ -783,7 +785,8 @@ function drawAll(){
     if(/^חנוכה/.test(name)) name = 'חנוכה — נר ראשון';
     return '<li><span>' + sdEsc(name) + '</span><span class="sub">' + WEEKDAY_NAMES[d.getDay()] + ', ' + sdEsc(noYearHeb(d)) + '</span></li>';
   }).join('');
-  $('tv-upcoming').parentElement.style.display = up.length ? '' : 'none';
+  $('tv-upcoming').closest('.panel').style.display = up.length ? '' : 'none';
+  $('tv-pages').querySelector('.page.main').classList.toggle('no-up', !up.length);
 
   drawPrayerTimes(now, rp);
   drawLessons(now, rp);
