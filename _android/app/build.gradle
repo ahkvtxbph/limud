@@ -1,0 +1,41 @@
+plugins { id 'com.android.application' }
+
+// Signing: from the environment (GitHub Actions secrets). Without them the build is signed with
+// the debug key — fine for trying the app, but an update must be signed with the same key as before.
+def ks = System.getenv('ANDROID_KEYSTORE_FILE')
+
+android {
+    namespace 'il.org.limood.tv'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'il.org.limood.tv'
+        minSdk 21
+        targetSdk 34
+        versionCode Integer.parseInt(System.getenv('APP_VERSION_CODE') ?: '1')
+        versionName System.getenv('APP_VERSION_NAME') ?: '1.0'
+    }
+
+    signingConfigs {
+        release {
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ANDROID_KEY_ALIAS') ?: 'limood'
+                keyPassword System.getenv('ANDROID_KEY_PASSWORD') ?: System.getenv('ANDROID_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ks ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
