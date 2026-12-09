@@ -894,6 +894,62 @@ function drawPrayerTimes(now, rp){
     $('tv-sh').innerHTML = rows.join('');
   }
 }
+/* A week's prayer times (Sunday to Shabbat), for the admin page's picture to share: offset 0 = this week,
+   1 = next week. Weekdays as a table (a time for each day — those by the zmanim change from day to day;
+   on Friday only Shacharit), the week's Shabbat as on the prayer-times page. */
+function tvWeekSchedule(offset){
+  const sh = tvSheet || TV_DEMO;
+  const now = new Date();
+  const sun = addDays(addDays(now, 0), -now.getDay() + 7 * (offset || 0));
+  const LET = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'];
+  const days = LET.map((l, i) => {
+    const d = addDays(sun, i);
+    return { d, label: 'יום ' + l, heb: noYearHeb(d), greg: d.getDate() + '.' + (d.getMonth() + 1), rest: restDay(tvFacts(d)), z: tvZmanim(d) };
+  });
+  const rows = sh.weekday.map(x => ({
+    name: x.name,
+    times: days.map((dd, i) => {
+      if(dd.rest) return '';
+      if(i === 5 && !/שחרית|ותיקין|נץ/.test(x.name)) return '';       // Friday: the morning only
+      const r = resolveTime(x.value, dd.z, null, dd.d);
+      return r.time ? hm(r.time) : (r.text || '');
+    })
+  })).filter(r => r.times.some(Boolean));
+  const fri = days[5].d;
+  const rp = tvRestPeriod(new Date(fri.getFullYear(), fri.getMonth(), fri.getDate(), 12));
+  let shabbat = null;
+  if(rp){
+    const sat = rp.shabbatDay || addDays(rp.start, 1), zf = tvZmanim(rp.start), zs = tvZmanim(sat);
+    const par = rp.shabbatDay && tvParasha && tvParasha.days && tvParasha.days[isoLocal(rp.shabbatDay)];
+    const out = [];
+    let last = null;
+    sh.shabbat.forEach(x => {
+      const eve = x.day === 'ערב שבת';
+      if(last !== eve){ out.push({ head: eve ? (rp.shabbatDay ? 'ערב שבת' : 'ערב החג') + ' — יום ' + WEEKDAY_NAMES[rp.start.getDay()] + ' ' + rp.start.getDate() + '.' + (rp.start.getMonth() + 1) : (rp.shabbatDay ? 'שבת' : 'החג') }); last = eve; }
+      const r = resolveTime(x.value, eve ? zf : zs, rp, eve ? rp.start : sat);
+      out.push({ name: x.name, how: r.how || '', time: r.time ? hm(r.time) : (r.text || '') });
+    });
+    out.push({ head: 'זמני השבת' });
+    out.push({ name: 'הדלקת נרות', how: rp.candleMin + ' דק׳ לפני השקיעה', time: hm(rp.candles) });
+    out.push({ name: 'צאת ' + (rp.shabbatDay && rp.names.length === 1 ? 'השבת' : 'החג'), how: '', time: hm(rp.havdala) });
+    out.push({ name: 'רבנו תם', how: '', time: hm(rp.rt) });
+    shabbat = {
+      title: rp.shabbatDay ? 'שבת' : 'החג',
+      note: noYearHeb(sat) + ' · ' + sat.getDate() + '.' + (sat.getMonth() + 1),
+      name: [par && par.length ? 'פרשת ' + par.join('–') : ''].concat(rp.names.filter(n => n !== 'שבת'), shabbatSpecial(rp, now))
+        .filter((v, i, a) => v && a.indexOf(v) === i).join(' · '),
+      rows: out
+    };
+  }
+  return {
+    place: tvLoc.name,
+    title: offset ? 'השבוע הבא' : 'השבוע',
+    range: days[0].heb + ' – ' + (shabbat ? noYearHeb(addDays(sun, 6)) : days[5].heb),
+    gregRange: days[0].greg + ' – ' + addDays(sun, 6).getDate() + '.' + (addDays(sun, 6).getMonth() + 1) + '.' + addDays(sun, 6).getFullYear(),
+    days: days.map(d => ({ label: d.label, heb: d.heb, greg: d.greg, rest: d.rest })),
+    rows, shabbat
+  };
+}
 /* lessons: column D says on which days ("א-ה", "ב,ד", "שלישי", "שבת", "מוצאי שבת", empty = every day) */
 const TV_DAY_LETTERS = { 'א': 0, 'ב': 1, 'ג': 2, 'ד': 3, 'ה': 4, 'ו': 5, 'ש': 6 };
 const TV_DAY_WORDS = { 'ראשון': 0, 'שני': 1, 'שלישי': 2, 'רביעי': 3, 'חמישי': 4, 'שישי': 5, 'ערב שבת': 5, 'שבת': 6, 'שבת קודש': 6 };
