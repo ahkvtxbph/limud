@@ -52,29 +52,29 @@ body{display:flex; align-items:center; justify-content:center;}
 .panel h2 small{font-size:.7em; color:var(--muted); font-weight:400;}
 
 .zmanim{list-style:none; display:flex; flex-direction:column; justify-content:space-between; flex:1;}
-.zmanim li{display:flex; justify-content:space-between; align-items:baseline; font-size:calc(var(--u) * 1.75);
-  padding:calc(var(--u) * .18) calc(var(--u) * .7); border-radius:calc(var(--u) * .5);}
+.zmanim li{display:flex; justify-content:space-between; align-items:baseline; font-size:calc(var(--u) * 1.75 * var(--fit, 1));
+  padding:calc(var(--u) * .18 * var(--fit, 1)) calc(var(--u) * .7); border-radius:calc(var(--u) * .5);}
 .zmanim li .t{font-weight:700; font-variant-numeric:tabular-nums; direction:ltr;}
 .zmanim li.past{color:var(--muted); opacity:.55;}
 .zmanim li.next{background:var(--now); color:var(--now-text);}
 .zmanim li.next .t::after{content:attr(data-in); font-weight:400; font-size:.75em; margin-inline-start:.6em; opacity:.9;}
 
-.prayer .now{font-size:calc(var(--u) * 2.5); font-weight:700; margin-bottom:calc(var(--u) * .6);}
-.pills{list-style:none; display:flex; flex-direction:column; gap:calc(var(--u) * .45);}
-.pills li{font-size:calc(var(--u) * 1.8); background:var(--panel-2); border-radius:calc(var(--u) * .5); padding:calc(var(--u) * .35) calc(var(--u) * .8);}
+.prayer .now{font-size:calc(var(--u) * 2.5 * var(--fit, 1)); font-weight:700; margin-bottom:calc(var(--u) * .6);}
+.pills{list-style:none; display:flex; flex-direction:column; gap:calc(var(--u) * .45 * var(--fit, 1));}
+.pills li{font-size:calc(var(--u) * 1.8 * var(--fit, 1)); background:var(--panel-2); border-radius:calc(var(--u) * .5); padding:calc(var(--u) * .35 * var(--fit, 1)) calc(var(--u) * .8);}
 .pills li.key{border-inline-start:calc(var(--u) * .35) solid var(--gold);}
 
-.shabbat .name{font-size:calc(var(--u) * 2.4); font-weight:700; color:var(--gold-soft);}
-.shabbat .when{font-size:calc(var(--u) * 1.5); color:var(--muted); margin-bottom:calc(var(--u) * .5);}
+.shabbat .name{font-size:calc(var(--u) * 2.4 * var(--fit, 1)); font-weight:700; color:var(--gold-soft);}
+.shabbat .when{font-size:calc(var(--u) * 1.5 * var(--fit, 1)); color:var(--muted); margin-bottom:calc(var(--u) * .5);}
 .rows{list-style:none;}
-.rows li{display:flex; justify-content:space-between; font-size:calc(var(--u) * 1.8); padding:calc(var(--u) * .25) 0; border-bottom:1px dashed var(--line);}
+.rows li{display:flex; justify-content:space-between; font-size:calc(var(--u) * 1.8 * var(--fit, 1)); padding:calc(var(--u) * .25 * var(--fit, 1)) 0; border-bottom:1px dashed var(--line);}
 .rows li:last-child{border-bottom:0;}
 .rows li .t{font-weight:700; direction:ltr; font-variant-numeric:tabular-nums;}
 .rows li .sub{color:var(--muted); font-size:.8em;}
-.srcnote{font-size:calc(var(--u) * 1.2); color:var(--muted); margin-top:calc(var(--u) * .4);}
+.srcnote{font-size:calc(var(--u) * 1.2 * var(--fit, 1)); color:var(--muted); margin-top:calc(var(--u) * .4);}
 .upcoming{margin-top:auto; padding-top:calc(var(--u) * .8);}
-.upcoming h3{font-size:calc(var(--u) * 1.7); color:var(--gold); margin-bottom:calc(var(--u) * .3);}
-.upcoming .rows li{font-size:calc(var(--u) * 1.55);}
+.upcoming h3{font-size:calc(var(--u) * 1.7 * var(--fit, 1)); color:var(--gold); margin-bottom:calc(var(--u) * .3);}
+.upcoming .rows li{font-size:calc(var(--u) * 1.55 * var(--fit, 1));}
 
 /* bottom line */
 .foot{display:flex; justify-content:space-between; align-items:center; font-size:calc(var(--u) * 1.35); color:var(--muted);}
@@ -104,7 +104,7 @@ body.pointer .gear{opacity:.8;}
 
 /* labels of the day — under the date */
 .dates .labels{font-size:calc(var(--u) * 1.9); color:var(--gold); margin-top:calc(var(--u) * .3);}
-.shabbat .special{font-size:calc(var(--u) * 1.7); color:var(--gold); margin-bottom:calc(var(--u) * .5);}
+.shabbat .special{font-size:calc(var(--u) * 1.7 * var(--fit, 1)); color:var(--gold); margin-bottom:calc(var(--u) * .5);}
 
 /* pages: one at a time on a TV, in turn */
 .pages{position:relative; min-height:0;}
@@ -809,6 +809,14 @@ function drawAll(){
 // a long list (many lessons) shrinks until it fits its panel, instead of being cut off
 function fitLists(){
   if(window.matchMedia('(max-aspect-ratio: 1/1)').matches) return;        // a phone scrolls
+  // the day's page: each panel's text gets smaller until all of it fits (a short screen, the news strip…)
+  document.querySelectorAll('.page.main .panel').forEach(panel => {
+    const page = panel.closest('.page'), wasOn = page.classList.contains('on');
+    if(!wasOn){ page.style.visibility = 'hidden'; page.classList.add('on'); }
+    let scale = 1; panel.style.removeProperty('--fit');
+    while(panel.scrollHeight > panel.clientHeight + 1 && scale > 0.55){ scale -= 0.05; panel.style.setProperty('--fit', scale.toFixed(2)); }
+    if(!wasOn){ page.classList.remove('on'); page.style.visibility = ''; }
+  });
   ['tv-wk', 'tv-sh', 'tv-ls-today', 'tv-ls-all'].forEach(id => {
     const ul = $(id); if(!ul) return;
     const page = ul.closest('.page'), wasOn = page.classList.contains('on');
@@ -956,7 +964,7 @@ $('tv-settings').addEventListener('click', e => {
     store('tv-pages', pages);
     if(!TV_PAGES.some(p => pageOn(p.key))){ store('tv-pages', before); return; }      // keep at least one page
     startRotation();
-  }else if(b.dataset.scoops){ store('tv-scoops', !scoopsOn()); drawScoops(); }
+  }else if(b.dataset.scoops){ store('tv-scoops', !scoopsOn()); drawScoops(); fitLists(); }
   else if(b.dataset.rot){ store('tv-rotate', +b.dataset.rot); startRotation(); }
   else if(b.dataset.i !== undefined){ tvLoc = TV_CITIES[+b.dataset.i]; store('tv-location', tvLoc); drawAll(); loadCandles(true).then(drawAll); loadTvSun().then(drawAll); }
   else if(b.id === 'tv-reset'){
@@ -1025,7 +1033,7 @@ let pointerTimer = null;
   window.addEventListener('offline', drawAll);
   // a copy of the board for times without internet (tv/sw.js)
   if('serviceWorker' in navigator) navigator.serviceWorker.register('/tv/sw.js', { scope: '/tv/' }).catch(() => {});
-  window.addEventListener('resize', () => drawScoops());
+  window.addEventListener('resize', () => { drawScoops(); fitLists(); });
   setInterval(() => { const d = new Date(); if(d.getHours() === 3 && d.getMinutes() < 2 && navigator.onLine !== false) location.reload(); }, 60000);
 })();
 </script>
