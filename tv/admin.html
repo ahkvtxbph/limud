@@ -121,7 +121,8 @@ code{background:var(--tint); padding:1px 5px; border-radius:4px; font-size:14px;
       <div class="row-actions" style="flex-wrap:wrap;">
         <button class="small" id="e-copy">העתקת קישור לטלוויזיה</button>
         <a href="/tv/" id="e-open" target="_blank" rel="noopener"><button class="small">פתיחת הלוח</button></a>
-        <button class="small" id="e-shot">📷 תמונת זמני התפילות לשיתוף</button>
+        <button class="small" id="e-shot0">📷 זמני התפילות — השבוע</button>
+        <button class="small" id="e-shot1">📷 זמני התפילות — השבוע הבא</button>
         <button class="small ghost" id="e-logout">התנתקות</button>
       </div>
       <div id="e-msg"></div>
@@ -493,118 +494,126 @@ $('c-pass').addEventListener('keydown', e => { if(e.key === 'Enter') $('c-go').c
 $('sb-save').addEventListener('click', save);
 $('sb-undo').addEventListener('click', () => { if(window.confirm('לבטל את כל השינויים שלא נשמרו?')){ model = fromRows(JSON.parse(saved)); note('e-msg', ''); drawAll(); } });
 $('e-logout').addEventListener('click', () => { store('tv-admin', null); location.reload(); });
-/* ---------- a picture of the prayer times, to share ----------
-   The board itself (/tv/, in a hidden frame) works out the times — fixed ones and those by the day's
-   zmanim — and this page draws them on a picture: weekdays and the coming Shabbat, with its parasha. */
-let shotBlob = null, shotBoard = null;
+/* ---------- the week's prayer times as a picture (and as text), to share ----------
+   The board itself (/tv/, in a hidden frame) works out the week — fixed times and those by each day's
+   zmanim, the week's Shabbat with its parasha (tvWeekSchedule) — and this page draws it. */
+let shotBlob = null, shotWeek = null;
 function waitFor(test, ms){
   return new Promise(res => {
     const t0 = Date.now();
     (function tick(){ let v = null; try{ v = test(); }catch(e){} if(v || Date.now() - t0 > ms) return res(v); setTimeout(tick, 250); })();
   });
 }
-function rowsOf(list){
-  const out = [];
-  if(!list) return out;
-  [...list.children].forEach(el => {
-    if(el.tagName === 'H3'){ out.push({ head: el.textContent.trim() }); return; }
-    const how = el.querySelector('.how'), t = el.querySelector('.t');
-    const first = el.querySelector('span');
-    let name = first ? first.textContent : el.textContent;
-    if(how) name = name.replace(how.textContent, '');
-    out.push({ name: name.trim(), how: how ? how.textContent.trim() : '', time: t ? t.textContent.trim() : '' });
-  });
-  return out;
-}
-async function readBoard(){
+async function readWeek(offset){
   const f = document.createElement('iframe');
   f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
   f.style.cssText = 'position:fixed; left:-4000px; top:0; width:1280px; height:720px; border:0;';
   f.src = '/tv/?snapshot=1&sheet=' + encodeURIComponent(conn.url);
   document.body.appendChild(f);
   try{
-    const ok = await waitFor(() => { const d = f.contentDocument; return d && d.querySelector('#tv-wk li') && d.getElementById('tv-place').textContent.trim(); }, 20000);
+    const ok = await waitFor(() => { const d = f.contentDocument; return d && d.querySelector('#tv-wk li') && d.getElementById('tv-place').textContent.trim() && f.contentWindow.tvWeekSchedule; }, 20000);
     if(!ok) throw new Error('timeout');
     await new Promise(r => setTimeout(r, 2500));                     // the sheet and the site's data settle
-    const d = f.contentDocument, tx = id => (d.getElementById(id) || {}).textContent || '';
-    return {
-      place: tx('tv-place').replace('📍', '').trim(),
-      wkNote: tx('tv-wk-note').trim(), wk: rowsOf(d.getElementById('tv-wk')),
-      shTitle: tx('tv-sh-title').trim(), shNote: tx('tv-sh-note').trim(), shName: tx('tv-sh-name').trim(), sh: rowsOf(d.getElementById('tv-sh'))
-    };
+    return f.contentWindow.tvWeekSchedule(offset);
   }finally{ f.remove(); }
 }
-function drawShot(b){
-  const W = 1080, pad = 64, rowH = 76, gap = 12;
-  const rowsH = list => list.reduce((h, r) => h + (r.head ? 62 : rowH + gap), 0);
-  const H = 300 + 110 + rowsH(b.wk) + 150 + (b.shName ? 56 : 0) + rowsH(b.sh) + 120;
+function roundRect(x, l, t, w, h, r){ x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r); x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); }
+function drawWeek(w){
+  const W = 1080, pad = 48, nameW = 300, rowH = 70, gap = 8;
+  const cols = w.days.length, colW = (W - 2 * pad - nameW) / cols;
+  const shRows = w.shabbat ? w.shabbat.rows : [];
+  const shH = shRows.reduce((h, r) => h + (r.head ? 58 : 66 + gap), 0);
+  const H = 320 + 120 + w.rows.length * (rowH + gap) + (w.shabbat ? 150 + (w.shabbat.name ? 54 : 0) + shH : 0) + 110;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d');
-  const F = (w, px) => w + ' ' + px + 'px "Assistant", "Heebo", system-ui, Arial, sans-serif';
-  x.fillStyle = '#0E2236'; x.fillRect(0, 0, W, H);
-  x.direction = 'rtl'; x.textBaseline = 'middle';
-  // header
+  const F = (wt, px) => wt + ' ' + px + 'px "Assistant", "Heebo", system-ui, Arial, sans-serif';
+  const T = (txt, X, Y, align, dir) => { x.textAlign = align; x.direction = dir || "rtl"; x.fillText(txt, X, Y); };
+  x.fillStyle = '#0E2236'; x.fillRect(0, 0, W, H); x.textBaseline = 'middle';
   x.fillStyle = '#D9B66B'; x.fillRect(0, 0, W, 10);
-  x.textAlign = 'right'; x.fillStyle = '#F4F1E8'; x.font = F(800, 72); x.fillText('זמני התפילות', W - pad, 110);
-  x.fillStyle = '#E9DCC0'; x.font = F(600, 40); x.fillText('📍 ' + b.place, W - pad, 185);
-  x.fillStyle = '#A9B8C8'; x.font = F(400, 30); x.fillText(new Date().toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric' }), W - pad, 240);
-  let y = 300;
-  function section(title, note, name, list){
-    x.textAlign = 'right'; x.fillStyle = '#D9B66B'; x.font = F(800, 46); x.fillText(title, W - pad, y + 30);
-    if(note){ x.textAlign = 'left'; x.direction = 'rtl'; x.fillStyle = '#A9B8C8'; x.font = F(400, 30); x.fillText(note, pad, y + 34); }
-    y += 70;
-    x.strokeStyle = '#2B4C6E'; x.lineWidth = 2; x.beginPath(); x.moveTo(pad, y); x.lineTo(W - pad, y); x.stroke();
-    y += 20;
-    if(name){ x.textAlign = 'right'; x.fillStyle = '#E9DCC0'; x.font = F(700, 36); x.fillText(name, W - pad, y + 22); y += 56; }
-    list.forEach(r => {
-      if(r.head){ x.textAlign = 'right'; x.fillStyle = '#D9B66B'; x.font = F(700, 34); x.fillText(r.head, W - pad, y + 30); y += 62; return; }
-      x.fillStyle = '#1B3A59'; roundRect(x, pad, y, W - 2 * pad, rowH, 14); x.fill();
-      x.textAlign = 'right'; x.direction = 'rtl'; x.fillStyle = '#F4F1E8'; x.font = F(600, 40); x.fillText(r.name, W - pad - 24, y + rowH / 2);
-      if(r.how){ const w = x.measureText(r.name).width; x.fillStyle = '#A9B8C8'; x.font = F(400, 24); x.fillText(r.how, W - pad - 24 - w - 16, y + rowH / 2 + 3); }
-      x.textAlign = 'left'; x.direction = 'ltr'; x.fillStyle = '#F4F1E8'; x.font = F(800, 42); x.fillText(r.time, pad + 24, y + rowH / 2);
-      x.direction = 'rtl';
-      y += rowH + gap;
+  x.fillStyle = '#F4F1E8'; x.font = F(800, 64); T('זמני התפילות — ' + w.title, W - pad, 100, 'right');
+  x.fillStyle = '#E9DCC0'; x.font = F(600, 38); T('📍 ' + w.place, W - pad, 172, 'right');
+  x.fillStyle = '#A9B8C8'; x.font = F(400, 30); T(w.range, W - pad, 222, 'right');
+  x.font = F(400, 26); T(w.gregRange, W - pad, 262, 'right', 'ltr');
+  let y = 320;
+  // weekdays: a table
+  x.fillStyle = '#D9B66B'; x.font = F(800, 42); T('ימי החול', W - pad, y + 24, 'right');
+  y += 62;
+  const colX = i => W - pad - nameW - colW * i - colW / 2;          // day i's centre (Sunday at the right)
+  w.days.forEach((d, i) => {
+    x.fillStyle = d.rest ? '#7F8FA0' : '#E9DCC0'; x.font = F(700, 28); T(d.label.replace('יום ', ''), colX(i), y + 4, 'center');
+    x.fillStyle = '#A9B8C8'; x.font = F(400, 20); T(d.rest ? 'יום טוב' : d.greg, colX(i), y + 34, 'center', 'ltr');
+  });
+  y += 58;
+  w.rows.forEach((r, k) => {
+    x.fillStyle = k % 2 ? '#15304B' : '#1B3A59'; roundRect(x, pad, y, W - 2 * pad, rowH, 12); x.fill();
+    x.fillStyle = '#F4F1E8'; x.font = F(600, 32);
+    let name = r.name; while(x.measureText(name).width > nameW - 30 && name.length > 3) name = name.slice(0, -1);
+    T(name === r.name ? name : name + '…', W - pad - 18, y + rowH / 2, 'right');
+    r.times.forEach((t, i) => {
+      x.fillStyle = '#F4F1E8'; x.font = F(800, /^\d/.test(t) ? 30 : 20);
+      T(t || '—', colX(i), y + rowH / 2, 'center', /^\d/.test(t) ? 'ltr' : 'rtl');
     });
+    y += rowH + gap;
+  });
+  // the week's Shabbat
+  if(w.shabbat){
     y += 40;
+    x.fillStyle = '#D9B66B'; x.font = F(800, 42); T(w.shabbat.title, W - pad, y + 24, 'right');
+    x.fillStyle = '#A9B8C8'; x.font = F(400, 28); T(w.shabbat.note, pad, y + 28, 'left');
+    y += 60;
+    x.strokeStyle = '#2B4C6E'; x.lineWidth = 2; x.beginPath(); x.moveTo(pad, y); x.lineTo(W - pad, y); x.stroke();
+    y += 16;
+    if(w.shabbat.name){ x.fillStyle = '#E9DCC0'; x.font = F(700, 34); T(w.shabbat.name, W - pad, y + 22, 'right'); y += 54; }
+    shRows.forEach(r => {
+      if(r.head){ x.fillStyle = '#D9B66B'; x.font = F(700, 30); T(r.head, W - pad, y + 30, 'right'); y += 58; return; }
+      x.fillStyle = '#1B3A59'; roundRect(x, pad, y, W - 2 * pad, 66, 12); x.fill();
+      x.fillStyle = '#F4F1E8'; x.font = F(600, 34); T(r.name, W - pad - 20, y + 33, 'right');
+      if(r.how){ const nw = x.measureText(r.name).width; x.fillStyle = '#A9B8C8'; x.font = F(400, 22); T(r.how, W - pad - 20 - nw - 14, y + 36, 'right'); }
+      x.fillStyle = '#F4F1E8'; x.font = F(800, /^\d/.test(r.time) ? 36 : 24); T(r.time, pad + 20, y + 33, 'left', /^\d/.test(r.time) ? 'ltr' : 'rtl');
+      y += 66 + gap;
+    });
   }
-  section('תפילות ימי החול', b.wkNote, '', b.wk);
-  if(b.sh.length) section(b.shTitle || 'תפילות שבת', b.shNote, b.shName, b.sh);
-  x.textAlign = 'center'; x.direction = 'ltr'; x.fillStyle = '#D9B66B'; x.font = F(700, 30); x.fillText('limood.org.il', W / 2, H - 50);
+  x.fillStyle = '#D9B66B'; x.font = F(700, 28); T('limood.org.il', W / 2, H - 48, 'center', 'ltr');
   return c;
 }
-function roundRect(x, l, t, w, h, r){ x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r); x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); }
-$('e-shot').addEventListener('click', async () => {
+// the week as text (WhatsApp formatting)
+function weekText(w){
+  const L = ['*זמני התפילות — ' + w.title + '*', w.place + ' · ' + w.range, '', '*ימי החול*'];
+  w.rows.forEach(r => {
+    const set = r.times.map((t, i) => t ? { d: w.days[i].label.replace('יום ', ''), t } : null).filter(Boolean);
+    const same = set.every(v => v.t === set[0].t);
+    L.push(r.name + ' — ' + (same ? set[0].t : set.map(v => v.d + ' ' + v.t).join(' · ')));
+  });
+  if(w.shabbat){
+    L.push('', '*' + w.shabbat.title + '* (' + w.shabbat.note + ')');
+    if(w.shabbat.name) L.push('_' + w.shabbat.name + '_');
+    w.shabbat.rows.forEach(r => L.push(r.head ? '_' + r.head + '_' : r.name + ' — ' + r.time));
+  }
+  L.push('', 'limood.org.il');
+  return L.join('\n');
+}
+async function makeWeek(offset){
   if(!conn) return;
-  $('e-shot').disabled = true; note('e-msg', 'מכין את התמונה… (כמה שניות)', 'ok');
+  ['e-shot0', 'e-shot1'].forEach(id => $(id).disabled = true);
+  note('e-msg', 'מכין את התמונה… (כמה שניות)', 'ok'); note('shot-msg', '');
   try{
-    const b = await readBoard();
-    shotBoard = b;
-    const c = drawShot(b);
+    const w = await readWeek(offset);
+    shotWeek = w;
+    const c = drawWeek(w);
     shotBlob = await new Promise(r => c.toBlob(r, 'image/png'));
     const url = URL.createObjectURL(shotBlob);
     $('shot-img').src = url; $('shot-dl').href = url;
+    $('shot-dl').setAttribute('download', offset ? 'zmanei-tefilot-hashavua-haba.png' : 'zmanei-tefilot-hashavua.png');
     $('shot-box').classList.remove('hidden'); note('e-msg', '');
     $('shot-box').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }catch(e){ note('e-msg', 'לא הצלחתי ליצור את התמונה. בדקו את החיבור לאינטרנט ונסו שוב.'); }
-  $('e-shot').disabled = false;
-});
-// the times as text (WhatsApp formatting) — for browsers that can't share a picture (Firefox on Android)
-function shotText(b){
-  const lines = ['*זמני התפילות — ' + b.place + '*', ''];
-  const add = (title, note, name, list) => {
-    lines.push('*' + title + '*' + (note ? ' (' + note + ')' : ''));
-    if(name) lines.push('_' + name + '_');
-    list.forEach(r => lines.push(r.head ? '_' + r.head + '_' : r.name + ' — ' + r.time));
-    lines.push('');
-  };
-  add('תפילות ימי החול', b.wkNote, '', b.wk);
-  if(b.sh.length) add(b.shTitle || 'תפילות שבת', b.shNote, b.shName, b.sh);
-  lines.push('limood.org.il');
-  return lines.join('\n');
+  ['e-shot0', 'e-shot1'].forEach(id => $(id).disabled = false);
 }
+$('e-shot0').addEventListener('click', () => makeWeek(0));
+$('e-shot1').addEventListener('click', () => makeWeek(1));
 async function shareText(){
-  if(!shotBoard) return;
-  const text = shotText(shotBoard);
+  if(!shotWeek) return;
+  const text = weekText(shotWeek);
   if(navigator.share){
     try{ await navigator.share({ title: 'זמני התפילות', text }); return; }catch(e){ if(e && e.name === 'AbortError') return; }
   }
@@ -612,15 +621,17 @@ async function shareText(){
 }
 $('shot-share').addEventListener('click', async () => {
   if(!shotBlob) return;
-  const file = new File([shotBlob], 'zmanei-tefilot.png', { type: 'image/png' });
-  if(navigator.canShare && navigator.canShare({ files: [file] })){
+  const file = new File([shotBlob], $('shot-dl').getAttribute('download') || 'zmanei-tefilot.png', { type: 'image/png' });
+  let can = false;
+  try{ can = !!(navigator.canShare && navigator.canShare({ files: [file] })); }catch(e){}
+  if(can){
     try{ await navigator.share({ files: [file], title: 'זמני התפילות' }); return; }catch(e){ if(e && e.name === 'AbortError') return; }
   }
   // this browser (e.g. Firefox on Android) can't hand a picture to other apps: the picture opens by itself
   // — a long press on it offers "share" / "save" — and the text can be shared instead
-  const w = window.open(URL.createObjectURL(shotBlob), '_blank');
+  const win = window.open(URL.createObjectURL(shotBlob), '_blank');
   note('shot-msg', 'הדפדפן הזה (למשל Firefox) לא פותח שיתוף של תמונות. ' +
-    (w ? 'התמונה נפתחה בלשונית חדשה — לחיצה ארוכה עליה ← "שיתוף" או "שמירה". ' : 'לחצו "הורדת התמונה" ושתפו אותה מהגלריה. ') +
+    (win ? 'התמונה נפתחה בלשונית חדשה — לחיצה ארוכה עליה ← "שיתוף" או "שמירה". ' : 'לחצו "הורדת התמונה" ושתפו אותה מהגלריה. ') +
     'אפשר גם "שיתוף כטקסט", או לפתוח את דף הניהול בכרום — שם יש שיתוף ישיר.', 'ok');
 });
 $('shot-text').addEventListener('click', shareText);
