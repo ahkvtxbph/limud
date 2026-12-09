@@ -10,6 +10,7 @@ permalink: /tv/
 <title>לוח זמנים | מזמור לתודה</title>
 <meta name="description" content="לוח למסך טלוויזיה: שעה, תאריך עברי, פרשת השבוע, זמני היום, זמני שבת, זמני התפילות והודעות.">
 <meta name="robots" content="noindex, follow">
+<meta name="tv-build" content="{{ site.time | date: '%s' }}">
 <link rel="canonical" href="https://limood.org.il/tv/">
 <meta name="theme-color" content="#0E2236">
 <link rel="icon" href="/icon-192.png" type="image/png">
@@ -929,6 +930,18 @@ function drawMessages(now){
   setEmpty('messages', !list.length);
 }
 
+/* ---------- a new version of the board itself: reload when the site was published again ---------- */
+async function checkNewVersion(){
+  if(navigator.onLine === false || $('tv-settings').classList.contains('on')) return;
+  const mine = (document.querySelector('meta[name="tv-build"]') || {}).content;
+  try{
+    const r = await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' });
+    if(!r.ok) return;
+    const m = (await r.text()).match(/<meta name="tv-build" content="(\d+)"/);
+    if(m && mine && m[1] !== mine) location.reload();
+  }catch(e){}
+}
+
 /* ---------- the site's files ---------- */
 async function loadSiteData(){
   const [p, h] = await Promise.all([fetchSiteJson('/data-parasha.json'), fetchSiteJson('/data-hebcal.json'), loadSheet(), tvLocReady ? loadCandles() : null]);
@@ -1031,7 +1044,8 @@ let pointerTimer = null;
   setInterval(() => loadSiteData().then(async () => { if(!store('tv-location')) tvLoc = await tvResolveLocation(); drawAll(); showPage(); }), 30 * 60 * 1000);   // the site's files: every half hour
   // the sheet itself more often, so a change made on the phone shows within a few minutes
   setInterval(() => loadSheet().then(async () => { if(!store('tv-location')) tvLoc = await tvResolveLocation(); drawAll(); showPage(); }), 5 * 60 * 1000);
-  window.addEventListener('online', () => { loadSiteData().then(drawAll); });
+  window.addEventListener('online', () => { loadSiteData().then(drawAll); checkNewVersion(); });
+  setInterval(checkNewVersion, 60 * 60 * 1000);                              // a new version of the board: every hour
   window.addEventListener('offline', drawAll);
   // a copy of the board for times without internet (tv/sw.js)
   if('serviceWorker' in navigator) navigator.serviceWorker.register('/tv/sw.js', { scope: '/tv/' }).catch(() => {});
