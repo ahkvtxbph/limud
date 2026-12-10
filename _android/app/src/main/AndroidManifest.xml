@@ -7,6 +7,9 @@
     <!-- Android 10+ lets an app open itself after the device starts only with this permission
          ("Display over other apps"), which the user grants in the device's settings -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- a small background service that opens the board when the TV wakes from standby -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <!-- for Android TV, but installable on any Android device -->
     <uses-feature android:name="android.software.leanback" android:required="false" />
@@ -33,6 +36,15 @@
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <service
+            android:name=".WakeService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Opens the synagogue board when the TV wakes from standby" />
+        </service>
 
         <receiver
             android:name=".BootReceiver"

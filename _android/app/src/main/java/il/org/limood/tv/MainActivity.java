@@ -82,6 +82,12 @@ public class MainActivity extends Activity {
         askForAutoStart();
     }
 
+    @Override
+    protected void onStart() {
+        super.onStart();
+        WakeService.start(this);   // runs only while "Display over other apps" is allowed
+    }
+
     static boolean isOurs(Uri u) {
         String h = u == null ? null : u.getHost();
         return h != null && (h.equals(SITE) || h.endsWith("." + SITE));
@@ -98,7 +104,7 @@ public class MainActivity extends Activity {
         handler.postDelayed(retry, 30000);
     }
 
-    /** Android 10+ opens an app by itself after the device starts only with "Display over other apps". Asked once. */
+    /** Android 10+ opens an app by itself only with "Display over other apps". Asked once — turning it off later is the way to stop the auto-open. */
     private void askForAutoStart() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || Settings.canDrawOverlays(this)) return;
         SharedPreferences p = getSharedPreferences("app", MODE_PRIVATE);
@@ -106,7 +112,7 @@ public class MainActivity extends Activity {
         p.edit().putBoolean("askedOverlay", true).apply();
         new AlertDialog.Builder(this)
                 .setTitle("פתיחה אוטומטית כשהטלוויזיה נדלקת")
-                .setMessage("כדי שהלוח ייפתח לבד אחרי הדלקת הטלוויזיה, צריך לאשר לאפליקציה \"הצגה מעל אפליקציות אחרות\" בהגדרות.")
+                .setMessage("כדי שהלוח ייפתח לבד כשהטלוויזיה נדלקת, צריך לאשר לאפליקציה \"הצגה מעל אפליקציות אחרות\" בהגדרות. ביטול האישור מפסיק את הפתיחה האוטומטית.")
                 .setPositiveButton("להגדרות", (d, w) -> {
                     try {
                         startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
