@@ -30,6 +30,9 @@ public class MainActivity extends Activity {
     static final String HOME = "https://limood.org.il/tv/?app=1";
     static final String SITE = "limood.org.il";
 
+    /** The board is on the screen now (the wake service does not open it again then). */
+    static volatile boolean inFront;
+
     private WebView web;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable retry = () -> { if (web != null) web.loadUrl(HOME); };
@@ -140,12 +143,14 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        inFront = true;
         web.onResume();
         hideSystemBars();
     }
 
     @Override
     protected void onPause() {
+        inFront = false;
         web.onPause();
         super.onPause();
     }
