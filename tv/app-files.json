@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /tv/app-files.json
+---
+{"build":"{{ site.time | date: '%s' }}","files":["/tv/","/tv/common.js","/shared.js","/siddur.js","/icon-192.png","/data-parasha.json","/data-hebcal.json","/data-leyning.json","/data-zmanim.json"{% for p in site.pages %}{% if p.url contains '/data-zmanim-' %},"{{ p.url }}"{% endif %}{% endfor %}]}

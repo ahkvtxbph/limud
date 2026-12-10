@@ -15,16 +15,21 @@ import android.provider.Settings;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.ServiceWorkerClient;
+import android.webkit.ServiceWorkerController;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 /**
- * The TV board of limood.org.il on the whole screen: the page itself (limood.org.il/tv/), so every
- * change on the site and in the Google sheet reaches the screen without a new version of the app.
- * The page keeps its own copy for times without internet (tv/sw.js and the board's local storage).
+ * The TV board of limood.org.il on the whole screen. The board's files and the site's data are inside
+ * the app (LocalSite) and are never loaded from the site, so it works without internet from the first
+ * start; when there is internet the app brings the site's newer files by itself, every hour, so a change
+ * on the site reaches the screen without a new version of the app. The Google sheet is read over the
+ * internet as before, and the page keeps its last copy on the device.
  */
 public class MainActivity extends Activity {
     static final String HOME = "https://limood.org.il/tv/?app=1";
@@ -33,6 +38,18 @@ public class MainActivity extends Activity {
     private WebView web;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable retry = () -> { if (web != null) web.loadUrl(HOME); };
+    private static final long UPDATE_EVERY = 60 * 60 * 1000;
+    private final Runnable update = new Runnable() {
+        @Override
+        public void run() {
+            handler.removeCallbacks(this);
+            handler.postDelayed(this, UPDATE_EVERY);
+            final android.content.Context app = getApplicationContext();
+            new Thread(() -> {
+                if (LocalSite.update(app)) handler.post(() -> { if (web != null && !isDestroyed()) web.reload(); });
+            }, "site-update").start();
+        }
+    };
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -51,7 +68,23 @@ public class MainActivity extends Activity {
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
         s.setSupportMultipleWindows(false);           // links that ask for a new window stay here (and are stopped below)
 
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            try {   // a service worker the page registered in an older version answers from the same files
+                ServiceWorkerController.getInstance().setServiceWorkerClient(new ServiceWorkerClient() {
+                    @Override
+                    public WebResourceResponse shouldInterceptRequest(WebResourceRequest req) {
+                        return LocalSite.answer(MainActivity.this, req.getUrl(), req.getMethod());
+                    }
+                });
+            } catch (Exception ignored) { }
+        }
+
         web.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req) {
+                return LocalSite.answer(MainActivity.this, req.getUrl(), req.getMethod());   // from inside the app
+            }
+
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
                 return !isOurs(req.getUrl());          // the board only — no other site takes over the screen
@@ -80,6 +113,7 @@ public class MainActivity extends Activity {
         if (state != null) web.restoreState(state);
         else web.loadUrl(HOME);
         askForAutoStart();
+        handler.postDelayed(update, 20000);   // the site's newer files, once the board is up
     }
 
     @Override
@@ -165,6 +199,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         handler.removeCallbacks(retry);
+        handler.removeCallbacks(update);
         web.destroy();
         super.onDestroy();
     }

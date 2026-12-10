@@ -1,4 +1,5 @@
-# The Android TV app of the board (_android/): builds the APK.
+# The Android TV app of the board (_android/): builds the APK, with the board's files inside it
+# (_android/tools/bundle_site.py; the app then keeps them up to date from the site by itself).
 #  - on every change in _android/ (any branch) and on demand (Actions → "Android TV app" → Run workflow);
 #  - on main, with the signing key in the repository's secrets, it is published as a GitHub Release:
 #      https://github.com/ahkvtxbph/limud/releases/latest/download/limood-tv.apk
@@ -51,6 +52,10 @@ jobs:
             echo "signed=no" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: The board's files, inside the app
+        working-directory: _android
+        run: python3 tools/bundle_site.py "$(git log -1 --format=%ct)"
+
       - name: Build
         working-directory: _android
         env:
@@ -75,5 +80,5 @@ jobs:
         run: |
           gh release create "tv-app-v1.${{ github.run_number }}" limood-tv.apk \
             --title "לוח זמנים לטלוויזיה — גרסה 1.${{ github.run_number }}" \
-            --notes "אפליקציית אנדרואיד (Android TV) שמציגה את limood.org.il/tv/ על כל המסך. התקנה: להוריד את limood-tv.apk ולהתקין (התקנה ממקורות לא ידועים)." \
+            --notes "אפליקציית אנדרואיד (Android TV) של לוח הזמנים, על כל המסך. כל הקבצים והנתונים בתוך האפליקציה — עובדת גם בלי אינטרנט, ומתעדכנת לבד מהאתר כשיש חיבור. התקנה: להוריד את limood-tv.apk ולהתקין (התקנה ממקורות לא ידועים)." \
             --latest
