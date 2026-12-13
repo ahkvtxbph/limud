@@ -211,7 +211,7 @@ body.pointer .gear{opacity:.8;}
 @font-face{font-family:'Frank Ruhl Libre'; font-style:normal; font-weight:700; font-display:swap; src:url(fonts/frank-ruhl-libre-latin-700-normal.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 @font-face{font-family:'Frank Ruhl Libre'; font-style:normal; font-weight:900; font-display:swap; src:url(fonts/frank-ruhl-libre-hebrew-900-normal.woff2) format('woff2'); unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;}
 @font-face{font-family:'Frank Ruhl Libre'; font-style:normal; font-weight:900; font-display:swap; src:url(fonts/frank-ruhl-libre-latin-900-normal.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
-.shul, .nextp, .zstrip{display:none;}
+.shul, .nextp, .zstrip, .qr{display:none;}
 body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman', serif; --gold-2:#F3DC9E; --gold-line:rgba(217,182,107,.6);
   --strip:linear-gradient(180deg, #F7E6B5 0%, #E2C27C 45%, #C9A14F 100%);
   --orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%23D9B66B' stroke-width='.8'%3E%3Cpath d='M30 4l7 19 19 7-19 7-7 19-7-19-19-7 19-7z'/%3E%3Cpath d='M30 14l4.5 11.5L46 30l-11.5 4.5L30 46l-4.5-11.5L14 30l11.5-4.5z'/%3E%3Crect x='19' y='19' width='22' height='22' transform='rotate(45 30 30)'/%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M0 0l8 8M60 0l-8 8M0 60l8-8M60 60l-8-8'/%3E%3C/svg%3E");
@@ -240,6 +240,15 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
 .theme-premium .place::before, .theme-premium .place::after{content:''; flex:1; height:2px; background:linear-gradient(90deg, transparent, var(--gold));}
 .theme-premium .place::after{background:linear-gradient(90deg, var(--gold), transparent);}
 .theme-premium .top .labels{grid-area:labels; grid-column:auto; align-self:center; text-align:left; font-size:calc(var(--u) * 1.7); color:var(--gold-2); margin:0;}
+/* the QR code: top left, in the same column as the day's labels (which then keep to its right) */
+.theme-premium .qr{display:flex; grid-area:labels; justify-self:end; align-self:center; flex-direction:column; align-items:center; gap:calc(var(--u) * .3);}
+.theme-premium .qr[hidden]{display:none;}
+.theme-premium .qr:not([hidden]) ~ .labels, .theme-premium .top:has(.qr:not([hidden])) .labels{justify-self:start; max-width:55%; text-align:right;}
+.theme-premium .qr-box{width:calc(var(--u) * 8.6); height:calc(var(--u) * 8.6); background:#fff; border-radius:calc(var(--u) * .5); padding:calc(var(--u) * .25);
+  box-shadow:0 0 0 calc(var(--u) * .15) var(--gold), 0 calc(var(--u) * .3) calc(var(--u) * .8) rgba(0,0,0,.45);}
+.theme-premium .qr-box svg, .theme-premium .qr-box img{display:block; width:100%; height:100%; object-fit:contain;}
+.theme-premium .qr-cap{font-size:calc(var(--u) * 1.15); color:var(--gold-2); max-width:calc(var(--u) * 11); text-align:center; line-height:1.15;}
+.theme-premium .qr-cap:empty{display:none;}
 .theme-premium .parasha{grid-area:par; display:flex; justify-content:center; margin-top:calc(var(--u) * .4);
   background:linear-gradient(90deg, transparent 2%, var(--gold) 30%, var(--gold) 70%, transparent 98%) center / 100% 2px no-repeat;}
 .theme-premium .parasha span{background:var(--strip); color:#0E2236; font-family:var(--serif); font-weight:900; font-size:calc(var(--u) * 2.6); line-height:1.2;
@@ -403,6 +412,7 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
     </div>
     <div class="labels" id="tv-labels"></div>
     <div class="shul" id="tv-shul"></div>
+    <div class="qr" id="tv-qr" hidden><div class="qr-box" id="tv-qr-box"></div><div class="qr-cap" id="tv-qr-cap"></div></div>
   </header>
 
   <div class="pages" id="tv-pages">
@@ -497,6 +507,7 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
 
 <script src="/shared.js?build={{ site.time | date: '%s' }}"></script>
 <script src="/siddur.js?build={{ site.time | date: '%s' }}"></script>
+<script src="/tv/qrcode.js?build={{ site.time | date: '%s' }}"></script>
 <script src="/tv/common.js?build={{ site.time | date: '%s' }}"></script>
 <script>
 /* =====================================================================
@@ -808,7 +819,8 @@ function sheetFromCsv(text){
   parseCsv(text).forEach(([type, name, value, extra]) => {
     if(!type || !name) return;
     if(/^הגדר/.test(type)){
-      if(/עיצוב/.test(name)) out.theme = /פרימיום|חדש|premium/i.test(value) ? 'premium' : 'classic';
+      if(/QR|קיו.?אר/i.test(name)){ if(/כיתוב|טקסט/.test(name)) out.qrCap = value; else out.qr = value; }   // "קוד QR", "כיתוב QR"
+      else if(/עיצוב/.test(name)) out.theme = /פרימיום|חדש|premium/i.test(value) ? 'premium' : 'classic';
       else if(/^שם/.test(name)) out.shul = value;                                  // "שם בית הכנסת"
       else if(/פס זמני|סקופ|רוטר/.test(name)) out.scoops = yes(value);        // the strip ("סקופים מרוטר": its former name) — before "זמנ"
       else if(/בתפיל/.test(name)) return;                                     // "דף היום בתפילה": a page that is no more — not "דף תפילות"
@@ -982,6 +994,20 @@ function applyTheme(){
     document.fonts.ready.then(() => { fitWidth($('tv-heb')); fitLists(); });
   }
   $('tv-shul').textContent = (tvSheet && tvSheet.shul) || 'לוח זמנים · ' + tvLoc.name;
+  drawQr();
+}
+/* the QR code (premium look): from the sheet's "קוד QR" — a link, an uploaded picture, or none; drawn again only when it changes */
+let tvQrKey = null;
+function drawQr(){
+  const q = tvQrParse(tvSheet ? tvSheet.qr : ''), cap = tvSheet && tvSheet.qrCap != null ? tvSheet.qrCap : (q.link === TV_QR_DEFAULT ? 'limood.org.il' : '');
+  const key = JSON.stringify([q, cap]);
+  if(key === tvQrKey) return;
+  tvQrKey = key;
+  const box = $('tv-qr-box');
+  if(q.mode === 'image'){ box.innerHTML = ''; const img = new Image(); img.alt = 'קוד QR'; img.src = q.image; box.appendChild(img); }
+  else box.innerHTML = q.mode === 'link' ? tvQrSvg(q.link) : '';
+  $('tv-qr').hidden = q.mode === 'off' || !box.firstChild;
+  $('tv-qr-cap').textContent = cap;
 }
 function drawAll(){
   const now = new Date();

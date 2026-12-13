@@ -13,7 +13,7 @@ BUILD = sys.argv[1] if len(sys.argv) > 1 else str(int(time.time()))
 
 def site_files():
     """The same list as tv/app-files.json, from the repository."""
-    files = ['/tv/', '/tv/common.js', '/shared.js', '/siddur.js', '/icon-192.png', '/tv/fonts/frank-ruhl-libre-hebrew-500-normal.woff2', '/tv/fonts/frank-ruhl-libre-latin-500-normal.woff2', '/tv/fonts/frank-ruhl-libre-hebrew-700-normal.woff2', '/tv/fonts/frank-ruhl-libre-latin-700-normal.woff2', '/tv/fonts/frank-ruhl-libre-hebrew-900-normal.woff2', '/tv/fonts/frank-ruhl-libre-latin-900-normal.woff2',
+    files = ['/tv/', '/tv/common.js', '/tv/qrcode.js', '/shared.js', '/siddur.js', '/icon-192.png', '/tv/fonts/frank-ruhl-libre-hebrew-500-normal.woff2', '/tv/fonts/frank-ruhl-libre-latin-500-normal.woff2', '/tv/fonts/frank-ruhl-libre-hebrew-700-normal.woff2', '/tv/fonts/frank-ruhl-libre-latin-700-normal.woff2', '/tv/fonts/frank-ruhl-libre-hebrew-900-normal.woff2', '/tv/fonts/frank-ruhl-libre-latin-900-normal.woff2',
              '/data-parasha.json',
              '/data-hebcal.json', '/data-leyning.json', '/data-zmanim.json']
     zm = sorted((f for f in os.listdir(REPO) if re.fullmatch(r'data-zmanim-\d+\.json', f)),

@@ -76,6 +76,11 @@ code{background:var(--tint); padding:1px 5px; border-radius:4px; font-size:14px;
 .toggles{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
 .toggles label{display:flex; align-items:center; gap:8px; min-height:44px; border:1px solid var(--line); border-radius:8px; padding:6px 10px; background:#fff;}
 .toggles input{width:22px; min-height:22px; height:22px; accent-color:var(--blue);}
+.qr-edit{display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap;}
+.qr-prev{flex:none; width:132px; height:132px; border:1px solid var(--line); border-radius:8px; background:#fff; padding:6px;}
+.qr-prev svg, .qr-prev img{display:block; width:100%; height:100%; object-fit:contain;}
+.qr-ctl{flex:1 1 220px; min-width:0;}
+.qr-btns{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;}
 
 /* save bar */
 .savebar{position:fixed; bottom:0; inset-inline:0; background:var(--white); border-top:1px solid var(--line); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); display:flex; gap:8px; align-items:center; justify-content:center; box-shadow:0 -4px 16px rgba(23,50,77,.08);}
@@ -145,6 +150,22 @@ code{background:var(--tint); padding:1px 5px; border-radius:4px; font-size:14px;
       <label class="f" for="s-theme">עיצוב הלוח</label>
       <select id="s-theme"><option value="classic">קלאסי (הקיים)</option><option value="premium">פרימיום (חדש)</option></select>
       <p class="muted" style="margin:4px 0 0;">העיצוב שנבחר מוצג בלוח שבאתר ובאפליקציית הטלוויזיה (מתעדכן תוך כמה דקות). שם בית הכנסת מוצג בעיצוב הפרימיום.</p>
+      <label class="f">קוד QR בפינה השמאלית העליונה (בעיצוב הפרימיום)</label>
+      <div class="toggles"><label><input type="checkbox" id="s-qr-on"> מוצג</label></div>
+      <div id="s-qr-opts">
+        <div class="qr-edit">
+          <div class="qr-prev" id="s-qr-prev"></div>
+          <div class="qr-ctl">
+            <label class="f" for="s-qr-link">קישור — הקוד נוצר ממנו אוטומטית</label>
+            <input id="s-qr-link" type="url" dir="ltr" maxlength="500" placeholder="https://www.limood.org.il">
+            <div class="qr-btns"><button type="button" class="small" id="s-qr-up">העלאת תמונת QR מוכנה</button><button type="button" class="small ghost" id="s-qr-clear" hidden>הסרת התמונה</button></div>
+            <input type="file" id="s-qr-file" accept="image/*" hidden>
+            <label class="f" for="s-qr-cap">כיתוב מתחת לקוד (לא חובה)</label>
+            <input id="s-qr-cap" type="text" maxlength="30" placeholder="למשל: הצטרפו לקבוצה">
+          </div>
+        </div>
+        <p class="muted" id="s-qr-msg" style="margin:4px 0 0;"></p>
+      </div>
       <label class="f" for="s-city">עיר (לחישוב הזמנים)</label>
       <select id="s-city"></select>
       <label class="f">דפים שמוצגים בטלוויזיה</label>
@@ -171,6 +192,7 @@ code{background:var(--tint); padding:1px 5px; border-radius:4px; font-size:14px;
 </div>
 
 <script src="/shared.js?build={{ site.time | date: '%s' }}"></script>
+<script src="/tv/qrcode.js?build={{ site.time | date: '%s' }}"></script>
 <script src="/tv/common.js?build={{ site.time | date: '%s' }}"></script>
 <script>
 /* =====================================================================
@@ -251,12 +273,13 @@ function daysValue(days){
   return [s, sh ? 'שבת' : ''].filter(Boolean).join(',');
 }
 function fromRows(rows){
-  const m = { settings: { city: '', pages: {}, rotate: '20', scoops: true, theme: 'classic', shul: '' }, weekday: [], shabbat: [], lesson: [], message: [], extra: [] };
+  const m = { settings: { city: '', pages: {}, rotate: '20', scoops: true, theme: 'classic', shul: '', qr: '', qrCap: null }, weekday: [], shabbat: [], lesson: [], message: [], extra: [] };
   const yes = v => /^(כן|yes|true|1|v|✓)$/i.test(String(v).trim());
   rows.forEach(r => {
     const [type, name, value, extra] = r.map(x => String(x || '').trim());
     if(/^הגדר/.test(type)){
       if(/עיצוב/.test(name)){ m.settings.theme = /פרימיום|חדש|premium/i.test(value) ? 'premium' : 'classic'; return; }
+      if(/QR|קיו.?אר/i.test(name)){ if(/כיתוב|טקסט/.test(name)) m.settings.qrCap = value; else m.settings.qr = value; return; }
       if(/^שם/.test(name)){ m.settings.shul = value; return; }                     // "שם בית הכנסת"
       if(/^עיר|^מיקום/.test(name)){ m.settings.city = value; return; }
       if(/החלפה/.test(name)){ m.settings.rotate = value; return; }
@@ -283,6 +306,8 @@ function toRows(m){
   const rows = [];
   if(m.settings.shul) rows.push(['הגדרה', 'שם בית הכנסת', m.settings.shul, '']);
   if(m.settings.city) rows.push(['הגדרה', 'עיר', m.settings.city, '']);
+  if(m.settings.qr) rows.push(['הגדרה', 'קוד QR', m.settings.qr, '']);
+  if(m.settings.qrCap != null) rows.push(['הגדרה', 'כיתוב QR', m.settings.qrCap, '']);
   rows.push(['הגדרה', 'עיצוב', m.settings.theme === 'premium' ? 'פרימיום' : 'קלאסי', '']);
   PAGES.forEach(p => rows.push(['הגדרה', p.row, m.settings.pages[p.key] === false ? 'לא' : 'כן', '']));
   rows.push(['הגדרה', 'החלפה כל', String(m.settings.rotate || 20), '']);
@@ -388,6 +413,7 @@ function drawSettings(){
   $('s-pages').innerHTML = PAGES.map(p => '<label><input type="checkbox" data-page="' + p.key + '"' + (model.settings.pages[p.key] !== false ? ' checked' : '') + '> ' + p.he + '</label>').join('');
   $('s-scoops').checked = model.settings.scoops !== false;
   $('s-shul').value = model.settings.shul || '';
+  drawQrSettings();
   $('s-theme').value = model.settings.theme === 'premium' ? 'premium' : 'classic';
   $('s-rotate').value = ['10', '20', '30', '60'].indexOf(String(model.settings.rotate)) !== -1 ? String(model.settings.rotate) : '20';
 }
@@ -448,6 +474,45 @@ document.querySelectorAll('.sec[data-kind]').forEach(sec => {
 });
 function confirmDelete(it){ const n = it.name || it.title; return !n || window.confirm('למחוק את "' + n + '"?'); }
 $('s-city').addEventListener('change', () => { model.settings.city = $('s-city').value; ['weekday', 'shabbat', 'lesson'].forEach(drawList); updateState(); });
+/* QR code: a link (the code is made from it), or an uploaded picture of a ready code, or hidden */
+function drawQrSettings(){
+  const q = tvQrParse(model.settings.qr);
+  $('s-qr-on').checked = q.mode !== 'off';
+  $('s-qr-opts').hidden = q.mode === 'off';
+  if(document.activeElement !== $('s-qr-link')) $('s-qr-link').value = q.mode === 'link' && q.link !== TV_QR_DEFAULT ? q.link : '';
+  $('s-qr-link').disabled = q.mode === 'image';
+  $('s-qr-clear').hidden = q.mode !== 'image';
+  if(document.activeElement !== $('s-qr-cap')) $('s-qr-cap').value = model.settings.qrCap == null ? '' : model.settings.qrCap;
+  const prev = $('s-qr-prev'); prev.innerHTML = '';
+  if(q.mode === 'image'){ const img = new Image(); img.alt = 'קוד QR'; img.src = q.image; prev.appendChild(img); }
+  else if(q.mode === 'link') prev.innerHTML = tvQrSvg(q.link);
+  $('s-qr-msg').textContent = q.mode === 'image' ? 'מוצגת התמונה שהועלתה.' : q.mode === 'link' ? 'הקוד מוביל אל: ' + q.link : '';
+}
+$('s-qr-on').addEventListener('change', () => { model.settings.qr = $('s-qr-on').checked ? '' : 'ללא'; drawQrSettings(); updateState(); });
+$('s-qr-link').addEventListener('input', () => { model.settings.qr = $('s-qr-link').value.trim(); drawQrSettings(); updateState(); });
+$('s-qr-cap').addEventListener('input', () => { model.settings.qrCap = $('s-qr-cap').value.trim(); updateState(); });
+$('s-qr-up').addEventListener('click', () => $('s-qr-file').click());
+$('s-qr-clear').addEventListener('click', () => { model.settings.qr = ''; drawQrSettings(); updateState(); });
+$('s-qr-file').addEventListener('change', () => {
+  const f = $('s-qr-file').files[0]; $('s-qr-file').value = '';
+  if(!f) return;
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => {                     // made small enough for one cell of the sheet (under 50,000 characters)
+    URL.revokeObjectURL(url);
+    let data = '';
+    for(const side of [360, 300, 240, 200]){
+      const k = Math.min(1, side / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingEnabled = false; g.drawImage(img, 0, 0, c.width, c.height);
+      data = c.toDataURL('image/png'); if(data.length < 45000) break;
+      data = c.toDataURL('image/jpeg', .9); if(data.length < 45000) break;
+    }
+    if(data.length >= 45000){ $('s-qr-msg').textContent = 'התמונה גדולה מדי — נסו תמונה של הקוד בלבד.'; return; }
+    model.settings.qr = data; drawQrSettings(); updateState();
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); $('s-qr-msg').textContent = 'לא ניתן לקרוא את הקובץ כתמונה.'; };
+  img.src = url;
+});
 $('s-shul').addEventListener('input', () => { model.settings.shul = $('s-shul').value.trim(); updateState(); });
 $('s-theme').addEventListener('change', () => { model.settings.theme = $('s-theme').value; updateState(); });
 $('s-rotate').addEventListener('change', () => { model.settings.rotate = $('s-rotate').value; updateState(); });
