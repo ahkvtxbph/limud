@@ -202,8 +202,15 @@ body.pointer .gear{opacity:.8;}
    "Premium" look (chosen in the admin page: עיצוב הלוח). The same board, the same pages and data —
    only drawn differently: the synagogue's name on top with the parasha on a gold ribbon, three large
    cards with a gold title strip (the coming prayer large in the middle), the day's main times standing
-   still along the bottom. For now only on the site's link, not in the TV app (?app=1).
+   still along the bottom. Its headline font (Frank Ruhl Libre, SIL OFL 1.1 — tv/fonts/OFL.txt) is served from the site
+   and packed in the TV app, so it shows without internet too.
    ===================================================================== */
+@font-face{font-family:'Frank Ruhl Libre'; font-style:normal; font-weight:500; font-display:swap; src:url(fonts/frank-ruhl-libre-hebrew-500-normal.woff2) format('woff2'); unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;}
+@font-face{font-family:'Frank Ruhl Libre'; font-style:normal; font-weight:500; font-display:swap; src:url(fonts/frank-ruhl-libre-latin-500-normal.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Frank Ruhl Libre'; font-style:normal; font-weight:700; font-display:swap; src:url(fonts/frank-ruhl-libre-hebrew-700-normal.woff2) format('woff2'); unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;}
+@font-face{font-family:'Frank Ruhl Libre'; font-style:normal; font-weight:700; font-display:swap; src:url(fonts/frank-ruhl-libre-latin-700-normal.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Frank Ruhl Libre'; font-style:normal; font-weight:900; font-display:swap; src:url(fonts/frank-ruhl-libre-hebrew-900-normal.woff2) format('woff2'); unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;}
+@font-face{font-family:'Frank Ruhl Libre'; font-style:normal; font-weight:900; font-display:swap; src:url(fonts/frank-ruhl-libre-latin-900-normal.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 .shul, .nextp, .zstrip{display:none;}
 body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman', serif; --gold-2:#F3DC9E; --gold-line:rgba(217,182,107,.6);
   --strip:linear-gradient(180deg, #F7E6B5 0%, #E2C27C 45%, #C9A14F 100%);
@@ -324,10 +331,10 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
 .theme-premium .zs-src span::before{content:''; display:inline-block; width:.7em; height:.7em; border-radius:50%; background:#4CC38A; margin-inline-end:.4em;}
 .theme-premium .zs-src span.off::before{background:#E0A040;}
 .theme-premium .zs-items{flex:1; display:flex; justify-content:space-around; align-items:center; min-width:0;}
-.theme-premium .zi{display:flex; align-items:center; gap:calc(var(--u) * .7); padding:calc(var(--u) * .2) calc(var(--u) * .9); border-radius:calc(var(--u) * .6);}
+.theme-premium .zi{display:flex; align-items:center; gap:calc(var(--u) * .6); padding:calc(var(--u) * .2) calc(var(--u) * .7); border-radius:calc(var(--u) * .6);}
 .theme-premium .zi + .zi{border-inline-start:1px solid var(--gold-line); border-radius:0;}
 .theme-premium .zi > span{display:flex; flex-direction:column; align-items:center; line-height:1.1;}
-.theme-premium .zi small{font-size:calc(var(--u) * 1.4); color:var(--text);}
+.theme-premium .zi small{font-size:calc(var(--u) * 1.4); color:var(--text); white-space:nowrap;}
 .theme-premium .zi b{font-family:var(--serif); font-size:calc(var(--u) * 2.4); font-weight:900; direction:ltr; font-variant-numeric:tabular-nums;}
 .theme-premium .zi.past{opacity:.5;}
 .theme-premium .zi.next b{color:var(--gold-2);}
@@ -958,23 +965,19 @@ function untilText(ms){
   return 'בעוד ' + Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + ' שע׳';
 }
 /* the look, from the admin page (the sheet's "הגדרה, עיצוב"); ?theme=premium / ?theme=classic to try one.
-   For now the TV app (?app=1) keeps the classic look. */
+   The TV app follows it too. */
 function tvTheme(){
   const q = new URLSearchParams(location.search);
   if(/^(premium|classic)$/.test(q.get('theme') || '')) return q.get('theme');
-  if(q.has('app')) return 'classic';
   return (tvSheet && tvSheet.theme) || 'classic';
 }
-let tvFontAsked = false;
+let tvFontWait = false;
 function applyTheme(){
   const premium = tvTheme() === 'premium';
   document.body.classList.toggle('theme-premium', premium);
-  if(premium && !tvFontAsked && navigator.onLine !== false){      // its headline font; without internet — the device's serif font
-    tvFontAsked = true;
-    const l = document.createElement('link');
-    l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&display=swap';
-    l.onload = () => { fitWidth($('tv-heb')); fitLists(); };
-    document.head.appendChild(l);
+  if(premium && !tvFontWait && document.fonts){             // the headline font arrives a moment later: fit the lists again then
+    tvFontWait = true;
+    document.fonts.ready.then(() => { fitWidth($('tv-heb')); fitLists(); });
   }
   $('tv-shul').textContent = (tvSheet && tvSheet.shul) || 'לוח זמנים · ' + tvLoc.name;
 }
