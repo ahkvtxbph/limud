@@ -143,7 +143,7 @@ body.pointer .gear{opacity:.8;}
 .ptimes li.next .how{color:var(--now-text);}
 .sh-name{font-size:calc(var(--u) * 2.1 * var(--fit, 1)); font-weight:700; color:var(--gold-soft); margin-bottom:calc(var(--u) * .3);}
 .sh-name:empty{display:none;}
-.ptimes h3{font-size:calc(var(--u) * 1.8); color:var(--gold); margin:calc(var(--u) * .6) 0 calc(var(--u) * .2);}
+.ptimes h3{font-size:calc(var(--u) * 1.8 * var(--fit, 1)); color:var(--gold); margin:calc(var(--u) * .6 * var(--fit, 1)) 0 calc(var(--u) * .2);}
 
 /* messages */
 .msgs{display:grid; grid-template-columns:repeat(auto-fit, minmax(calc(var(--u) * 28), 1fr)); gap:calc(var(--u) * 1.4); align-content:start;}
@@ -225,7 +225,7 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
 .theme-premium .top{grid-template-columns:minmax(0, .95fr) minmax(0, 1.7fr) minmax(0, .95fr); grid-template-areas:"clock shul labels" "dates place labels" "par par par";
   column-gap:calc(var(--u) * 2); row-gap:0; align-items:end;}
 .theme-premium .side{display:contents;}
-.theme-premium .clock{grid-area:clock; justify-self:stretch; text-align:center; font-family:var(--serif); font-size:calc(var(--u) * 6.6); font-weight:900; color:var(--gold-2);
+.theme-premium .clock{grid-area:clock; justify-self:stretch; text-align:center; font-family:var(--serif); font-size:calc(var(--u) * 6); font-weight:900; color:var(--gold-2);
   text-shadow:0 calc(var(--u) * .15) calc(var(--u) * .6) rgba(0,0,0,.5); border-left:2px solid var(--gold-line); padding-top:calc(var(--u) * .3);}
 .theme-premium .clock .sec{color:var(--gold); opacity:.7;}
 .theme-premium .dates{grid-area:dates; align-self:stretch; text-align:center; display:flex; flex-wrap:wrap; justify-content:center; align-content:flex-start; align-items:baseline;
@@ -234,13 +234,13 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
 .theme-premium .dates .wd::after{content:' •'; color:var(--gold);}
 .theme-premium .dates .heb{font-size:calc(var(--u) * 1.8); max-width:100%; overflow:hidden;}
 .theme-premium .dates .greg{flex-basis:100%; font-size:calc(var(--u) * 1.7); color:var(--gold); font-weight:700; font-family:var(--serif);}
-.theme-premium .shul{display:block; grid-area:shul; text-align:center; font-family:var(--serif); font-weight:900; font-size:calc(var(--u) * 4.6); line-height:1.1;
+.theme-premium .shul{display:block; grid-area:shul; text-align:center; font-family:var(--serif); font-weight:900; font-size:calc(var(--u) * 4.3); line-height:1.1;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-shadow:0 calc(var(--u) * .2) calc(var(--u) * .7) rgba(0,0,0,.55);}
 .theme-premium .place{grid-area:place; align-self:start; display:flex; align-items:center; gap:calc(var(--u) * 1.2); font-size:calc(var(--u) * 1.9); color:var(--text); margin-top:calc(var(--u) * .3);}
 .theme-premium .place::before, .theme-premium .place::after{content:''; flex:1; height:2px; background:linear-gradient(90deg, transparent, var(--gold));}
 .theme-premium .place::after{background:linear-gradient(90deg, var(--gold), transparent);}
 .theme-premium .top .labels{grid-area:labels; grid-column:auto; align-self:center; text-align:left; font-size:calc(var(--u) * 1.7); color:var(--gold-2); margin:0;}
-.theme-premium .parasha{grid-area:par; display:flex; justify-content:center; margin-top:calc(var(--u) * .6);
+.theme-premium .parasha{grid-area:par; display:flex; justify-content:center; margin-top:calc(var(--u) * .4);
   background:linear-gradient(90deg, transparent 2%, var(--gold) 30%, var(--gold) 70%, transparent 98%) center / 100% 2px no-repeat;}
 .theme-premium .parasha span{background:var(--strip); color:#0E2236; font-family:var(--serif); font-weight:900; font-size:calc(var(--u) * 2.6); line-height:1.2;
   padding:calc(var(--u) * .35) calc(var(--u) * 4); border-radius:calc(var(--u) * .5);
@@ -281,20 +281,20 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
 .theme-premium .page.main .prayer .nextp{grid-area:next; align-self:stretch; border-right:2px solid var(--gold-line); padding-right:calc(var(--u) * 1.6);}
 .theme-premium .page.main .prayer:not(.has-next){grid-template-columns:minmax(0, 1fr); grid-template-areas:"h" "now" "pills";}
 .theme-premium .shabbat .name{order:1; text-align:center; font-family:var(--serif); font-size:calc(var(--u) * 3.4 * var(--fit, 1)); line-height:1.15; color:var(--text);}
-.theme-premium .shabbat .when{order:2; text-align:center;}
+.theme-premium .shabbat .when{order:2; text-align:center; font-size:calc(var(--u) * 1.5);}
 .theme-premium .shabbat .rows{order:3;}
 .theme-premium .shabbat .special{order:4; align-self:center; text-align:center; color:var(--gold-2); font-family:var(--serif); font-weight:700;
-  border:2px solid var(--gold); border-radius:calc(var(--u) * 3); padding:calc(var(--u) * .25) calc(var(--u) * 2.2); margin:calc(var(--u) * .6) 0 0;}
+  border:2px solid var(--gold); border-radius:calc(var(--u) * 3); padding:calc(var(--u) * .15) calc(var(--u) * 2); margin:calc(var(--u) * .5) 0 0; font-size:calc(var(--u) * 1.6);}
 .theme-premium .shabbat .special:empty::before{content:'שבת שלום!';}
-.theme-premium .srcnote{order:5; text-align:center;}
-.theme-premium .shabbat .rows{position:relative; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); margin-top:calc(var(--u) * .8); padding-top:calc(var(--u) * 1);
+.theme-premium .srcnote{order:5; text-align:center; font-size:calc(var(--u) * 1); margin-top:calc(var(--u) * .3);}
+.theme-premium .shabbat .rows{position:relative; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); margin-top:calc(var(--u) * .6); padding-top:calc(var(--u) * .8);
   border-top:2px solid transparent; border-image:linear-gradient(90deg, transparent, var(--gold), transparent) 1;}
 .theme-premium .shabbat .rows::before{content:'◆'; position:absolute; top:-.75em; left:50%; transform:translateX(-50%); color:var(--gold); font-size:calc(var(--u) * 1.1);}
 .theme-premium .shabbat .rows li{flex-direction:column; align-items:center; text-align:center; border-bottom:0; gap:calc(var(--u) * .2);}
 .theme-premium .shabbat .rows li:nth-child(2){border-inline-start:2px solid var(--gold-line);}
 .theme-premium .shabbat .rows li > span:first-child{flex:1; font-weight:700;}
-.theme-premium .shabbat .rows li .sub{display:block; font-size:.6em; font-weight:400; color:var(--muted);}
-.theme-premium .shabbat .rows li .t{font-family:var(--serif); font-size:calc(var(--u) * 4.4 * min(var(--fit, 1), 1.1)); font-weight:900; color:var(--text); line-height:1.05; white-space:nowrap;}
+.theme-premium .shabbat .rows li .sub{display:none;}          /* ("Friday, 18 min before sunset") — room for larger times */
+.theme-premium .shabbat .rows li .t{font-family:var(--serif); font-size:calc(var(--u) * 4.6 * min(var(--fit, 1), 1.4)); font-weight:900; color:var(--text); line-height:1.05; white-space:nowrap;}
 .theme-premium .shabbat .rows li:nth-child(3){grid-column:1 / -1; flex-direction:row; justify-content:center; gap:.6em; font-size:calc(var(--u) * 1.6 * var(--fit, 1)); color:var(--muted); margin-top:calc(var(--u) * .5);}
 .theme-premium .shabbat .rows li:nth-child(3) > span:first-child{flex:none; font-weight:400;}
 .theme-premium .shabbat .rows li:nth-child(3) .t{font-size:1em; font-family:var(--font); font-weight:700; color:var(--gold-2);}
@@ -312,7 +312,9 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
 .theme-premium .upcoming .rows li + li .sub{font-size:.85em;}
 .theme-premium .upcoming .rows li + li .sub::before{content:'· ';}
 /* prayer times, lessons, messages */
-.theme-premium .ptimes li{background:rgba(255,255,255,.04); border:1px solid rgba(217,182,107,.2);}
+.theme-premium .ptimes{gap:calc(var(--u) * .35 * var(--fit, 1));}
+.theme-premium .ptimes li{background:rgba(255,255,255,.04); border:1px solid rgba(217,182,107,.2); line-height:1.1; padding:calc(var(--u) * .3 * var(--fit, 1)) calc(var(--u) * 1);}
+.theme-premium .ptimes li .t, .theme-premium .ptimes h3, .theme-premium .sh-name{line-height:1.15;}     /* the headline font's own line height is tall */
 .theme-premium .ptimes li .t{font-family:var(--serif); color:var(--gold-2);}
 .theme-premium .ptimes li.next{background:linear-gradient(90deg, rgba(217,182,107,.34), rgba(217,182,107,.12)); border-color:var(--gold); color:var(--text);}
 .theme-premium .ptimes li.next .how{color:var(--gold-2);}
@@ -1083,13 +1085,18 @@ function fitLists(){
     fits(lo);
     if(!wasOn){ page.classList.remove('on'); page.style.visibility = ''; }
   });
+  // prayer times and lessons: each list (with its headings) grows to fill its panel, or shrinks until nothing is cut
   ['tv-wk', 'tv-sh', 'tv-ls-today', 'tv-ls-all'].forEach(id => {
     const ul = $(id); if(!ul) return;
     const page = ul.closest('.page'), wasOn = page.classList.contains('on');
     if(!wasOn){ page.style.visibility = 'hidden'; page.classList.add('on'); }      // measure it while hidden
     const panel = ul.closest('.panel');
-    let scale = 1; ul.style.removeProperty('--fit');
-    while(panel.scrollHeight > panel.clientHeight + 1 && scale > 0.55){ scale -= 0.05; ul.style.setProperty('--fit', scale); }
+    ul.style.removeProperty('--fit');
+    const fits = k => { panel.style.setProperty('--fit', k.toFixed(3)); return panel.scrollHeight <= panel.clientHeight + 1; };
+    let lo = 0.4, hi = 1.8;
+    if(fits(hi)) lo = hi;
+    else for(let i = 0; i < 9; i++){ const mid = (lo + hi) / 2; if(fits(mid)) lo = mid; else hi = mid; }
+    fits(lo);
     if(!wasOn){ page.classList.remove('on'); page.style.visibility = ''; }
   });
 }
