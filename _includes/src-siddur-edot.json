@@ -5,6 +5,7 @@
 "alsoVersions":[],
 "note":"נוצר אוטומטית מספריא — לא לערוך ידנית",
 "remote":[],
+"omitted":0,
 "leaves":[
 {
 "r":"Siddur Edot HaMizrach, Preparatory Prayers, Modeh Ani",
@@ -781,5 +782,5 @@
 "c":1
 }
 ],
-"downloaded":"2026-12-06"
+"downloaded":"2026-12-13"
 }

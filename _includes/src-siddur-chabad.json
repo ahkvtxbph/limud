@@ -5,6 +5,7 @@
 "alsoVersions":[],
 "note":"נוצר אוטומטית מספריא — לא לערוך ידנית",
 "remote":[],
+"omitted":0,
 "leaves":[
 {
 "r":"Weekday Siddur Chabad, Shacharit, Upon Arising",
@@ -289,5 +290,5 @@
 "c":0
 }
 ],
-"downloaded":"2026-10-24"
+"downloaded":"2026-12-13"
 }
