@@ -140,6 +140,11 @@ code{background:var(--tint); padding:1px 5px; border-radius:4px; font-size:14px;
 
     <details class="card sec" open>
       <summary>הגדרות</summary>
+      <label class="f" for="s-shul">שם בית הכנסת</label>
+      <input id="s-shul" type="text" maxlength="60" placeholder="למשל: בית הכנסת אור התורה">
+      <label class="f" for="s-theme">עיצוב הלוח</label>
+      <select id="s-theme"><option value="classic">קלאסי (הקיים)</option><option value="premium">פרימיום (חדש)</option></select>
+      <p class="muted" style="margin:4px 0 0;">בשלב זה העיצוב החדש מוצג רק בלוח שבאתר — באפליקציית הטלוויזיה נשאר העיצוב הקלאסי. שם בית הכנסת מוצג בעיצוב החדש.</p>
       <label class="f" for="s-city">עיר (לחישוב הזמנים)</label>
       <select id="s-city"></select>
       <label class="f">דפים שמוצגים בטלוויזיה</label>
@@ -246,11 +251,13 @@ function daysValue(days){
   return [s, sh ? 'שבת' : ''].filter(Boolean).join(',');
 }
 function fromRows(rows){
-  const m = { settings: { city: '', pages: {}, rotate: '20', scoops: true }, weekday: [], shabbat: [], lesson: [], message: [], extra: [] };
+  const m = { settings: { city: '', pages: {}, rotate: '20', scoops: true, theme: 'classic', shul: '' }, weekday: [], shabbat: [], lesson: [], message: [], extra: [] };
   const yes = v => /^(כן|yes|true|1|v|✓)$/i.test(String(v).trim());
   rows.forEach(r => {
     const [type, name, value, extra] = r.map(x => String(x || '').trim());
     if(/^הגדר/.test(type)){
+      if(/עיצוב/.test(name)){ m.settings.theme = /פרימיום|חדש|premium/i.test(value) ? 'premium' : 'classic'; return; }
+      if(/^שם/.test(name)){ m.settings.shul = value; return; }                     // "שם בית הכנסת"
       if(/^עיר|^מיקום/.test(name)){ m.settings.city = value; return; }
       if(/החלפה/.test(name)){ m.settings.rotate = value; return; }
       if(/פס זמני|סקופ|רוטר/.test(name)){ m.settings.scoops = yes(value); return; }   // "סקופים מרוטר": the strip's former name
@@ -273,7 +280,9 @@ function toIsoDate(s){
 }
 function toRows(m){
   const rows = [];
+  if(m.settings.shul) rows.push(['הגדרה', 'שם בית הכנסת', m.settings.shul, '']);
   if(m.settings.city) rows.push(['הגדרה', 'עיר', m.settings.city, '']);
+  rows.push(['הגדרה', 'עיצוב', m.settings.theme === 'premium' ? 'פרימיום' : 'קלאסי', '']);
   PAGES.forEach(p => rows.push(['הגדרה', p.row, m.settings.pages[p.key] === false ? 'לא' : 'כן', '']));
   rows.push(['הגדרה', 'החלפה כל', String(m.settings.rotate || 20), '']);
   rows.push(['הגדרה', 'פס זמני היום', m.settings.scoops === false ? 'לא' : 'כן', '']);
@@ -377,6 +386,8 @@ function drawSettings(){
   $('s-city').innerHTML = '<option value="">— לא נקבעה (לפי הבחירה בטלוויזיה) —</option>' + TV_CITIES.map(c => '<option' + (c.name === model.settings.city ? ' selected' : '') + '>' + c.name + '</option>').join('');
   $('s-pages').innerHTML = PAGES.map(p => '<label><input type="checkbox" data-page="' + p.key + '"' + (model.settings.pages[p.key] !== false ? ' checked' : '') + '> ' + p.he + '</label>').join('');
   $('s-scoops').checked = model.settings.scoops !== false;
+  $('s-shul').value = model.settings.shul || '';
+  $('s-theme').value = model.settings.theme === 'premium' ? 'premium' : 'classic';
   $('s-rotate').value = ['10', '20', '30', '60'].indexOf(String(model.settings.rotate)) !== -1 ? String(model.settings.rotate) : '20';
 }
 function drawAll(){ drawSettings(); ['weekday', 'shabbat', 'lesson', 'message'].forEach(drawList); updateState(); }
@@ -436,6 +447,8 @@ document.querySelectorAll('.sec[data-kind]').forEach(sec => {
 });
 function confirmDelete(it){ const n = it.name || it.title; return !n || window.confirm('למחוק את "' + n + '"?'); }
 $('s-city').addEventListener('change', () => { model.settings.city = $('s-city').value; ['weekday', 'shabbat', 'lesson'].forEach(drawList); updateState(); });
+$('s-shul').addEventListener('input', () => { model.settings.shul = $('s-shul').value.trim(); updateState(); });
+$('s-theme').addEventListener('change', () => { model.settings.theme = $('s-theme').value; updateState(); });
 $('s-rotate').addEventListener('change', () => { model.settings.rotate = $('s-rotate').value; updateState(); });
 $('s-scoops').addEventListener('change', () => { model.settings.scoops = $('s-scoops').checked; updateState(); });
 $('s-pages').addEventListener('change', e => {
