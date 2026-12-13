@@ -4,34 +4,6 @@
 "lon":34.9511,
 "tzid":"Asia/Jerusalem",
 "sun":{
-"2026-12-02":[
-"2026-12-02T06:23:32+02:00",
-"2026-12-02T16:35:23+02:00"
-],
-"2026-12-03":[
-"2026-12-03T06:24:22+02:00",
-"2026-12-03T16:35:21+02:00"
-],
-"2026-12-04":[
-"2026-12-04T06:25:10+02:00",
-"2026-12-04T16:35:22+02:00"
-],
-"2026-12-05":[
-"2026-12-05T06:25:58+02:00",
-"2026-12-05T16:35:23+02:00"
-],
-"2026-12-06":[
-"2026-12-06T06:26:45+02:00",
-"2026-12-06T16:35:27+02:00"
-],
-"2026-12-07":[
-"2026-12-07T06:27:32+02:00",
-"2026-12-07T16:35:32+02:00"
-],
-"2026-12-08":[
-"2026-12-08T06:28:17+02:00",
-"2026-12-08T16:35:40+02:00"
-],
 "2026-12-09":[
 "2026-12-09T06:29:02+02:00",
 "2026-12-09T16:35:49+02:00"
@@ -723,72 +695,41 @@
 "2027-05-30":[
 "2027-05-30T05:35:32+03:00",
 "2027-05-30T19:40:09+03:00"
+],
+"2027-05-31":[
+"2027-05-31T05:35:14+03:00",
+"2027-05-31T19:40:44+03:00"
+],
+"2027-06-01":[
+"2027-06-01T05:34:57+03:00",
+"2027-06-01T19:41:19+03:00"
+],
+"2027-06-02":[
+"2027-06-02T05:34:41+03:00",
+"2027-06-02T19:41:52+03:00"
+],
+"2027-06-03":[
+"2027-06-03T05:34:27+03:00",
+"2027-06-03T19:42:25+03:00"
+],
+"2027-06-04":[
+"2027-06-04T05:34:15+03:00",
+"2027-06-04T19:42:57+03:00"
+],
+"2027-06-05":[
+"2027-06-05T05:34:04+03:00",
+"2027-06-05T19:43:28+03:00"
+],
+"2027-06-06":[
+"2027-06-06T05:33:54+03:00",
+"2027-06-06T19:43:58+03:00"
 ]
 },
 "sets":{
 "c=on&i=on&maj=on":{
-"start":"2026-12-02",
-"end":"2027-05-31",
+"start":"2026-12-09",
+"end":"2027-06-07",
 "items":[
-{
-"title":"Chanukah: 1 Candle",
-"date":"2026-12-04T16:15:00+02:00",
-"category":"holiday",
-"subcat":"major",
-"hebrew":"חנוכה: א׳ נר",
-"link":"https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
-"memo":"Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
-},
-{
-"title":"Candle lighting: 16:15",
-"date":"2026-12-04T16:15:00+02:00",
-"category":"candles",
-"title_orig":"Candle lighting",
-"hebrew":"הדלקת נרות"
-},
-{
-"title":"Chanukah: 2 Candles",
-"date":"2026-12-05T17:15:00+02:00",
-"category":"holiday",
-"subcat":"major",
-"hebrew":"חנוכה: ב׳ נרות",
-"link":"https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
-"memo":"Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
-},
-{
-"title":"Havdalah: 17:15",
-"date":"2026-12-05T17:15:00+02:00",
-"category":"havdalah",
-"title_orig":"Havdalah",
-"hebrew":"הבדלה"
-},
-{
-"title":"Chanukah: 3 Candles",
-"date":"2026-12-06T16:54:00+02:00",
-"category":"holiday",
-"subcat":"major",
-"hebrew":"חנוכה: ג׳ נרות",
-"link":"https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
-"memo":"Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
-},
-{
-"title":"Chanukah: 4 Candles",
-"date":"2026-12-07T16:54:00+02:00",
-"category":"holiday",
-"subcat":"major",
-"hebrew":"חנוכה: ד׳ נרות",
-"link":"https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
-"memo":"Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
-},
-{
-"title":"Chanukah: 5 Candles",
-"date":"2026-12-08T16:55:00+02:00",
-"category":"holiday",
-"subcat":"major",
-"hebrew":"חנוכה: ה׳ נרות",
-"link":"https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
-"memo":"Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
-},
 {
 "title":"Chanukah: 6 Candles",
 "date":"2026-12-09T16:55:00+02:00",
@@ -1404,72 +1345,27 @@
 "category":"havdalah",
 "title_orig":"Havdalah",
 "hebrew":"הבדלה"
-}
-]
-},
-"c=on&maj=on&mf=on":{
-"start":"2026-12-02",
-"end":"2027-05-31",
-"items":[
-{
-"title":"Chanukah: 1 Candle",
-"date":"2026-12-04T16:15:00+02:00",
-"category":"holiday",
-"subcat":"major",
-"hebrew":"חנוכה: א׳ נר",
-"link":"https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
-"memo":"Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
 },
 {
-"title":"Candle lighting: 16:15",
-"date":"2026-12-04T16:15:00+02:00",
+"title":"Candle lighting: 19:22",
+"date":"2027-06-04T19:22:00+03:00",
 "category":"candles",
 "title_orig":"Candle lighting",
 "hebrew":"הדלקת נרות"
 },
 {
-"title":"Chanukah: 2 Candles",
-"date":"2026-12-05T17:15:00+02:00",
-"category":"holiday",
-"subcat":"major",
-"hebrew":"חנוכה: ב׳ נרות",
-"link":"https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
-"memo":"Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
-},
-{
-"title":"Havdalah: 17:15",
-"date":"2026-12-05T17:15:00+02:00",
+"title":"Havdalah: 20:25",
+"date":"2027-06-05T20:25:00+03:00",
 "category":"havdalah",
 "title_orig":"Havdalah",
 "hebrew":"הבדלה"
+}
+]
 },
-{
-"title":"Chanukah: 3 Candles",
-"date":"2026-12-06T16:54:00+02:00",
-"category":"holiday",
-"subcat":"major",
-"hebrew":"חנוכה: ג׳ נרות",
-"link":"https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
-"memo":"Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
-},
-{
-"title":"Chanukah: 4 Candles",
-"date":"2026-12-07T16:54:00+02:00",
-"category":"holiday",
-"subcat":"major",
-"hebrew":"חנוכה: ד׳ נרות",
-"link":"https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
-"memo":"Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
-},
-{
-"title":"Chanukah: 5 Candles",
-"date":"2026-12-08T16:55:00+02:00",
-"category":"holiday",
-"subcat":"major",
-"hebrew":"חנוכה: ה׳ נרות",
-"link":"https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
-"memo":"Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
-},
+"c=on&maj=on&mf=on":{
+"start":"2026-12-09",
+"end":"2027-06-07",
+"items":[
 {
 "title":"Chanukah: 6 Candles",
 "date":"2026-12-09T16:55:00+02:00",
@@ -2167,6 +2063,20 @@
 {
 "title":"Havdalah: 20:21",
 "date":"2027-05-29T20:21:00+03:00",
+"category":"havdalah",
+"title_orig":"Havdalah",
+"hebrew":"הבדלה"
+},
+{
+"title":"Candle lighting: 19:22",
+"date":"2027-06-04T19:22:00+03:00",
+"category":"candles",
+"title_orig":"Candle lighting",
+"hebrew":"הדלקת נרות"
+},
+{
+"title":"Havdalah: 20:25",
+"date":"2027-06-05T20:25:00+03:00",
 "category":"havdalah",
 "title_orig":"Havdalah",
 "hebrew":"הבדלה"

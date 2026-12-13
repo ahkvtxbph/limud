@@ -1,40 +1,5 @@
 {
 "Arukh HaShulchan Yomi":{
-"2026-11-29":{
-"ref":"Arukh HaShulchan, Orach Chaim 387:3-388:3",
-"he":"אורח חיים שפ״ז:ג׳-שפ״ח:ג׳",
-"en":"Orach Chaim 387:3-388:3"
-},
-"2026-11-30":{
-"ref":"Arukh HaShulchan, Orach Chaim 388:4-390:3",
-"he":"אורח חיים שפ״ח:ד׳-ש״צ:ג׳",
-"en":"Orach Chaim 388:4-390:3"
-},
-"2026-12-01":{
-"ref":"Arukh HaShulchan, Orach Chaim 391:1-392:2",
-"he":"אורח חיים שצ״א:א׳-שצ״ב:ב׳",
-"en":"Orach Chaim 391:1-392:2"
-},
-"2026-12-02":{
-"ref":"Arukh HaShulchan, Orach Chaim 392:3-10",
-"he":"אורח חיים שצ״ב:ג׳-י׳",
-"en":"Orach Chaim 392:3-10"
-},
-"2026-12-03":{
-"ref":"Arukh HaShulchan, Orach Chaim 392:11-393:4",
-"he":"אורח חיים שצ״ב:י״א-שצ״ג:ד׳",
-"en":"Orach Chaim 392:11-393:4"
-},
-"2026-12-04":{
-"ref":"Arukh HaShulchan, Orach Chaim 393:5-396:2",
-"he":"אורח חיים שצ״ג:ה׳-שצ״ו:ב׳",
-"en":"Orach Chaim 393:5-396:2"
-},
-"2026-12-05":{
-"ref":"Arukh HaShulchan, Orach Chaim 396:3-397:10",
-"he":"אורח חיים שצ״ו:ג׳-שצ״ז:י׳",
-"en":"Orach Chaim 396:3-397:10"
-},
 "2026-12-06":{
 "ref":"Arukh HaShulchan, Orach Chaim 397:11-398:1",
 "he":"אורח חיים שצ״ז:י״א-שצ״ח:א׳",
@@ -639,44 +604,44 @@
 "ref":"Arukh HaShulchan, Orach Chaim 495:10-14",
 "he":"אורח חיים תצ״ה:י׳-י״ד",
 "en":"Orach Chaim 495:10-14"
+},
+"2027-04-06":{
+"ref":"Arukh HaShulchan, Orach Chaim 495:15-21",
+"he":"אורח חיים תצ״ה:ט״ו-כ״א",
+"en":"Orach Chaim 495:15-21"
+},
+"2027-04-07":{
+"ref":"Arukh HaShulchan, Orach Chaim 495:22-27",
+"he":"אורח חיים תצ״ה:כ״ב-כ״ז",
+"en":"Orach Chaim 495:22-27"
+},
+"2027-04-08":{
+"ref":"Arukh HaShulchan, Orach Chaim 495:28-35",
+"he":"אורח חיים תצ״ה:כ״ח-ל״ה",
+"en":"Orach Chaim 495:28-35"
+},
+"2027-04-09":{
+"ref":"Arukh HaShulchan, Orach Chaim 495:36-496:4",
+"he":"אורח חיים תצ״ה:ל״ו-תצ״ו:ד׳",
+"en":"Orach Chaim 495:36-496:4"
+},
+"2027-04-10":{
+"ref":"Arukh HaShulchan, Orach Chaim 496:5-497:9",
+"he":"אורח חיים תצ״ו:ה׳-תצ״ז:ט׳",
+"en":"Orach Chaim 496:5-497:9"
+},
+"2027-04-11":{
+"ref":"Arukh HaShulchan, Orach Chaim 497:10-18",
+"he":"אורח חיים תצ״ז:י׳-י״ח",
+"en":"Orach Chaim 497:10-18"
+},
+"2027-04-12":{
+"ref":"Arukh HaShulchan, Orach Chaim 497:19-498:2",
+"he":"אורח חיים תצ״ז:י״ט-תצ״ח:ב׳",
+"en":"Orach Chaim 497:19-498:2"
 }
 },
 "Daily Mishnah":{
-"2026-11-29":{
-"ref":"Mishnah Negaim 4:5-6",
-"he":"משנה נגעים ד׳:ה׳-ו׳",
-"en":"Mishnah Negaim 4:5-6"
-},
-"2026-11-30":{
-"ref":"Mishnah Negaim 4:7-8",
-"he":"משנה נגעים ד׳:ז׳-ח׳",
-"en":"Mishnah Negaim 4:7-8"
-},
-"2026-12-01":{
-"ref":"Mishnah Negaim 4:9-10",
-"he":"משנה נגעים ד׳:ט׳-י׳",
-"en":"Mishnah Negaim 4:9-10"
-},
-"2026-12-02":{
-"ref":"Mishnah Negaim 4:11-5:1",
-"he":"משנה נגעים ד׳:י״א-ה׳:א׳",
-"en":"Mishnah Negaim 4:11-5:1"
-},
-"2026-12-03":{
-"ref":"Mishnah Negaim 5:2-3",
-"he":"משנה נגעים ה׳:ב׳-ג׳",
-"en":"Mishnah Negaim 5:2-3"
-},
-"2026-12-04":{
-"ref":"Mishnah Negaim 5:4-5",
-"he":"משנה נגעים ה׳:ד׳-ה׳",
-"en":"Mishnah Negaim 5:4-5"
-},
-"2026-12-05":{
-"ref":"Mishnah Negaim 6:1-2",
-"he":"משנה נגעים ו׳:א׳-ב׳",
-"en":"Mishnah Negaim 6:1-2"
-},
 "2026-12-06":{
 "ref":"Mishnah Negaim 6:3-4",
 "he":"משנה נגעים ו׳:ג׳-ד׳",
@@ -1281,44 +1246,44 @@
 "ref":"Mishnah Tahorot 8:1-2",
 "he":"משנה טהרות ח׳:א׳-ב׳",
 "en":"Mishnah Tahorot 8:1-2"
+},
+"2027-04-06":{
+"ref":"Mishnah Tahorot 8:3-4",
+"he":"משנה טהרות ח׳:ג׳-ד׳",
+"en":"Mishnah Tahorot 8:3-4"
+},
+"2027-04-07":{
+"ref":"Mishnah Tahorot 8:5-6",
+"he":"משנה טהרות ח׳:ה׳-ו׳",
+"en":"Mishnah Tahorot 8:5-6"
+},
+"2027-04-08":{
+"ref":"Mishnah Tahorot 8:7-8",
+"he":"משנה טהרות ח׳:ז׳-ח׳",
+"en":"Mishnah Tahorot 8:7-8"
+},
+"2027-04-09":{
+"ref":"Mishnah Tahorot 8:9-9:1",
+"he":"משנה טהרות ח׳:ט׳-ט׳:א׳",
+"en":"Mishnah Tahorot 8:9-9:1"
+},
+"2027-04-10":{
+"ref":"Mishnah Tahorot 9:2-3",
+"he":"משנה טהרות ט׳:ב׳-ג׳",
+"en":"Mishnah Tahorot 9:2-3"
+},
+"2027-04-11":{
+"ref":"Mishnah Tahorot 9:4-5",
+"he":"משנה טהרות ט׳:ד׳-ה׳",
+"en":"Mishnah Tahorot 9:4-5"
+},
+"2027-04-12":{
+"ref":"Mishnah Tahorot 9:6-7",
+"he":"משנה טהרות ט׳:ו׳-ז׳",
+"en":"Mishnah Tahorot 9:6-7"
 }
 },
 "Daily Rambam":{
-"2026-11-29":{
-"ref":"Mishneh Torah, Ritual Slaughter 2",
-"he":"הלכות שחיטה ב׳",
-"en":"Ritual Slaughter 2"
-},
-"2026-11-30":{
-"ref":"Mishneh Torah, Ritual Slaughter 3",
-"he":"הלכות שחיטה ג׳",
-"en":"Ritual Slaughter 3"
-},
-"2026-12-01":{
-"ref":"Mishneh Torah, Ritual Slaughter 4",
-"he":"הלכות שחיטה ד׳",
-"en":"Ritual Slaughter 4"
-},
-"2026-12-02":{
-"ref":"Mishneh Torah, Ritual Slaughter 5",
-"he":"הלכות שחיטה ה׳",
-"en":"Ritual Slaughter 5"
-},
-"2026-12-03":{
-"ref":"Mishneh Torah, Ritual Slaughter 6",
-"he":"הלכות שחיטה ו׳",
-"en":"Ritual Slaughter 6"
-},
-"2026-12-04":{
-"ref":"Mishneh Torah, Ritual Slaughter 7",
-"he":"הלכות שחיטה ז׳",
-"en":"Ritual Slaughter 7"
-},
-"2026-12-05":{
-"ref":"Mishneh Torah, Ritual Slaughter 8",
-"he":"הלכות שחיטה ח׳",
-"en":"Ritual Slaughter 8"
-},
 "2026-12-06":{
 "ref":"Mishneh Torah, Ritual Slaughter 9",
 "he":"הלכות שחיטה ט׳",
@@ -1923,44 +1888,44 @@
 "ref":"Mishneh Torah, First Fruits and other Gifts to Priests Outside the Sanctuary 12",
 "he":"הלכות ביכורים ושאר מתנות כהונה שבגבולין י״ב",
 "en":"First Fruits and other Gifts to Priests Outside the Sanctuary 12"
+},
+"2027-04-06":{
+"ref":"Mishneh Torah, Sabbatical Year and the Jubilee 1",
+"he":"הלכות שמיטה ויובל א׳",
+"en":"Sabbatical Year and the Jubilee 1"
+},
+"2027-04-07":{
+"ref":"Mishneh Torah, Sabbatical Year and the Jubilee 2",
+"he":"הלכות שמיטה ויובל ב׳",
+"en":"Sabbatical Year and the Jubilee 2"
+},
+"2027-04-08":{
+"ref":"Mishneh Torah, Sabbatical Year and the Jubilee 3",
+"he":"הלכות שמיטה ויובל ג׳",
+"en":"Sabbatical Year and the Jubilee 3"
+},
+"2027-04-09":{
+"ref":"Mishneh Torah, Sabbatical Year and the Jubilee 4",
+"he":"הלכות שמיטה ויובל ד׳",
+"en":"Sabbatical Year and the Jubilee 4"
+},
+"2027-04-10":{
+"ref":"Mishneh Torah, Sabbatical Year and the Jubilee 5",
+"he":"הלכות שמיטה ויובל ה׳",
+"en":"Sabbatical Year and the Jubilee 5"
+},
+"2027-04-11":{
+"ref":"Mishneh Torah, Sabbatical Year and the Jubilee 6",
+"he":"הלכות שמיטה ויובל ו׳",
+"en":"Sabbatical Year and the Jubilee 6"
+},
+"2027-04-12":{
+"ref":"Mishneh Torah, Sabbatical Year and the Jubilee 7",
+"he":"הלכות שמיטה ויובל ז׳",
+"en":"Sabbatical Year and the Jubilee 7"
 }
 },
 "Daily Rambam (3 Chapters)":{
-"2026-11-29":{
-"ref":"Mishneh Torah, Creditor and Debtor 16-18",
-"he":"הלכות מלווה ולווה ט״ז-י״ח",
-"en":"Creditor and Debtor 16-18"
-},
-"2026-11-30":{
-"ref":"Mishneh Torah, Creditor and Debtor 19-21",
-"he":"הלכות מלווה ולווה י״ט-כ״א",
-"en":"Creditor and Debtor 19-21"
-},
-"2026-12-01":{
-"ref":"Mishneh Torah, Creditor and Debtor 22-24",
-"he":"הלכות מלווה ולווה כ״ב-כ״ד",
-"en":"Creditor and Debtor 22-24"
-},
-"2026-12-02":{
-"ref":"Mishneh Torah, Creditor and Debtor 25-27",
-"he":"הלכות מלווה ולווה כ״ה-כ״ז",
-"en":"Creditor and Debtor 25-27"
-},
-"2026-12-03":{
-"ref":"Mishneh Torah, Plaintiff and Defendant 1-3",
-"he":"הלכות טוען ונטען א׳-ג׳",
-"en":"Plaintiff and Defendant 1-3"
-},
-"2026-12-04":{
-"ref":"Mishneh Torah, Plaintiff and Defendant 4-6",
-"he":"הלכות טוען ונטען ד׳-ו׳",
-"en":"Plaintiff and Defendant 4-6"
-},
-"2026-12-05":{
-"ref":"Mishneh Torah, Plaintiff and Defendant 7-9",
-"he":"הלכות טוען ונטען ז׳-ט׳",
-"en":"Plaintiff and Defendant 7-9"
-},
 "2026-12-06":{
 "ref":"Mishneh Torah, Plaintiff and Defendant 10-12",
 "he":"הלכות טוען ונטען י׳-י״ב",
@@ -2565,44 +2530,44 @@
 "ref":"Mishneh Torah, Forbidden Intercourse 3-5",
 "he":"הלכות איסורי ביאה ג׳-ה׳",
 "en":"Forbidden Intercourse 3-5"
+},
+"2027-04-06":{
+"ref":"Mishneh Torah, Forbidden Intercourse 6-8",
+"he":"הלכות איסורי ביאה ו׳-ח׳",
+"en":"Forbidden Intercourse 6-8"
+},
+"2027-04-07":{
+"ref":"Mishneh Torah, Forbidden Intercourse 9-11",
+"he":"הלכות איסורי ביאה ט׳-י״א",
+"en":"Forbidden Intercourse 9-11"
+},
+"2027-04-08":{
+"ref":"Mishneh Torah, Forbidden Intercourse 12-14",
+"he":"הלכות איסורי ביאה י״ב-י״ד",
+"en":"Forbidden Intercourse 12-14"
+},
+"2027-04-09":{
+"ref":"Mishneh Torah, Forbidden Intercourse 15-17",
+"he":"הלכות איסורי ביאה ט״ו-י״ז",
+"en":"Forbidden Intercourse 15-17"
+},
+"2027-04-10":{
+"ref":"Mishneh Torah, Forbidden Intercourse 18-20",
+"he":"הלכות איסורי ביאה י״ח-כ׳",
+"en":"Forbidden Intercourse 18-20"
+},
+"2027-04-11":{
+"ref":"Mishneh Torah, Forbidden Intercourse 21-22",
+"he":"הלכות איסורי ביאה כ״א-כ״ב",
+"en":"Forbidden Intercourse 21-22"
+},
+"2027-04-12":{
+"ref":"Mishneh Torah, Forbidden Foods 2-4",
+"he":"הלכות מאכלות אסורות ב׳-ד׳",
+"en":"Forbidden Foods 2-4"
 }
 },
 "Tanakh Yomi":{
-"2026-11-29":{
-"ref":"I Samuel 30:25-31:13",
-"he":"שמואל סדר כ",
-"en":"Samuel Seder 20"
-},
-"2026-11-30":{
-"ref":"II Samuel 2:7-3:20",
-"he":"שמואל סדר כא",
-"en":"Samuel Seder 21"
-},
-"2026-12-01":{
-"ref":"II Samuel 3:21-5:9",
-"he":"שמואל סדר כב",
-"en":"Samuel Seder 22"
-},
-"2026-12-02":{
-"ref":"II Samuel 5:10-7:15",
-"he":"שמואל סדר כג",
-"en":"Samuel Seder 23"
-},
-"2026-12-03":{
-"ref":"II Samuel 7:16-10:11",
-"he":"שמואל סדר כד",
-"en":"Samuel Seder 24"
-},
-"2026-12-04":{
-"ref":"II Samuel 10:12-12:12",
-"he":"שמואל סדר כה",
-"en":"Samuel Seder 25"
-},
-"2026-12-05":{
-"ref":"Genesis 37:1-40:23",
-"he":"וישב",
-"en":"Vayeshev"
-},
 "2026-12-06":{
 "ref":"II Samuel 12:13-13:24",
 "he":"שמואל סדר כו",
@@ -3207,44 +3172,44 @@
 "ref":"Ezekiel 1:1-3:11",
 "he":"יחזקאל סדר א",
 "en":"Ezekiel Seder 1"
+},
+"2027-04-06":{
+"ref":"Ezekiel 3:12-5:17",
+"he":"יחזקאל סדר ב",
+"en":"Ezekiel Seder 2"
+},
+"2027-04-07":{
+"ref":"Ezekiel 6:1-7:27",
+"he":"יחזקאל סדר ג",
+"en":"Ezekiel Seder 3"
+},
+"2027-04-08":{
+"ref":"Ezekiel 8:1-9:11",
+"he":"יחזקאל סדר ד",
+"en":"Ezekiel Seder 4"
+},
+"2027-04-09":{
+"ref":"Ezekiel 10:1-11:19",
+"he":"יחזקאל סדר ה",
+"en":"Ezekiel Seder 5"
+},
+"2027-04-10":{
+"ref":"Leviticus 12:1-13:59",
+"he":"תזריע",
+"en":"Tazria"
+},
+"2027-04-11":{
+"ref":"Ezekiel 11:20-13:23",
+"he":"יחזקאל סדר ו",
+"en":"Ezekiel Seder 6"
+},
+"2027-04-12":{
+"ref":"Ezekiel 14:1-16:13",
+"he":"יחזקאל סדר ז",
+"en":"Ezekiel Seder 7"
 }
 },
 "929":{
-"2026-11-29":{
-"ref":"II Kings 17",
-"he":"מלכים ב י״ז (326)",
-"en":"II Kings 17 (326)"
-},
-"2026-11-30":{
-"ref":"II Kings 18",
-"he":"מלכים ב י״ח (327)",
-"en":"II Kings 18 (327)"
-},
-"2026-12-01":{
-"ref":"II Kings 19",
-"he":"מלכים ב י״ט (328)",
-"en":"II Kings 19 (328)"
-},
-"2026-12-02":{
-"ref":"II Kings 20",
-"he":"מלכים ב כ׳ (329)",
-"en":"II Kings 20 (329)"
-},
-"2026-12-03":{
-"ref":"II Kings 21",
-"he":"מלכים ב כ״א (330)",
-"en":"II Kings 21 (330)"
-},
-"2026-12-04":{
-"ref":"II Kings 21",
-"he":"מלכים ב כ״א (330)",
-"en":"II Kings 21 (330)"
-},
-"2026-12-05":{
-"ref":"II Kings 21",
-"he":"מלכים ב כ״א (330)",
-"en":"II Kings 21 (330)"
-},
 "2026-12-06":{
 "ref":"II Kings 22",
 "he":"מלכים ב כ״ב (331)",
@@ -3849,44 +3814,44 @@
 "ref":"Jeremiah 17",
 "he":"ירמיהו י״ז (417)",
 "en":"Jeremiah 17 (417)"
+},
+"2027-04-06":{
+"ref":"Jeremiah 18",
+"he":"ירמיהו י״ח (418)",
+"en":"Jeremiah 18 (418)"
+},
+"2027-04-07":{
+"ref":"Jeremiah 19",
+"he":"ירמיהו י״ט (419)",
+"en":"Jeremiah 19 (419)"
+},
+"2027-04-08":{
+"ref":"Jeremiah 20",
+"he":"ירמיהו כ׳ (420)",
+"en":"Jeremiah 20 (420)"
+},
+"2027-04-09":{
+"ref":"Jeremiah 20",
+"he":"ירמיהו כ׳ (420)",
+"en":"Jeremiah 20 (420)"
+},
+"2027-04-10":{
+"ref":"Jeremiah 20",
+"he":"ירמיהו כ׳ (420)",
+"en":"Jeremiah 20 (420)"
+},
+"2027-04-11":{
+"ref":"Jeremiah 21",
+"he":"ירמיהו כ״א (421)",
+"en":"Jeremiah 21 (421)"
+},
+"2027-04-12":{
+"ref":"Jeremiah 22",
+"he":"ירמיהו כ״ב (422)",
+"en":"Jeremiah 22 (422)"
 }
 },
 "Daf Yomi":{
-"2026-11-29":{
-"ref":"Arakhin 12",
-"he":"ערכין י״ב",
-"en":"Arakhin 12"
-},
-"2026-11-30":{
-"ref":"Arakhin 13",
-"he":"ערכין י״ג",
-"en":"Arakhin 13"
-},
-"2026-12-01":{
-"ref":"Arakhin 14",
-"he":"ערכין י״ד",
-"en":"Arakhin 14"
-},
-"2026-12-02":{
-"ref":"Arakhin 15",
-"he":"ערכין ט״ו",
-"en":"Arakhin 15"
-},
-"2026-12-03":{
-"ref":"Arakhin 16",
-"he":"ערכין ט״ז",
-"en":"Arakhin 16"
-},
-"2026-12-04":{
-"ref":"Arakhin 17",
-"he":"ערכין י״ז",
-"en":"Arakhin 17"
-},
-"2026-12-05":{
-"ref":"Arakhin 18",
-"he":"ערכין י״ח",
-"en":"Arakhin 18"
-},
 "2026-12-06":{
 "ref":"Arakhin 19",
 "he":"ערכין י״ט",
@@ -4491,44 +4456,44 @@
 "ref":"Niddah 10",
 "he":"נדה י׳",
 "en":"Niddah 10"
+},
+"2027-04-06":{
+"ref":"Niddah 11",
+"he":"נדה י״א",
+"en":"Niddah 11"
+},
+"2027-04-07":{
+"ref":"Niddah 12",
+"he":"נדה י״ב",
+"en":"Niddah 12"
+},
+"2027-04-08":{
+"ref":"Niddah 13",
+"he":"נדה י״ג",
+"en":"Niddah 13"
+},
+"2027-04-09":{
+"ref":"Niddah 14",
+"he":"נדה י״ד",
+"en":"Niddah 14"
+},
+"2027-04-10":{
+"ref":"Niddah 15",
+"he":"נדה ט״ו",
+"en":"Niddah 15"
+},
+"2027-04-11":{
+"ref":"Niddah 16",
+"he":"נדה ט״ז",
+"en":"Niddah 16"
+},
+"2027-04-12":{
+"ref":"Niddah 17",
+"he":"נדה י״ז",
+"en":"Niddah 17"
 }
 },
 "Yerushalmi Yomi":{
-"2026-11-29":{
-"ref":"Jerusalem Talmud Sanhedrin 7:13:3-8:2:4",
-"he":"תלמוד ירושלמי סנהדרין מא",
-"en":"Jerusalem Talmud Sanhedrin 41"
-},
-"2026-11-30":{
-"ref":"Jerusalem Talmud Sanhedrin 8:2:4-6:5",
-"he":"תלמוד ירושלמי סנהדרין מב",
-"en":"Jerusalem Talmud Sanhedrin 42"
-},
-"2026-12-01":{
-"ref":"Jerusalem Talmud Sanhedrin 8:6:5-8:3",
-"he":"תלמוד ירושלמי סנהדרין מג",
-"en":"Jerusalem Talmud Sanhedrin 43"
-},
-"2026-12-02":{
-"ref":"Jerusalem Talmud Sanhedrin 8:8:3-9:1:5",
-"he":"תלמוד ירושלמי סנהדרין מד",
-"en":"Jerusalem Talmud Sanhedrin 44"
-},
-"2026-12-03":{
-"ref":"Jerusalem Talmud Sanhedrin 9:1:5-14",
-"he":"תלמוד ירושלמי סנהדרין מה",
-"en":"Jerusalem Talmud Sanhedrin 45"
-},
-"2026-12-04":{
-"ref":"Jerusalem Talmud Sanhedrin 9:1:14-3:2",
-"he":"תלמוד ירושלמי סנהדרין מו",
-"en":"Jerusalem Talmud Sanhedrin 46"
-},
-"2026-12-05":{
-"ref":"Jerusalem Talmud Sanhedrin 9:3:2-5:1",
-"he":"תלמוד ירושלמי סנהדרין מז",
-"en":"Jerusalem Talmud Sanhedrin 47"
-},
 "2026-12-06":{
 "ref":"Jerusalem Talmud Sanhedrin 9:5:1-7:5",
 "he":"תלמוד ירושלמי סנהדרין מח",
@@ -5133,44 +5098,44 @@
 "ref":"Jerusalem Talmud Berakhot 6:1:4-8",
 "he":"תלמוד ירושלמי ברכות מב",
 "en":"Jerusalem Talmud Berakhot 42"
+},
+"2027-04-06":{
+"ref":"Jerusalem Talmud Berakhot 6:1:8-11",
+"he":"תלמוד ירושלמי ברכות מג",
+"en":"Jerusalem Talmud Berakhot 43"
+},
+"2027-04-07":{
+"ref":"Jerusalem Talmud Berakhot 6:1:11-17",
+"he":"תלמוד ירושלמי ברכות מד",
+"en":"Jerusalem Talmud Berakhot 44"
+},
+"2027-04-08":{
+"ref":"Jerusalem Talmud Berakhot 6:1:17-2:1",
+"he":"תלמוד ירושלמי ברכות מה",
+"en":"Jerusalem Talmud Berakhot 45"
+},
+"2027-04-09":{
+"ref":"Jerusalem Talmud Berakhot 6:2:1-4:2",
+"he":"תלמוד ירושלמי ברכות מו",
+"en":"Jerusalem Talmud Berakhot 46"
+},
+"2027-04-10":{
+"ref":"Jerusalem Talmud Berakhot 6:4:2-5:3",
+"he":"תלמוד ירושלמי ברכות מז",
+"en":"Jerusalem Talmud Berakhot 47"
+},
+"2027-04-11":{
+"ref":"Jerusalem Talmud Berakhot 6:5:3-6:3",
+"he":"תלמוד ירושלמי ברכות מח",
+"en":"Jerusalem Talmud Berakhot 48"
+},
+"2027-04-12":{
+"ref":"Jerusalem Talmud Berakhot 6:6:3-6",
+"he":"תלמוד ירושלמי ברכות מט",
+"en":"Jerusalem Talmud Berakhot 49"
 }
 },
 "Tanya Yomi":{
-"2026-11-29":{
-"ref":"Tanya, Part I; Likkutei Amarim, Title Page 1",
-"he":"יט כסלו",
-"en":"19 Kislev"
-},
-"2026-11-30":{
-"ref":"Tanya, Part I; Likkutei Amarim, Approbation 3:1",
-"he":"כ כסלו",
-"en":"20 Kislev"
-},
-"2026-12-01":{
-"ref":"Tanya, Part I; Likkutei Amarim, Compiler's Foreword 1",
-"he":"כא כסלו",
-"en":"21 Kislev"
-},
-"2026-12-02":{
-"ref":"Tanya, Part I; Likkutei Amarim, Compiler's Foreword 9",
-"he":"כב כסלו",
-"en":"22 Kislev"
-},
-"2026-12-03":{
-"ref":"Tanya, Part I; Likkutei Amarim, Compiler's Foreword 13",
-"he":"כג כסלו",
-"en":"23 Kislev"
-},
-"2026-12-04":{
-"ref":"Tanya, Part I; Likkutei Amarim 1:1",
-"he":"כד כסלו",
-"en":"24 Kislev"
-},
-"2026-12-05":{
-"ref":"Tanya, Part I; Likkutei Amarim 1:13",
-"he":"כה כסלו",
-"en":"25 Kislev"
-},
 "2026-12-06":{
 "ref":"Tanya, Part I; Likkutei Amarim 2:1",
 "he":"כו כסלו",
@@ -5775,44 +5740,44 @@
 "ref":"Tanya, Part I; Likkutei Amarim 39:1",
 "he":"כז אדר-ב",
 "en":"27 Adar II"
+},
+"2027-04-06":{
+"ref":"Tanya, Part I; Likkutei Amarim 39:10",
+"he":"כח אדר-ב",
+"en":"28 Adar II"
+},
+"2027-04-07":{
+"ref":"Tanya, Part I; Likkutei Amarim 39:11",
+"he":"כט אדר-ב",
+"en":"29 Adar II"
+},
+"2027-04-08":{
+"ref":"Tanya, Part I; Likkutei Amarim 39:14",
+"he":"א ניסן",
+"en":"1 Nissan"
+},
+"2027-04-09":{
+"ref":"Tanya, Part I; Likkutei Amarim 39:15",
+"he":"ב ניסן",
+"en":"2 Nissan"
+},
+"2027-04-10":{
+"ref":"Tanya, Part I; Likkutei Amarim 39:17",
+"he":"ג ניסן",
+"en":"3 Nissan"
+},
+"2027-04-11":{
+"ref":"Tanya, Part I; Likkutei Amarim 39:19",
+"he":"ד ניסן",
+"en":"4 Nissan"
+},
+"2027-04-12":{
+"ref":"Tanya, Part I; Likkutei Amarim 40:1",
+"he":"ה ניסן",
+"en":"5 Nissan"
 }
 },
 "Parashat Hashavua":{
-"2026-11-29":{
-"ref":"Genesis 37:1-40:23",
-"he":"וישב",
-"en":"Vayeshev"
-},
-"2026-11-30":{
-"ref":"Genesis 37:1-40:23",
-"he":"וישב",
-"en":"Vayeshev"
-},
-"2026-12-01":{
-"ref":"Genesis 37:1-40:23",
-"he":"וישב",
-"en":"Vayeshev"
-},
-"2026-12-02":{
-"ref":"Genesis 37:1-40:23",
-"he":"וישב",
-"en":"Vayeshev"
-},
-"2026-12-03":{
-"ref":"Genesis 37:1-40:23",
-"he":"וישב",
-"en":"Vayeshev"
-},
-"2026-12-04":{
-"ref":"Genesis 37:1-40:23",
-"he":"וישב",
-"en":"Vayeshev"
-},
-"2026-12-05":{
-"ref":"Genesis 37:1-40:23",
-"he":"וישב",
-"en":"Vayeshev"
-},
 "2026-12-06":{
 "ref":"Genesis 41:1-44:17",
 "he":"מקץ",
@@ -6417,44 +6382,44 @@
 "ref":"Leviticus 12:1-13:59",
 "he":"תזריע",
 "en":"Tazria"
+},
+"2027-04-06":{
+"ref":"Leviticus 12:1-13:59",
+"he":"תזריע",
+"en":"Tazria"
+},
+"2027-04-07":{
+"ref":"Leviticus 12:1-13:59",
+"he":"תזריע",
+"en":"Tazria"
+},
+"2027-04-08":{
+"ref":"Leviticus 12:1-13:59",
+"he":"תזריע",
+"en":"Tazria"
+},
+"2027-04-09":{
+"ref":"Leviticus 12:1-13:59",
+"he":"תזריע",
+"en":"Tazria"
+},
+"2027-04-10":{
+"ref":"Leviticus 12:1-13:59",
+"he":"תזריע",
+"en":"Tazria"
+},
+"2027-04-11":{
+"ref":"Leviticus 14:1-15:33",
+"he":"מצורע",
+"en":"Metzora"
+},
+"2027-04-12":{
+"ref":"Leviticus 14:1-15:33",
+"he":"מצורע",
+"en":"Metzora"
 }
 },
 "Halakhah Yomit":{
-"2026-11-29":{
-"ref":"Shulchan Arukh, Orach Chayim 301:16-18",
-"he":"שולחן ערוך, אורח חיים ש״א:ט״ז-י״ח",
-"en":"Shulchan Arukh, Orach Chayim 301:16-18"
-},
-"2026-11-30":{
-"ref":"Shulchan Arukh, Orach Chayim 301:19-21",
-"he":"שולחן ערוך, אורח חיים ש״א:י״ט-כ״א",
-"en":"Shulchan Arukh, Orach Chayim 301:19-21"
-},
-"2026-12-01":{
-"ref":"Shulchan Arukh, Orach Chayim 301:22-24",
-"he":"שולחן ערוך, אורח חיים ש״א:כ״ב-כ״ד",
-"en":"Shulchan Arukh, Orach Chayim 301:22-24"
-},
-"2026-12-02":{
-"ref":"Shulchan Arukh, Orach Chayim 301:25-27",
-"he":"שולחן ערוך, אורח חיים ש״א:כ״ה-כ״ז",
-"en":"Shulchan Arukh, Orach Chayim 301:25-27"
-},
-"2026-12-03":{
-"ref":"Shulchan Arukh, Orach Chayim 301:28-30",
-"he":"שולחן ערוך, אורח חיים ש״א:כ״ח-ל׳",
-"en":"Shulchan Arukh, Orach Chayim 301:28-30"
-},
-"2026-12-04":{
-"ref":"Shulchan Arukh, Orach Chayim 301:31-33",
-"he":"שולחן ערוך, אורח חיים ש״א:ל״א-ל״ג",
-"en":"Shulchan Arukh, Orach Chayim 301:31-33"
-},
-"2026-12-05":{
-"ref":"Shulchan Arukh, Orach Chayim 301:34-36",
-"he":"שולחן ערוך, אורח חיים ש״א:ל״ד-ל״ו",
-"en":"Shulchan Arukh, Orach Chayim 301:34-36"
-},
 "2026-12-06":{
 "ref":"Shulchan Arukh, Orach Chayim 301:37-39",
 "he":"שולחן ערוך, אורח חיים ש״א:ל״ז-ל״ט",
@@ -7059,6 +7024,41 @@
 "ref":"Shulchan Arukh, Orach Chayim 324:14-325:1",
 "he":"שולחן ערוך, אורח חיים שכ״ד:י״ד-שכ״ה:א׳",
 "en":"Shulchan Arukh, Orach Chayim 324:14-325:1"
+},
+"2027-04-06":{
+"ref":"Shulchan Arukh, Orach Chayim 325:2-4",
+"he":"שולחן ערוך, אורח חיים שכ״ה:ב׳-ד׳",
+"en":"Shulchan Arukh, Orach Chayim 325:2-4"
+},
+"2027-04-07":{
+"ref":"Shulchan Arukh, Orach Chayim 325:5-7",
+"he":"שולחן ערוך, אורח חיים שכ״ה:ה׳-ז׳",
+"en":"Shulchan Arukh, Orach Chayim 325:5-7"
+},
+"2027-04-08":{
+"ref":"Shulchan Arukh, Orach Chayim 325:8-10",
+"he":"שולחן ערוך, אורח חיים שכ״ה:ח׳-י׳",
+"en":"Shulchan Arukh, Orach Chayim 325:8-10"
+},
+"2027-04-09":{
+"ref":"Shulchan Arukh, Orach Chayim 325:11-13",
+"he":"שולחן ערוך, אורח חיים שכ״ה:י״א-י״ג",
+"en":"Shulchan Arukh, Orach Chayim 325:11-13"
+},
+"2027-04-10":{
+"ref":"Shulchan Arukh, Orach Chayim 325:14-16",
+"he":"שולחן ערוך, אורח חיים שכ״ה:י״ד-ט״ז",
+"en":"Shulchan Arukh, Orach Chayim 325:14-16"
+},
+"2027-04-11":{
+"ref":"Shulchan Arukh, Orach Chayim 326:1-3",
+"he":"שולחן ערוך, אורח חיים שכ״ו:א׳-ג׳",
+"en":"Shulchan Arukh, Orach Chayim 326:1-3"
+},
+"2027-04-12":{
+"ref":"Shulchan Arukh, Orach Chayim 326:4-6",
+"he":"שולחן ערוך, אורח חיים שכ״ו:ד׳-ו׳",
+"en":"Shulchan Arukh, Orach Chayim 326:4-6"
 }
 }
 }
