@@ -60,7 +60,7 @@ final class LocalSite {
         h.put("Cache-Control", "no-store");
         h.put("Access-Control-Allow-Origin", "*");
         String mime = mime(rel);
-        return new WebResourceResponse(mime, mime.startsWith("image/") ? null : "utf-8", 200, "OK", h, in);
+        return new WebResourceResponse(mime, mime.startsWith("image/") || mime.startsWith("font/") ? null : "utf-8", 200, "OK", h, in);
     }
 
     private static InputStream open(Context c, String rel) {
@@ -83,6 +83,7 @@ final class LocalSite {
         if (rel.endsWith(".json")) return "application/json";
         if (rel.endsWith(".css")) return "text/css";
         if (rel.endsWith(".png")) return "image/png";
+        if (rel.endsWith(".woff2")) return "font/woff2";
         if (rel.endsWith(".svg")) return "image/svg+xml";
         return "application/octet-stream";
     }
