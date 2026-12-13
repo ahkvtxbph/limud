@@ -23,3 +23,27 @@ const TV_CITIES = (function(){
   rest.sort((a, b) => a.name.localeCompare(b.name, 'he'));
   return first.concat(rest);
 })();
+
+/* ---------- QR code at the top of the board (premium look) ----------
+   The sheet's row "הגדרה, קוד QR, <value>": a link (the board draws its code), an uploaded picture
+   (data:image/…, kept in the cell), or "ללא" to hide it. No row: a code to the site. */
+const TV_QR_DEFAULT = 'https://www.limood.org.il';
+function tvQrParse(value){
+  const v = String(value == null ? '' : value).trim();
+  if(/^(ללא|לא|no|off)$/i.test(v)) return { mode: 'off' };
+  if(/^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(v)) return { mode: 'image', image: v };
+  return { mode: 'link', link: v || TV_QR_DEFAULT };
+}
+/* the code of a link (or any text) as an SVG — dark squares on white, so every phone reads it */
+function tvQrSvg(text){
+  if(typeof qrcode !== 'function') return '';
+  try{
+    qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+    const qr = qrcode(0, 'M'); qr.addData(String(text)); qr.make();
+    const n = qr.getModuleCount(), q = 2;          // a quiet zone of 2 modules
+    let d = '';
+    for(let r = 0; r < n; r++) for(let c = 0; c < n; c++) if(qr.isDark(r, c)) d += 'M' + (c + q) + ' ' + (r + q) + 'h1v1h-1z';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (n + 2 * q) + ' ' + (n + 2 * q) + '" shape-rendering="crispEdges" role="img" aria-label="קוד QR">' +
+      '<rect width="100%" height="100%" fill="#fff"/><path fill="#000" d="' + d + '"/></svg>';
+  }catch(e){ return ''; }
+}
