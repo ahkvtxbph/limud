@@ -123,8 +123,9 @@ body.pointer .gear{opacity:.8;}
 .pages{position:relative; min-height:0;}
 .page{position:absolute; inset:0; display:none; opacity:0; transition:opacity .6s;}
 .page.on{display:grid; opacity:1;}
-.page.main{grid-template-columns:1.1fr 1.1fr 1fr; gap:calc(var(--u) * 1.4);}
-.page.main.no-up{grid-template-columns:1fr 1fr;}
+.page.main{grid-template-columns:1.1fr 1fr; gap:calc(var(--u) * 1.4);}
+.page.main.no-up{grid-template-columns:1fr;}
+.page.one{grid-template-columns:minmax(0, 1fr);}
 .page.two{grid-template-columns:1fr 1fr; gap:calc(var(--u) * 1.4);}
 .dots{display:flex; gap:calc(var(--u) * .5); align-items:center;}
 .dots i{width:calc(var(--u) * .8); height:calc(var(--u) * .8); border-radius:50%; background:var(--line); display:inline-block;}
@@ -251,12 +252,11 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
 .theme-premium .shabbat h2::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E2236' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.5c.9 1.2.9 2.2 0 3.2M16 2.5c.9 1.2.9 2.2 0 3.2'/%3E%3Crect x='6.5' y='7.5' width='3' height='9' rx='.5'/%3E%3Crect x='14.5' y='7.5' width='3' height='9' rx='.5'/%3E%3Cpath d='M8 16.5v3M16 16.5v3M5 21.5h6M13 21.5h6'/%3E%3C/svg%3E");}
 .theme-premium .upcoming h2::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E2236' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3Cpath d='M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 17h2M11 17h2' stroke-width='2.2'/%3E%3C/svg%3E");}
 /* the day's page: the prayer card in the middle */
-.theme-premium .page.main{grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap:calc(var(--u) * 1.4);}
-.theme-premium .page.main.no-up{grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);}
+.theme-premium .page.main{grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:calc(var(--u) * 1.4);}
+.theme-premium .page.main.no-up{grid-template-columns:minmax(0, 1fr);}
 .theme-premium .panel.upcoming{order:1;} .theme-premium .panel.prayer{order:2;} .theme-premium .panel.shabbat{order:3;}
-.theme-premium .page.main .panel{justify-content:space-between;}
+.theme-premium .page.main .panel, .theme-premium .page.one .panel{justify-content:space-between;}
 .theme-premium .prayer .now{text-align:center; font-family:var(--serif); font-size:calc(var(--u) * 4.4 * var(--fit, 1)); line-height:1.1;}
-.theme-premium .prayer.has-next .now{display:none;}
 .theme-premium .nextp{display:flex; flex-direction:column; align-items:center; flex:1; justify-content:center; gap:calc(var(--u) * .5 * var(--fit, 1));}
 .theme-premium .nextp:empty{display:none;}
 .theme-premium .nextp .nm{font-family:var(--serif); font-weight:900; font-size:calc(var(--u) * 4.4 * var(--fit, 1)); line-height:1.1; text-align:center;}
@@ -265,11 +265,16 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
 .theme-premium .nextp .in{display:flex; align-items:center; gap:.5em; background:var(--strip); color:#0E2236; font-weight:700; font-size:calc(var(--u) * 2 * var(--fit, 1));
   border-radius:calc(var(--u) * 3); padding:calc(var(--u) * .35) calc(var(--u) * 2.4); margin-top:calc(var(--u) * .4 * var(--fit, 1));}
 .theme-premium .nextp .in::before{content:''; width:1.1em; height:1.1em; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E2236' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center / contain no-repeat;}
-.theme-premium .prayer.has-next .pills li:not(.key){display:none;}
-.theme-premium .pills{align-items:center;}
-.theme-premium .pills li{background:none; border:0; padding:0; color:var(--gold-2); text-align:center; font-size:calc(var(--u) * 1.7 * var(--fit, 1));}
-.theme-premium .prayer:not(.has-next) .pills li{background:rgba(255,255,255,.05); border:1px solid rgba(217,182,107,.25); padding:calc(var(--u) * .3) calc(var(--u) * 1); color:var(--text); width:100%;}
-.theme-premium .prayer:not(.has-next) .pills li.key{color:var(--gold-2);}
+.theme-premium .pills li{background:rgba(255,255,255,.05); border:1px solid rgba(217,182,107,.25); color:var(--text);}
+.theme-premium .pills li.key{color:var(--gold-2); border-inline-start:calc(var(--u) * .35) solid var(--gold);}
+/* its own page: what is said now (right) | the coming prayer, large (left) */
+.theme-premium .page.one .prayer{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); grid-template-rows:auto auto 1fr;
+  grid-template-areas:"h h" "now next" "pills next"; column-gap:calc(var(--u) * 3); align-content:start;}
+.theme-premium .page.one .prayer > h2{grid-area:h;}
+.theme-premium .page.one .prayer .now{grid-area:now; margin-bottom:calc(var(--u) * .8 * var(--fit, 1));}
+.theme-premium .page.one .prayer .pills{grid-area:pills; align-self:start;}
+.theme-premium .page.one .prayer .nextp{grid-area:next; align-self:stretch; border-right:2px solid var(--gold-line); padding-right:calc(var(--u) * 3);}
+.theme-premium .page.one .prayer:not(.has-next){grid-template-columns:minmax(0, 1fr); grid-template-areas:"h" "now" "pills";}
 .theme-premium .shabbat .name{order:1; text-align:center; font-family:var(--serif); font-size:calc(var(--u) * 3.4 * var(--fit, 1)); line-height:1.15; color:var(--text);}
 .theme-premium .shabbat .when{order:2; text-align:center;}
 .theme-premium .shabbat .rows{order:3;}
@@ -371,6 +376,8 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
   .theme-premium .zi small{font-size:calc(var(--u) * 3.6);} .theme-premium .zi b{font-size:calc(var(--u) * 5.4);}
   .theme-premium .zi i{width:calc(var(--u) * 6); height:calc(var(--u) * 6);}
   .theme-premium .zi + .zi{border:0;}
+  .theme-premium .page.one .prayer{grid-template-columns:minmax(0, 1fr); grid-template-areas:"h" "now" "pills" "next";}
+  .theme-premium .page.one .prayer .nextp{border:0; padding:12px 0 0;}
 }
 </style>
 </head>
@@ -394,12 +401,6 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
   <div class="pages" id="tv-pages">
     <!-- page 1: the day -->
     <main class="page main" data-page="zmanim">
-      <section class="panel prayer">
-        <h2>היום בתפילה</h2>
-        <div class="now" id="tv-prayer-now"></div>
-        <div class="nextp" id="tv-next-prayer"></div>
-        <ul class="pills" id="tv-pills"></ul>
-      </section>
       <section class="panel shabbat">
         <h2 id="tv-shabbat-title">שבת</h2>
         <div class="name" id="tv-shabbat-name"></div>
@@ -413,7 +414,16 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
         <ul class="rows" id="tv-upcoming"></ul>
       </section>
     </main>
-    <!-- page 2: prayer times -->
+    <!-- page 2: the prayer now — what is said in it (and, in the premium look, the coming prayer large) -->
+    <section class="page one" data-page="tefila">
+        <section class="panel prayer">
+          <h2>היום בתפילה</h2>
+          <div class="now" id="tv-prayer-now"></div>
+          <div class="nextp" id="tv-next-prayer"></div>
+          <ul class="pills" id="tv-pills"></ul>
+        </section>
+    </section>
+    <!-- page 3: prayer times -->
     <section class="page two" data-page="prayers">
       <section class="panel">
         <h2><span>תפילות ימי החול</span> <small id="tv-wk-note"></small></h2>
@@ -504,7 +514,7 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
    Address options: ?city=ירושלים or ?lat=..&lon=..&name=..
    ===================================================================== */
 // TV_CITIES — in /tv/common.js
-const TV_PAGES = [{ key: 'zmanim', he: 'היום' }, { key: 'prayers', he: 'זמני תפילות' }, { key: 'lessons', he: 'שיעורים' }, { key: 'messages', he: 'הודעות' }];
+const TV_PAGES = [{ key: 'zmanim', he: 'היום' }, { key: 'tefila', he: 'היום בתפילה' }, { key: 'prayers', he: 'זמני תפילות' }, { key: 'lessons', he: 'שיעורים' }, { key: 'messages', he: 'הודעות' }];
 const TV_ROTATE = [10, 20, 30, 60];
 const DAY = 86400000;
 const $ = id => document.getElementById(id);
@@ -794,6 +804,7 @@ function sheetFromCsv(text){
       if(/עיצוב/.test(name)) out.theme = /פרימיום|חדש|premium/i.test(value) ? 'premium' : 'classic';
       else if(/^שם/.test(name)) out.shul = value;                                  // "שם בית הכנסת"
       else if(/פס זמני|סקופ|רוטר/.test(name)) out.scoops = yes(value);        // the strip ("סקופים מרוטר": its former name) — before "זמנ"
+      else if(/בתפיל/.test(name)) out.pages.tefila = yes(value);               // "דף היום בתפילה" — before "תפיל"
       else if(/תפיל/.test(name)) out.pages.prayers = yes(value);
       else if(/זמנ/.test(name)) out.pages.zmanim = yes(value);
       else if(/הודע/.test(name)) out.pages.messages = yes(value);
@@ -1061,7 +1072,7 @@ function drawAll(){
 function fitLists(){
   if(window.matchMedia('(max-aspect-ratio: 1/1)').matches) return;        // a phone scrolls
   // the day's page: each panel's text grows or shrinks to fill its panel (the largest size that still fits)
-  document.querySelectorAll('.page.main .panel').forEach(panel => {
+  document.querySelectorAll('.page.main .panel, .page.one .panel').forEach(panel => {
     const page = panel.closest('.page'), wasOn = page.classList.contains('on');
     if(!wasOn){ page.style.visibility = 'hidden'; page.classList.add('on'); }
     const fits = k => { panel.style.setProperty('--fit', k.toFixed(3)); return panel.scrollHeight <= panel.clientHeight + 1; };
