@@ -182,7 +182,7 @@ const $ = id => document.getElementById(id);
 const ANCHORS = ['עלות', 'הנץ', 'חצות', 'מנחה גדולה', 'מנחה קטנה', 'פלג', 'שקיעה', 'צאת'];
 const ANCHORS_HE = { 'עלות': 'עלות השחר', 'הנץ': 'הנץ החמה', 'חצות': 'חצות היום', 'מנחה גדולה': 'מנחה גדולה', 'מנחה קטנה': 'מנחה קטנה', 'פלג': 'פלג המנחה', 'שקיעה': 'שקיעה', 'צאת': 'צאת הכוכבים', 'הדלקה': 'הדלקת נרות', 'צאת שבת': 'צאת שבת' };
 const SHABBAT_ANCHORS = ['הדלקה', 'צאת שבת'];
-const PAGES = [{ key: 'zmanim', he: 'דף היום (שבת ובקרוב)', row: 'דף זמנים' }, { key: 'tefila', he: 'היום בתפילה', row: 'דף היום בתפילה' }, { key: 'prayers', he: 'זמני תפילות', row: 'דף תפילות' }, { key: 'lessons', he: 'שיעורים', row: 'דף שיעורים' }, { key: 'messages', he: 'הודעות', row: 'דף הודעות' }];
+const PAGES = [{ key: 'zmanim', he: 'דף היום (תפילה ושבת)', row: 'דף זמנים' }, { key: 'upcoming', he: 'בקרוב', row: 'דף בקרוב' }, { key: 'prayers', he: 'זמני תפילות', row: 'דף תפילות' }, { key: 'lessons', he: 'שיעורים', row: 'דף שיעורים' }, { key: 'messages', he: 'הודעות', row: 'דף הודעות' }];
 const DAY_BTNS = [['א', 0], ['ב', 1], ['ג', 2], ['ד', 3], ['ה', 4], ['ו', 5], ['שבת', 6], ['מוצ״ש', 7]];
 
 let conn = null;          // { url, password }
@@ -261,7 +261,8 @@ function fromRows(rows){
       if(/^עיר|^מיקום/.test(name)){ m.settings.city = value; return; }
       if(/החלפה/.test(name)){ m.settings.rotate = value; return; }
       if(/פס זמני|סקופ|רוטר/.test(name)){ m.settings.scoops = yes(value); return; }   // "סקופים מרוטר": the strip's former name
-      const p = /בתפיל/.test(name) ? 'tefila' : /תפיל/.test(name) ? 'prayers' : /שיעור/.test(name) ? 'lessons' : /הודע/.test(name) ? 'messages' : /זמנ/.test(name) ? 'zmanim' : null;
+      if(/בתפיל/.test(name)) return;                  // "דף היום בתפילה": a page that is no more (not "דף תפילות")
+      const p = /בקרוב/.test(name) ? 'upcoming' : /תפיל/.test(name) ? 'prayers' : /שיעור/.test(name) ? 'lessons' : /הודע/.test(name) ? 'messages' : /זמנ/.test(name) ? 'zmanim' : null;
       if(p){ m.settings.pages[p] = yes(value); return; }
     }
     else if(/^חול/.test(type)) return void m.weekday.push(Object.assign({ name }, parseTime(value, false)));
