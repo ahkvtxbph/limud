@@ -331,8 +331,15 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
 .theme-premium .sh-name{text-align:center; font-family:var(--serif);}
 .theme-premium .msg{background:linear-gradient(180deg, #17355A, #0F2740); border:2px solid var(--gold-line); border-radius:calc(var(--u) * 1); box-shadow:0 calc(var(--u) * .5) calc(var(--u) * 1.4) rgba(0,0,0,.4);}
 .theme-premium .msg h3{font-family:var(--serif); color:var(--gold-2);}
-/* the bottom: the day's main times standing still (the scrolling strip is the classic look's) */
-.theme-premium .ticker{display:none;}
+/* the bottom: all the day's times running, as in the classic look — inside the gold-framed strip,
+   between the connection note (right) and the "זמני היום" label (left) */
+.theme-premium .zstrip .zs-items, .theme-premium .zstrip .ticker .lbl{display:none;}
+.theme-premium .zstrip .ticker{flex:1; min-width:0; height:auto; margin:0 calc(var(--u) * .6); background:none; border:0; border-radius:0; font-size:calc(var(--u) * 2.2);}
+.theme-premium .zstrip .ticker .it{display:inline-flex; align-items:baseline; gap:.35em; margin:0 calc(var(--u) * 1.2); color:var(--text);}
+.theme-premium .zstrip .ticker .it b{font-family:var(--serif); font-weight:900; font-size:1.15em; color:var(--gold-2); margin:0;}
+.theme-premium .zstrip .ticker .it.next{background:var(--strip); color:#0E2236; border-radius:calc(var(--u) * 2); padding:calc(var(--u) * .1) calc(var(--u) * 1);}
+.theme-premium .zstrip .ticker .it.next b{color:#0E2236;}
+.theme-premium .zstrip .ticker .sep{color:var(--gold); opacity:.6; font-size:.7em;}
 .theme-premium .zstrip{display:flex; align-items:stretch; height:calc(var(--u) * 5.6); border-top:2px solid transparent;
   border-image:linear-gradient(90deg, transparent, var(--gold) 15%, var(--gold) 85%, transparent) 1; padding-top:calc(var(--u) * .5);}
 .theme-premium .zstrip[hidden]{display:none;}
@@ -922,7 +929,8 @@ function drawScoops(now){
   const seg = '<span class="seg">' + items.join('<span class="sep">◆</span>') + '<span class="sep">◆</span></span>';
   const track = $('tv-ticker-track');
   track.innerHTML = seg;
-  const w = track.firstChild.getBoundingClientRect().width || 1;
+  const w = track.firstChild.getBoundingClientRect().width;
+  if(!w){ tvTickerSig = ''; return; }                         // not laid out yet (hidden): measured on the next round
   track.innerHTML = seg.repeat(Math.ceil(box.clientWidth / w) + 1);   // enough copies to fill the strip, for a seamless loop
   if(tvTickerAnim) tvTickerAnim.cancel();
   const speed = Math.max(60, box.clientWidth / 14);         // px per second: across the screen in ~14 s
@@ -995,6 +1003,12 @@ function applyTheme(){
   }
   $('tv-shul').textContent = (tvSheet && tvSheet.shul) || 'לוח זמנים · ' + tvLoc.name;
   drawQr();
+  // the running strip: inside the premium frame, or on its own in the classic look
+  const tk = $('tv-ticker'), zs = $('tv-zstrip'), inZs = tk.parentNode === zs;
+  if(premium !== inZs){
+    if(premium) zs.insertBefore(tk, $('tv-zs-lbl')); else zs.parentNode.insertBefore(tk, zs);
+    tvTickerSig = null;                                    // measured again in its new place
+  }
 }
 /* the QR code (premium look): from the sheet's "קוד QR" — a link, an uploaded picture, or none; drawn again only when it changes */
 let tvQrKey = null;
@@ -1012,8 +1026,8 @@ function drawQr(){
 function drawAll(){
   const now = new Date();
   applyTheme();
+  drawZStrip(now);                 // first: in the premium look the running strip sits inside it
   drawScoops(now);
-  drawZStrip(now);
   const badClock = now.getFullYear() < 2025;
   $('tv-alert').textContent = badClock ? 'השעון של המכשיר לא מכוון — הזמנים בלוח לא נכונים. חברו לאינטרנט או כוונו את השעה.' : '';
   $('tv-alert').classList.toggle('on', badClock);
