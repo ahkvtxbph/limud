@@ -298,11 +298,11 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
 .theme-premium .page.main .prayer .nextp{grid-area:next; align-self:stretch; border-right:2px solid var(--gold-line); padding-right:calc(var(--u) * 1.6);}
 .theme-premium .page.main .prayer:not(.has-next){grid-template-columns:minmax(0, 1fr); grid-template-areas:"h" "now" "pills" "lev";}
 .theme-premium .shabbat .name{order:1; text-align:center; font-family:var(--serif); font-size:calc(var(--u) * 3.4 * var(--fit, 1)); line-height:1.15; color:var(--text);}
-.theme-premium .shabbat .when{order:2; text-align:center; font-size:calc(var(--u) * 1.5);}
+.theme-premium .shabbat .when{order:2; text-align:center; font-size:calc(var(--u) * 1.6 * var(--fit, 1));}
 .theme-premium .shabbat .rows{order:3;}
 .theme-premium .shabbat .special{order:4; align-self:center; text-align:center; color:var(--gold-2); font-family:var(--serif); font-weight:700;
-  border:2px solid var(--gold); border-radius:calc(var(--u) * 3); padding:calc(var(--u) * .15) calc(var(--u) * 2); margin:calc(var(--u) * .5) 0 0; font-size:calc(var(--u) * 1.6);}
-.theme-premium .shabbat .special:empty::before{content:'שבת שלום!';}
+  border:2px solid var(--gold); border-radius:calc(var(--u) * 3); padding:calc(var(--u) * .15) calc(var(--u) * 2); margin:calc(var(--u) * .5 * var(--fit, 1)) 0 0; font-size:calc(var(--u) * 1.7 * var(--fit, 1));}
+.theme-premium .shabbat .special:empty{display:none;}
 .theme-premium .srcnote{order:5; text-align:center; font-size:calc(var(--u) * 1); margin-top:calc(var(--u) * .3);}
 .theme-premium .shabbat .rows{position:relative; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); margin-top:calc(var(--u) * .6); padding-top:calc(var(--u) * .8);
   border-top:2px solid transparent; border-image:linear-gradient(90deg, transparent, var(--gold), transparent) 1;}
@@ -311,8 +311,8 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
 .theme-premium .shabbat .rows li:nth-child(2){border-inline-start:2px solid var(--gold-line);}
 .theme-premium .shabbat .rows li > span:first-child{flex:1; font-weight:700;}
 .theme-premium .shabbat .rows li .sub{display:none;}          /* ("Friday, 18 min before sunset") — room for larger times */
-.theme-premium .shabbat .rows li .t{font-family:var(--serif); font-size:calc(var(--u) * 4.6 * min(var(--fit, 1), 1.4)); font-weight:900; color:var(--text); line-height:1.05; white-space:nowrap;}
-.theme-premium .shabbat .rows li:nth-child(3){grid-column:1 / -1; flex-direction:row; justify-content:center; gap:.6em; font-size:calc(var(--u) * 1.6 * var(--fit, 1)); color:var(--muted); margin-top:calc(var(--u) * .5);}
+.theme-premium .shabbat .rows li .t{font-family:var(--serif); font-size:calc(var(--u) * 4.6 * var(--fit, 1)); font-weight:900; color:var(--text); line-height:1.05; white-space:nowrap;}
+.theme-premium .shabbat .rows li:nth-child(3){grid-column:1 / -1; flex-direction:row; justify-content:center; gap:.6em; font-size:calc(var(--u) * 1.8 * var(--fit, 1)); color:var(--muted); margin-top:calc(var(--u) * .5 * var(--fit, 1));}
 .theme-premium .shabbat .rows li:nth-child(3) > span:first-child{flex:none; font-weight:400;}
 .theme-premium .shabbat .rows li:nth-child(3) .t{font-size:1em; font-family:var(--font); font-weight:700; color:var(--gold-2);}
 /* "coming": the first one large, the next ones smaller */
