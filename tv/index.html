@@ -806,10 +806,21 @@ function tvLevanaLines(now, pr){
   const month = (by('molad') || {}).month || '';
   if(!/תשרי|(^|\s)אב$/.test(month)){
     const st = [part('אשכנזים', by('start-ashkenaz').time), part('ספרדים', by('start-sefard').time)].filter(Boolean);
-    if(st.length) out.push('<b>תחילת ברכת הלבנה:</b>' + st.join(''));
+    const aNow = now >= by('start-ashkenaz').time && now < by('end-rema').time && !soon(by('start-ashkenaz').time);
+    if(st.length) out.push('<b>תחילת ברכת הלבנה:</b>' + (aNow ? '<span>אשכנזים — כבר אפשר</span>' : '') + st.join(''));
   }
   const en = [part('אשכנזים (רמ״א)', by('end-rema').time), part('ספרדים (שו״ע)', by('end-sa').time)].filter(Boolean);
   if(en.length) out.push('<b>סוף זמן ברכת הלבנה:</b>' + en.join(''));
+  // in between: who may say it now, and from when for the others
+  if(!out.length && !/תשרי|(^|\s)אב$/.test(month)){
+    const sA = by('start-ashkenaz').time, sS = by('start-sefard').time, eA = by('end-rema').time, eS = by('end-sa').time;
+    const a = now >= sA && now < eA, sf = now >= sS && now < eS;
+    if(a || sf){
+      const who = a && sf ? 'אשכנזים וספרדים' : a ? 'אשכנזים' : 'ספרדים';
+      const rest = a && !sf && now < sS ? '<span>ספרדים — מ' + when(sS).replace(/^ביום /, 'יום ') + '</span>' : '';
+      out.push('<b>אפשר לברך את הלבנה:</b><span>' + who + '</span>' + rest);
+    }
+  }
   return out;
 }
 const TV_KEY_PILLS = /^(יעלה|על הניסים|עננו|נחם|אתה חוננתנו|הלל|חצי הלל|מוסף|עשרת|אבינו|ספירת|ברכי|נטילת|קריאת התורה)/;
