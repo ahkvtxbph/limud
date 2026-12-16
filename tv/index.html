@@ -79,7 +79,7 @@ body{display:flex; align-items:center; justify-content:center;}
 .lev{margin-top:calc(var(--u) * .6 * var(--fit, 1)); font-size:calc(var(--u) * 1.5 * var(--fit, 1)); line-height:1.3; color:var(--gold-soft);}
 .lev[hidden]{display:none;}
 .lev b{color:var(--gold); font-weight:700;}
-.lev span{white-space:nowrap;}
+.lev b, .lev span{display:block;} .lev span{white-space:nowrap;}       /* the heading, then each custom on its own line */
 .lev div + div{margin-top:calc(var(--u) * .15);}
 
 .shabbat .name{font-size:calc(var(--u) * 2.4 * var(--fit, 1)); font-weight:700; color:var(--gold-soft);}
@@ -806,10 +806,10 @@ function tvLevanaLines(now, pr){
   const month = (by('molad') || {}).month || '';
   if(!/תשרי|(^|\s)אב$/.test(month)){
     const st = [part('אשכנזים', by('start-ashkenaz').time), part('ספרדים', by('start-sefard').time)].filter(Boolean);
-    if(st.length) out.push('<b>תחילת ברכת הלבנה:</b> ' + st.join(' · '));
+    if(st.length) out.push('<b>תחילת ברכת הלבנה:</b>' + st.join(''));
   }
-  const en = [part('רמ״א', by('end-rema').time), part('שו״ע', by('end-sa').time)].filter(Boolean);
-  if(en.length) out.push('<b>סוף זמן ברכת הלבנה:</b> ' + en.join(' · '));
+  const en = [part('אשכנזים (רמ״א)', by('end-rema').time), part('ספרדים (שו״ע)', by('end-sa').time)].filter(Boolean);
+  if(en.length) out.push('<b>סוף זמן ברכת הלבנה:</b>' + en.join(''));
   return out;
 }
 const TV_KEY_PILLS = /^(יעלה|על הניסים|עננו|נחם|אתה חוננתנו|הלל|חצי הלל|מוסף|עשרת|אבינו|ספירת|ברכי|נטילת|קריאת התורה)/;
