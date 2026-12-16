@@ -75,6 +75,12 @@ body{display:flex; align-items:center; justify-content:center;}
 .pills{list-style:none; display:flex; flex-direction:column; gap:calc(var(--u) * .45 * var(--fit, 1));}
 .pills li{font-size:calc(var(--u) * 1.8 * var(--fit, 1)); background:var(--panel-2); border-radius:calc(var(--u) * .5); padding:calc(var(--u) * .35 * var(--fit, 1)) calc(var(--u) * .8);}
 .pills li.key{border-inline-start:calc(var(--u) * .35) solid var(--gold);}
+/* Kiddush Levana: when its time begins or ends tonight or tomorrow — one or two short lines under the list */
+.lev{margin-top:calc(var(--u) * .6 * var(--fit, 1)); font-size:calc(var(--u) * 1.5 * var(--fit, 1)); line-height:1.3; color:var(--gold-soft);}
+.lev[hidden]{display:none;}
+.lev b{color:var(--gold); font-weight:700;}
+.lev span{white-space:nowrap;}
+.lev div + div{margin-top:calc(var(--u) * .15);}
 
 .shabbat .name{font-size:calc(var(--u) * 2.4 * var(--fit, 1)); font-weight:700; color:var(--gold-soft);}
 .shabbat .when{font-size:calc(var(--u) * 1.5 * var(--fit, 1)); color:var(--muted); margin-bottom:calc(var(--u) * .5);}
@@ -283,12 +289,14 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
 .theme-premium .pills li.key{color:var(--gold-2); border-inline-start:calc(var(--u) * .35) solid var(--gold);}
 /* the prayer card: what is said now (right) | the coming prayer, large (left) */
 .theme-premium .page.main .prayer{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); grid-template-rows:auto auto 1fr;
-  grid-template-areas:"h h" "now next" "pills next"; column-gap:calc(var(--u) * 1.6); align-content:start;}
+  grid-template-areas:"h h" "now next" "pills next" "lev next"; grid-template-rows:auto auto 1fr auto; column-gap:calc(var(--u) * 1.6); align-content:start;}
+.theme-premium .page.main .prayer .lev{grid-area:lev; color:var(--gold-2);}
+.theme-premium .page.main .prayer .lev b{color:var(--gold-2);}
 .theme-premium .page.main .prayer > h2{grid-area:h;}
 .theme-premium .page.main .prayer .now{grid-area:now; margin-bottom:calc(var(--u) * .8 * var(--fit, 1));}
 .theme-premium .page.main .prayer .pills{grid-area:pills; align-self:start;}
 .theme-premium .page.main .prayer .nextp{grid-area:next; align-self:stretch; border-right:2px solid var(--gold-line); padding-right:calc(var(--u) * 1.6);}
-.theme-premium .page.main .prayer:not(.has-next){grid-template-columns:minmax(0, 1fr); grid-template-areas:"h" "now" "pills";}
+.theme-premium .page.main .prayer:not(.has-next){grid-template-columns:minmax(0, 1fr); grid-template-areas:"h" "now" "pills" "lev";}
 .theme-premium .shabbat .name{order:1; text-align:center; font-family:var(--serif); font-size:calc(var(--u) * 3.4 * var(--fit, 1)); line-height:1.15; color:var(--text);}
 .theme-premium .shabbat .when{order:2; text-align:center; font-size:calc(var(--u) * 1.5);}
 .theme-premium .shabbat .rows{order:3;}
@@ -399,7 +407,7 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
   .theme-premium .zi small{font-size:calc(var(--u) * 3.6);} .theme-premium .zi b{font-size:calc(var(--u) * 5.4);}
   .theme-premium .zi i{width:calc(var(--u) * 6); height:calc(var(--u) * 6);}
   .theme-premium .zi + .zi{border:0;}
-  .theme-premium .page.main .prayer{grid-template-columns:minmax(0, 1fr); grid-template-areas:"h" "now" "pills" "next";}
+  .theme-premium .page.main .prayer{grid-template-columns:minmax(0, 1fr); grid-template-areas:"h" "now" "pills" "lev" "next";}
   .theme-premium .page.main .prayer .nextp{border:0; padding:12px 0 0;}
 }
 </style>
@@ -430,6 +438,7 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
         <div class="now" id="tv-prayer-now"></div>
         <div class="nextp" id="tv-next-prayer"></div>
         <ul class="pills" id="tv-pills"></ul>
+        <div class="lev" id="tv-levana" hidden></div>
       </section>
       <section class="panel shabbat">
         <h2 id="tv-shabbat-title">שבת</h2>
@@ -778,6 +787,31 @@ function tvPrayerNow(now, z){
   if(z && now >= z.chatzot) return { pr: 'mincha', day: addDays(now, 0) };
   return { pr: 'shacharit', day: addDays(now, 0) };
 }
+/* Kiddush Levana, at Mincha and Maariv: the beginning or the end of its time when it falls within the next
+   day and a half — for Ashkenazim (3 days from the molad; the Rema's end) and Sefardim (7 days; the Shulchan Arukh's end).
+   The beginning is left out in Tishrei and Av, when the blessing waits for Yom Kippur / Tisha b'Av. */
+function tvLevanaLines(now, pr){
+  if(pr !== 'mincha' && pr !== 'maariv') return [];
+  let ev;
+  try{ ev = kiddushLevanaEvents(moladIndexAtOrBefore(now)); }catch(e){ return []; }
+  const by = k => ev.find(x => x.kind === k), soon = t => t && t > now && t - now < 36 * 3600000;
+  const when = t => {
+    const d0 = addDays(now, 0), dt = addDays(t, 0), days = Math.round((dt - d0) / 86400000);
+    const night = t.getHours() >= 17 || t.getHours() < 7;
+    const word = days === 0 ? (night && t.getHours() >= 17 ? 'הערב' : 'היום') : days === 1 && t.getHours() < 7 ? 'הלילה' : days === 1 ? 'מחר' : 'ביום ' + WEEKDAY_NAMES[t.getDay()];
+    return word + ' ' + hm(t);
+  };
+  const part = (label, t) => soon(t) ? '<span>' + label + ' — ' + when(t) + '</span>' : '';    // each kept on one line
+  const out = [];
+  const month = (by('molad') || {}).month || '';
+  if(!/תשרי|(^|\s)אב$/.test(month)){
+    const st = [part('אשכנזים', by('start-ashkenaz').time), part('ספרדים', by('start-sefard').time)].filter(Boolean);
+    if(st.length) out.push('<b>תחילת ברכת הלבנה:</b> ' + st.join(' · '));
+  }
+  const en = [part('רמ״א', by('end-rema').time), part('שו״ע', by('end-sa').time)].filter(Boolean);
+  if(en.length) out.push('<b>סוף זמן ברכת הלבנה:</b> ' + en.join(' · '));
+  return out;
+}
 const TV_KEY_PILLS = /^(יעלה|על הניסים|עננו|נחם|אתה חוננתנו|הלל|חצי הלל|מוסף|עשרת|אבינו|ספירת|ברכי|נטילת|קריאת התורה)/;
 
 /* ---------- the sheet: prayer times, messages, which pages ---------- */
@@ -1055,6 +1089,10 @@ function drawAll(){
   let pills = sdDescribe(g, pn.pr);
   if(pn.pr === 'mincha') pills = pills.filter(x => !/^(משיב|מוריד|ותן)/.test(x));
   pills = pills.filter(x => !/^אין אומרים (למנצח|מזמור לתודה)/.test(x));
+  const lev = tvLevanaLines(now, pn.pr);
+  if(lev.length) pills = pills.filter(x => !/לבנה/.test(x));        // the line below says it, with the times
+  $('tv-levana').innerHTML = lev.map(x => '<div>' + x + '</div>').join('');
+  $('tv-levana').hidden = !lev.length;
   $('tv-prayer-now').textContent = (pn.pr === 'maariv' ? 'ערבית' : SD_PRAYER_HE[pn.pr]) + (restDay(f) ? ' · ' + (f.dow === 6 ? 'שבת' : 'יום טוב') : '');
   if(restDay(f)) pills = ['תפילה של ' + (f.dow === 6 ? 'שבת' : 'יום טוב')];
   $('tv-pills').innerHTML = pills.slice(0, 9).map(x => '<li' + (TV_KEY_PILLS.test(x) ? ' class="key"' : '') + '>' + sdEsc(x) + '</li>').join('');
