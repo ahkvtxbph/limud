@@ -89,6 +89,7 @@ body{display:flex; align-items:center; justify-content:center;}
 .rows li:last-child{border-bottom:0;}
 .rows li .t{font-weight:700; direction:ltr; font-variant-numeric:tabular-nums;}
 .rows li .sub{color:var(--muted); font-size:.8em;}
+.shabbat .rows .day{display:none;}
 .srcnote{font-size:calc(var(--u) * 1.2 * var(--fit, 1)); color:var(--muted); margin-top:calc(var(--u) * .4);}
 
 .upcoming h3{font-size:calc(var(--u) * 1.7 * var(--fit, 1)); color:var(--gold); margin-bottom:calc(var(--u) * .3);}
@@ -311,6 +312,8 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
 .theme-premium .shabbat .rows li:nth-child(2){border-inline-start:2px solid var(--gold-line);}
 .theme-premium .shabbat .rows li > span:first-child{flex:1; font-weight:700;}
 .theme-premium .shabbat .rows li .sub{display:none;}          /* ("Friday, 18 min before sunset") — room for larger times */
+.theme-premium .shabbat .rows .day{display:block; font-size:.72em; font-weight:400; color:var(--gold-2);}   /* "יום שישי 18.12" above "הדלקת נרות" */
+.theme-premium .shabbat .rows .day:empty{display:none;}
 .theme-premium .shabbat .rows li .t{font-family:var(--serif); font-size:calc(var(--u) * 4.6 * var(--fit, 1)); font-weight:900; color:var(--text); line-height:1.05; white-space:nowrap;}
 .theme-premium .shabbat .rows li:nth-child(3){grid-column:1 / -1; flex-direction:row; justify-content:center; gap:.6em; font-size:calc(var(--u) * 1.8 * var(--fit, 1)); color:var(--muted); margin-top:calc(var(--u) * .5 * var(--fit, 1));}
 .theme-premium .shabbat .rows li:nth-child(3) > span:first-child{flex:none; font-weight:400;}
@@ -1116,12 +1119,16 @@ function drawAll(){
     let shPar = null;
     if(rp.shabbatDay){ const p = tvParasha && tvParasha.days && tvParasha.days[isoLocal(rp.shabbatDay)]; if(p && p.length) shPar = p; }
     $('tv-shabbat-name').textContent = rp.names.join(' · ') + (onlyShabbat && shPar ? ' — פרשת ' + shPar.join('–') : '');
-    const started = now >= (rp.candles || now) && rp.start <= addDays(now, 0);
-    $('tv-shabbat-when').textContent = (started ? 'עכשיו' : 'מערב יום ' + WEEKDAY_NAMES[rp.start.getDay()] + ' ' + rp.start.getDate() + '.' + (rp.start.getMonth() + 1)) + ' · ' + noYearHeb(addDays(rp.start, 1));
+    // the holy day's own date, Hebrew and civil (each time below carries its own day)
+    const dm = d => d.getDate() + '.' + (d.getMonth() + 1);
+    const first = addDays(rp.start, 1), last = rp.havdala ? addDays(rp.havdala, 0) : first;
+    $('tv-shabbat-when').textContent = noYearHeb(first) + ' · ' + dm(first) + (isoLocal(last) !== isoLocal(first) ? ' – ' + noYearHeb(last) + ' · ' + dm(last) : '');
+    const inDay = 'יום ' + WEEKDAY_NAMES[rp.start.getDay()] + ' ' + dm(rp.start);
+    const outDay = rp.havdala ? (rp.havdala.getDay() === 6 ? 'מוצאי שבת' : 'מוצאי יום טוב') + ' ' + dm(rp.havdala) : '';
     $('tv-shabbat-special').textContent = shabbatSpecial(rp, now).join(' · ');
     $('tv-shabbat').innerHTML =
-      '<li><span>הדלקת נרות <span class="sub">(' + WEEKDAY_NAMES[rp.start.getDay()] + ', ' + rp.candleMin + ' דק׳ לפני השקיעה)</span></span><span class="t">' + hm(rp.candles) + '</span></li>' +
-      '<li><span>צאת ' + (onlyShabbat ? 'השבת' : 'החג') + '</span><span class="t">' + hm(rp.havdala) + '</span></li>' +
+      '<li><span><span class="day">' + inDay + '</span>הדלקת נרות <span class="sub">(' + inDay + ', ' + rp.candleMin + ' דק׳ לפני השקיעה)</span></span><span class="t">' + hm(rp.candles) + '</span></li>' +
+      '<li><span><span class="day">' + outDay + '</span>צאת ' + (onlyShabbat ? 'השבת' : 'החג') + (outDay ? ' <span class="sub">(' + outDay + ')</span>' : '') + '</span><span class="t">' + hm(rp.havdala) + '</span></li>' +
       '<li><span>רבנו תם</span><span class="t">' + hm(rp.rt) + '</span></li>';
     $('tv-shabbat-src').textContent = rp.fromHebcal
       ? 'זמני כניסה ויציאה: Hebcal.com · רבנו תם: 72 דקות אחרי השקיעה'
