@@ -1473,6 +1473,19 @@ async function topicForRef(ref){
   return topics.get(+m[4]) || null;
 }
 
+// The siman's own heading, where the Shulchan Arukh's text opens with it ("דיני תכשיטי אשה. ובו כז סעיפים: …")
+// — for a portion running over several simanim, the first one's. Null when the book or the siman has none.
+const SIMAN_TITLE_RE = /^\s*(.{2,160}?)\s*[.,:]?\s*ובו\s+(?:סעיף\s+אחד|[^:.]{1,20}?סעיפים)\s*:/;
+async function simanTitleForRef(ref){
+  const m = String(ref || '').match(SIMAN_TOPIC_BOOKS);
+  if(!m || !/^Shulchan Arukh, /.test(m[1])) return null;
+  const { text } = await fetchRefText(m[1] + ' ' + m[4] + ':1');
+  const first = stripTags(String((Array.isArray(text) ? text.flat(Infinity)[0] : text) || ''));
+  const t = first.match(SIMAN_TITLE_RE);
+  if(!t || /^ובו/.test(t[1])) return null;
+  return { siman: +m[4], title: t[1].replace(/[.,:]+$/, '').trim() };
+}
+
 // For a daily portion in a siman/seif book (e.g. "Shulchan Arukh, Orach Chayim 273:5-7", or one
 // that runs into the next siman, "…273:5-274:2"), returns the text as paragraphs labelled with
 // their se'if letters (and a "סימן …" line where a new siman begins). Null for other books.
@@ -1743,6 +1756,15 @@ async function renderDailyCalendarSection(titleEn, readerId, headingHe, selected
       const label = document.getElementById(readerId + '-date-label');
       if(label && !card.querySelector('.siman-topic')){
         const t = document.createElement('span'); t.className = 'sub siman-topic'; t.textContent = 'נושא: ' + topic;
+        label.appendChild(t);
+      }
+    }).catch(() => {});
+    // the siman's heading (e.g. "סימן ש״ג — דיני תכשיטי אשה"); for several simanim, the first one's
+    simanTitleForRef(resolvedRef || item.ref).then(st => {
+      if(!st) return;
+      const label = document.getElementById(readerId + '-date-label');
+      if(label && !card.querySelector('.siman-title')){
+        const t = document.createElement('span'); t.className = 'sub siman-title'; t.textContent = 'סימן ' + hebNum(st.siman) + ' — ' + st.title;
         label.appendChild(t);
       }
     }).catch(() => {});
