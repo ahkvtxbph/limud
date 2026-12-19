@@ -378,6 +378,7 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
 .theme-premium .zs-lbl::after{content:'‹'; font-size:1.2em; line-height:1;}
 .theme-premium .foot{justify-content:center; font-size:calc(var(--u) * 1.1); min-height:0;}
 .theme-premium .foot > span:not(.dots){display:none;}
+.theme-premium .gear{bottom:calc(var(--u) * 8);}     /* (shown only with a mouse) above the strip, not over its label */
 .theme-premium .board{padding-bottom:calc(var(--u) * .9);}
 /* the remote: a clear gold frame on the chosen button */
 .theme-premium .settings .box{border-color:var(--gold-line);}
@@ -698,6 +699,9 @@ function siteStyleLabels(labels, now, hebDay){
       if(n >= 1) return 'חנוכה — היום דולק נר ' + hebNum(n) + ', הערב מדליקים נר ' + hebNum(n + 1);
       return 'חנוכה — הערב מדליקים נר ' + hebNum(1) + ' (הנר הראשון)';
     }
+    // a fast that begins at dawn, seen the evening before (the Hebrew date has already turned): say it is tomorrow
+    if(/עשרה בטבת|צום גדליה|תענית אסתר|שבעה עשר בתמוז|י״ז בתמוז/.test(l) && isoLocal(hebDay) !== isoLocal(addDays(now, 0)))
+      return 'מחר: ' + (/^(צום|תענית)/.test(l) ? l : 'צום ' + l);
     return l;
   }).concat(labels.some(l => /^חנוכה/.test(l)) ? [] : (() => {      // the day before: "ערב חנוכה", as the site
     const g = sdDeriveFlags(tvFacts(addDays(hebDay, 1)), 'ashkenaz', 'shacharit');
@@ -762,13 +766,15 @@ function tvRestPeriod(now){
     const endSunset = (tvSunOn(end) || {}).sunset || calcSunEventUTC(end, tvLoc.lat, tvLoc.lon, 90.833, false);
     const candleMin = isJerusalemArea(tvLoc.lat, tvLoc.lon, tvLoc.name) ? JERUSALEM_CANDLE_MINUTES : 18;
     const hc = hebcalTime('candles', start), hh = hebcalTime('havdalah', end);
-    return {
+    const res = {
       names, start, end, shabbatDay, candleMin,
       fromHebcal: !!(hc && hh),
       candles: hc || (startSunset && roundToMinute(new Date(startSunset.getTime() - candleMin * 60000), 'down')),
       havdala: hh || roundToMinute(calcSunEventUTC(end, tvLoc.lat, tvLoc.lon, 98.5, false), 'up'),   // 8.5° (as Hebcal)
       rt: endSunset && roundToMinute(new Date(endSunset.getTime() + 72 * 60000), 'up')
     };
+    if(inside && now > (res.rt || res.havdala || now)) continue;     // it is over (after Rabbeinu Tam): the next one
+    return res;
   }
   return null;
 }
