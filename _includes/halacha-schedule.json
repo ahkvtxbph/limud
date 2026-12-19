@@ -1,35 +1,5 @@
 {
 "Halakhah Yomit":{
-"2026-12-06":{
-"ref":"Shulchan Arukh, Orach Chayim 301:37-39",
-"he":"שולחן ערוך, אורח חיים ש״א:ל״ז-ל״ט",
-"en":"Shulchan Arukh, Orach Chayim 301:37-39"
-},
-"2026-12-07":{
-"ref":"Shulchan Arukh, Orach Chayim 301:40-42",
-"he":"שולחן ערוך, אורח חיים ש״א:מ׳-מ״ב",
-"en":"Shulchan Arukh, Orach Chayim 301:40-42"
-},
-"2026-12-08":{
-"ref":"Shulchan Arukh, Orach Chayim 301:43-45",
-"he":"שולחן ערוך, אורח חיים ש״א:מ״ג-מ״ה",
-"en":"Shulchan Arukh, Orach Chayim 301:43-45"
-},
-"2026-12-09":{
-"ref":"Shulchan Arukh, Orach Chayim 301:46-48",
-"he":"שולחן ערוך, אורח חיים ש״א:מ״ו-מ״ח",
-"en":"Shulchan Arukh, Orach Chayim 301:46-48"
-},
-"2026-12-10":{
-"ref":"Shulchan Arukh, Orach Chayim 301:49-51",
-"he":"שולחן ערוך, אורח חיים ש״א:מ״ט-נ״א",
-"en":"Shulchan Arukh, Orach Chayim 301:49-51"
-},
-"2026-12-11":{
-"ref":"Shulchan Arukh, Orach Chayim 302:1-3",
-"he":"שולחן ערוך, אורח חיים ש״ב:א׳-ג׳",
-"en":"Shulchan Arukh, Orach Chayim 302:1-3"
-},
 "2026-12-12":{
 "ref":"Shulchan Arukh, Orach Chayim 302:4-6",
 "he":"שולחן ערוך, אורח חיים ש״ב:ד׳-ו׳",
@@ -639,6 +609,36 @@
 "ref":"Shulchan Arukh, Orach Chayim 326:4-6",
 "he":"שולחן ערוך, אורח חיים שכ״ו:ד׳-ו׳",
 "en":"Shulchan Arukh, Orach Chayim 326:4-6"
+},
+"2027-04-13":{
+"ref":"Shulchan Arukh, Orach Chayim 326:7-9",
+"he":"שולחן ערוך, אורח חיים שכ״ו:ז׳-ט׳",
+"en":"Shulchan Arukh, Orach Chayim 326:7-9"
+},
+"2027-04-14":{
+"ref":"Shulchan Arukh, Orach Chayim 326:10-12",
+"he":"שולחן ערוך, אורח חיים שכ״ו:י׳-י״ב",
+"en":"Shulchan Arukh, Orach Chayim 326:10-12"
+},
+"2027-04-15":{
+"ref":"Shulchan Arukh, Orach Chayim 326:13-327:2",
+"he":"שולחן ערוך, אורח חיים שכ״ו:י״ג-שכ״ז:ב׳",
+"en":"Shulchan Arukh, Orach Chayim 326:13-327:2"
+},
+"2027-04-16":{
+"ref":"Shulchan Arukh, Orach Chayim 327:3-328:1",
+"he":"שולחן ערוך, אורח חיים שכ״ז:ג׳-שכ״ח:א׳",
+"en":"Shulchan Arukh, Orach Chayim 327:3-328:1"
+},
+"2027-04-17":{
+"ref":"Shulchan Arukh, Orach Chayim 328:2-4",
+"he":"שולחן ערוך, אורח חיים שכ״ח:ב׳-ד׳",
+"en":"Shulchan Arukh, Orach Chayim 328:2-4"
+},
+"2027-04-18":{
+"ref":"Shulchan Arukh, Orach Chayim 328:5-7",
+"he":"שולחן ערוך, אורח חיים שכ״ח:ה׳-ז׳",
+"en":"Shulchan Arukh, Orach Chayim 328:5-7"
 }
 }
 }

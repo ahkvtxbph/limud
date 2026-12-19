@@ -4,30 +4,6 @@
 "lon":34.7642,
 "tzid":"Asia/Jerusalem",
 "sun":{
-"2026-12-09":[
-"2026-12-09T06:28:45+02:00",
-"2026-12-09T16:37:36+02:00"
-],
-"2026-12-10":[
-"2026-12-10T06:29:28+02:00",
-"2026-12-10T16:37:47+02:00"
-],
-"2026-12-11":[
-"2026-12-11T06:30:11+02:00",
-"2026-12-11T16:38:00+02:00"
-],
-"2026-12-12":[
-"2026-12-12T06:30:53+02:00",
-"2026-12-12T16:38:14+02:00"
-],
-"2026-12-13":[
-"2026-12-13T06:31:33+02:00",
-"2026-12-13T16:38:30+02:00"
-],
-"2026-12-14":[
-"2026-12-14T06:32:13+02:00",
-"2026-12-14T16:38:48+02:00"
-],
 "2026-12-15":[
 "2026-12-15T06:32:52+02:00",
 "2026-12-15T16:39:07+02:00"
@@ -723,68 +699,37 @@
 "2027-06-06":[
 "2027-06-06T05:35:44+03:00",
 "2027-06-06T19:43:38+03:00"
+],
+"2027-06-07":[
+"2027-06-07T05:35:36+03:00",
+"2027-06-07T19:44:07+03:00"
+],
+"2027-06-08":[
+"2027-06-08T05:35:30+03:00",
+"2027-06-08T19:44:35+03:00"
+],
+"2027-06-09":[
+"2027-06-09T05:35:26+03:00",
+"2027-06-09T19:45:02+03:00"
+],
+"2027-06-10":[
+"2027-06-10T05:35:22+03:00",
+"2027-06-10T19:45:28+03:00"
+],
+"2027-06-11":[
+"2027-06-11T05:35:20+03:00",
+"2027-06-11T19:45:54+03:00"
+],
+"2027-06-12":[
+"2027-06-12T05:35:20+03:00",
+"2027-06-12T19:46:18+03:00"
 ]
 },
 "sets":{
 "c=on&i=on&maj=on":{
-"start":"2026-12-09",
-"end":"2027-06-07",
+"start":"2026-12-15",
+"end":"2027-06-13",
 "items":[
-{
-"title":"Chanukah: 6 Candles",
-"date":"2026-12-09T16:56:00+02:00",
-"category":"holiday",
-"subcat":"major",
-"hebrew":"חנוכה: ו׳ נרות",
-"link":"https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
-"memo":"Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
-},
-{
-"title":"Chanukah: 7 Candles",
-"date":"2026-12-10T16:57:00+02:00",
-"category":"holiday",
-"subcat":"major",
-"hebrew":"חנוכה: ז׳ נרות",
-"link":"https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
-"memo":"Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
-},
-{
-"title":"Chanukah: 8 Candles",
-"date":"2026-12-11T16:18:00+02:00",
-"category":"holiday",
-"subcat":"major",
-"hebrew":"חנוכה: ח׳ נרות",
-"link":"https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
-"memo":"Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
-},
-{
-"title":"Candle lighting: 16:18",
-"date":"2026-12-11T16:18:00+02:00",
-"category":"candles",
-"title_orig":"Candle lighting",
-"hebrew":"הדלקת נרות"
-},
-{
-"title":"Chanukah: 8th Day",
-"date":"2026-12-12",
-"hdate":"2 Tevet 5787",
-"category":"holiday",
-"subcat":"major",
-"hebrew":"חנוכה: יום ח׳",
-"leyning":{
-"haftarah":"I Kings 7:40-50",
-"maftir":"Numbers 7:54-8:4"
-},
-"link":"https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
-"memo":"Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
-},
-{
-"title":"Havdalah: 17:18",
-"date":"2026-12-12T17:18:00+02:00",
-"category":"havdalah",
-"title_orig":"Havdalah",
-"hebrew":"הבדלה"
-},
 {
 "title":"Candle lighting: 16:20",
 "date":"2026-12-18T16:20:00+02:00",
@@ -1359,68 +1304,67 @@
 "category":"havdalah",
 "title_orig":"Havdalah",
 "hebrew":"הבדלה"
+},
+{
+"title":"Erev Shavuot",
+"date":"2027-06-10",
+"hdate":"5 Sivan 5787",
+"category":"holiday",
+"subcat":"major",
+"hebrew":"ערב שבועות",
+"link":"https://hebcal.com/h/shavuot-2027?i=on&us=js&um=api",
+"memo":"Festival of Weeks. Commemorates the giving of the Torah at Mount Sinai"
+},
+{
+"title":"Candle lighting: 19:25",
+"date":"2027-06-10T19:25:00+03:00",
+"category":"candles",
+"title_orig":"Candle lighting",
+"hebrew":"הדלקת נרות",
+"memo":"Erev Shavuot"
+},
+{
+"title":"Shavuot",
+"date":"2027-06-11",
+"hdate":"6 Sivan 5787",
+"category":"holiday",
+"subcat":"major",
+"yomtov":true,
+"hebrew":"שבועות",
+"leyning":{
+"1":"Exodus 19:1-19:6",
+"2":"Exodus 19:7-19:13",
+"3":"Exodus 19:14-19:19",
+"4":"Exodus 19:20-20:14",
+"5":"Exodus 20:15-20:23",
+"torah":"Exodus 19:1-20:23; Numbers 28:26-31; Ruth 1:1-4:22",
+"haftarah":"Ezekiel 1:1-28, 3:12",
+"maftir":"Numbers 28:26-28:31"
+},
+"link":"https://hebcal.com/h/shavuot-2027?i=on&us=js&um=api",
+"memo":"Festival of Weeks. Commemorates the giving of the Torah at Mount Sinai"
+},
+{
+"title":"Candle lighting: 19:25",
+"date":"2027-06-11T19:25:00+03:00",
+"category":"candles",
+"title_orig":"Candle lighting",
+"hebrew":"הדלקת נרות",
+"memo":"Shavuot"
+},
+{
+"title":"Havdalah: 20:28",
+"date":"2027-06-12T20:28:00+03:00",
+"category":"havdalah",
+"title_orig":"Havdalah",
+"hebrew":"הבדלה"
 }
 ]
 },
 "c=on&maj=on&mf=on":{
-"start":"2026-12-09",
-"end":"2027-06-07",
+"start":"2026-12-15",
+"end":"2027-06-13",
 "items":[
-{
-"title":"Chanukah: 6 Candles",
-"date":"2026-12-09T16:56:00+02:00",
-"category":"holiday",
-"subcat":"major",
-"hebrew":"חנוכה: ו׳ נרות",
-"link":"https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
-"memo":"Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
-},
-{
-"title":"Chanukah: 7 Candles",
-"date":"2026-12-10T16:57:00+02:00",
-"category":"holiday",
-"subcat":"major",
-"hebrew":"חנוכה: ז׳ נרות",
-"link":"https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
-"memo":"Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
-},
-{
-"title":"Chanukah: 8 Candles",
-"date":"2026-12-11T16:18:00+02:00",
-"category":"holiday",
-"subcat":"major",
-"hebrew":"חנוכה: ח׳ נרות",
-"link":"https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
-"memo":"Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
-},
-{
-"title":"Candle lighting: 16:18",
-"date":"2026-12-11T16:18:00+02:00",
-"category":"candles",
-"title_orig":"Candle lighting",
-"hebrew":"הדלקת נרות"
-},
-{
-"title":"Chanukah: 8th Day",
-"date":"2026-12-12",
-"hdate":"2 Tevet 5787",
-"category":"holiday",
-"subcat":"major",
-"hebrew":"חנוכה: יום ח׳",
-"leyning":{
-"haftarah":"I Kings 7:40-50",
-"maftir":"Numbers 7:54-8:4"
-},
-"link":"https://hebcal.com/h/chanukah-2026?i=on&us=js&um=api",
-"memo":"Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
-},
-{
-"title":"Havdalah: 17:18",
-"date":"2026-12-12T17:18:00+02:00",
-"category":"havdalah",
-"title_orig":"Havdalah",
-"hebrew":"הבדלה"
-},
 {
 "title":"Candle lighting: 16:20",
 "date":"2026-12-18T16:20:00+02:00",
@@ -2077,6 +2021,60 @@
 {
 "title":"Havdalah: 20:25",
 "date":"2027-06-05T20:25:00+03:00",
+"category":"havdalah",
+"title_orig":"Havdalah",
+"hebrew":"הבדלה"
+},
+{
+"title":"Erev Shavuot",
+"date":"2027-06-10",
+"hdate":"5 Sivan 5787",
+"category":"holiday",
+"subcat":"major",
+"hebrew":"ערב שבועות",
+"link":"https://hebcal.com/h/shavuot-2027?i=on&us=js&um=api",
+"memo":"Festival of Weeks. Commemorates the giving of the Torah at Mount Sinai"
+},
+{
+"title":"Candle lighting: 19:25",
+"date":"2027-06-10T19:25:00+03:00",
+"category":"candles",
+"title_orig":"Candle lighting",
+"hebrew":"הדלקת נרות",
+"memo":"Erev Shavuot"
+},
+{
+"title":"Shavuot",
+"date":"2027-06-11",
+"hdate":"6 Sivan 5787",
+"category":"holiday",
+"subcat":"major",
+"yomtov":true,
+"hebrew":"שבועות",
+"leyning":{
+"1":"Exodus 19:1-19:6",
+"2":"Exodus 19:7-19:13",
+"3":"Exodus 19:14-19:19",
+"4":"Exodus 19:20-20:14",
+"5":"Exodus 20:15-20:23",
+"torah":"Exodus 19:1-20:23; Numbers 28:26-31; Ruth 1:1-4:22",
+"haftarah":"Ezekiel 1:1-28, 3:12",
+"maftir":"Numbers 28:26-28:31"
+},
+"link":"https://hebcal.com/h/shavuot-2027?i=on&us=js&um=api",
+"memo":"Festival of Weeks. Commemorates the giving of the Torah at Mount Sinai"
+},
+{
+"title":"Candle lighting: 19:25",
+"date":"2027-06-11T19:25:00+03:00",
+"category":"candles",
+"title_orig":"Candle lighting",
+"hebrew":"הדלקת נרות",
+"memo":"Shavuot"
+},
+{
+"title":"Havdalah: 20:28",
+"date":"2027-06-12T20:28:00+03:00",
 "category":"havdalah",
 "title_orig":"Havdalah",
 "hebrew":"הבדלה"
