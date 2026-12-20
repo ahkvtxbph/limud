@@ -144,6 +144,9 @@ body.pointer .gear{opacity:.8;}
   background:var(--panel-2); border-radius:calc(var(--u) * .6); padding:calc(var(--u) * .5 * var(--fit, 1)) calc(var(--u) * 1);}
 .ptimes li .t{font-weight:700; direction:ltr; font-variant-numeric:tabular-nums;}
 .ptimes li .how{font-size:.6em; color:var(--muted); margin-inline-start:.6em;}
+.ptimes li .by{font-size:.72em; color:var(--gold); margin-inline-start:.5em;}          /* the lesson's teacher */
+.ptimes li .by::before{content:'— ';}
+.ptimes li.next .by{color:var(--now-text);}
 .ptimes li.past{opacity:.5;}
 .ptimes li .t.rel{font-size:.8em; font-weight:700; color:inherit; direction:rtl; text-align:left;}
 .ptimes li.next{background:var(--now); color:var(--now-text);}
@@ -338,6 +341,7 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
 .theme-premium .ptimes li .t{font-family:var(--serif); color:var(--gold-2);}
 .theme-premium .ptimes li.next{background:linear-gradient(90deg, rgba(217,182,107,.34), rgba(217,182,107,.12)); border-color:var(--gold); color:var(--text);}
 .theme-premium .ptimes li.next .how{color:var(--gold-2);}
+.theme-premium .ptimes li .by, .theme-premium .ptimes li.next .by{color:var(--gold-2);}
 .theme-premium .ptimes h3, .theme-premium .page-title{font-family:var(--serif); color:var(--gold);}
 .theme-premium .sh-name{text-align:center; font-family:var(--serif);}
 .theme-premium .msg{background:linear-gradient(180deg, #17355A, #0F2740); border:2px solid var(--gold-line); border-radius:calc(var(--u) * 1); box-shadow:0 calc(var(--u) * .5) calc(var(--u) * 1.4) rgba(0,0,0,.4);}
@@ -897,7 +901,7 @@ function sheetFromCsv(text){
     else if(/^חול/.test(type)) out.weekday.push({ name, value });
     else if(/^שבת/.test(type)) out.shabbat.push({ name, value, day: /ערב/.test(extra || '') ? 'ערב שבת' : 'שבת' });
     else if(/^הודע/.test(type)) out.messages.push({ title: name, text: value || '', until: extra || '' });
-    else if(/^שיעור/.test(type)) out.lessons.push({ name, value, days: extra || '' });
+    else if(/^שיעור/.test(type)) out.lessons.push(Object.assign(tvLessonSplit(name), { value, days: extra || '' }));
   });
   return out;
 }
@@ -1206,6 +1210,7 @@ function fitLists(){
 function ptimesHtml(items, now, next){
   if(next === undefined) next = items.filter(x => x.time).find(x => x.time > now);
   return items.map(x => '<li class="' + (x === next ? 'next' : (x.time && x.time <= now ? 'past' : '')) + '"><span>' + sdEsc(x.name) +
+    (x.by ? '<span class="by">' + sdEsc(x.by) + '</span>' : '') +
     (x.how ? '<span class="how">' + sdEsc(x.how) + '</span>' : '') + '</span>' +
     (x.time ? '<span class="t">' + hm(x.time) + '</span>' : '<span class="t rel">' + sdEsc(x.text || '') + '</span>') + '</li>').join('');
 }
@@ -1346,7 +1351,7 @@ function drawLessons(now, rp){
     const when = onDay && late ? addDays(now, 1) : day;
     const r = resolveTime(x.value, tvZmanim(when), rp, when);
     if(tonight && r.time && z0 && r.time < z0.sunset) return;
-    todays.push(Object.assign({ name: x.name + (tonight && late ? ' (הערב)' : '') }, r));
+    todays.push(Object.assign({ name: x.name + (tonight && late ? ' (הערב)' : ''), by: x.by }, r));
   });
   // by time; lessons given as text ("אחרי ערבית") keep their order, after the timed ones
   todays.sort((a, b) => (a.time ? 0 : 1) - (b.time ? 0 : 1) || (a.time && b.time ? a.time - b.time : 0));
@@ -1359,7 +1364,7 @@ function drawLessons(now, rp){
     const r = resolveTime(x.value, zt, rp, day);
     const fixed = /^\d{1,2}[:.]\d{2}([:.]\d{2})?$/.test(String(x.value).trim());
     const t = fixed ? x.value.trim().replace(/[.]/g, ':').replace(/^(\d{1,2}:\d{2}):\d{2}$/, '$1').replace(/^(\d):/, '0$1:') : (r.how || x.value);
-    return '<li><span>' + sdEsc(x.name) + '<span class="how">' + sdEsc(x.d.label) + '</span></span><span class="t' + (fixed ? '' : ' rel') + '">' + sdEsc(t) + '</span></li>';
+    return '<li><span>' + sdEsc(x.name) + (x.by ? '<span class="by">' + sdEsc(x.by) + '</span>' : '') + '<span class="how">' + sdEsc(x.d.label) + '</span></span><span class="t' + (fixed ? '' : ' rel') + '">' + sdEsc(t) + '</span></li>';
   }).join('') || '<li><span>אין שיעורים קבועים</span></li>';
   $('tv-ls-demo').innerHTML = sh.demo ? '<span class="demo">הדגמה</span>' : '';
   setEmpty('lessons', !lessons.length);
