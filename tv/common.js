@@ -48,6 +48,23 @@ function tvLessonSplit(cell){
 }
 function tvLessonJoin(name, by){ return String(name || '').trim() + (String(by || '').trim() ? ' | ' + String(by).trim() : ''); }
 
+/* Weekday Mincha and Maariv set by the day's times land on a round 5 minutes, also with no offset
+   ("ערבית — צאת" 17:01 → 17:05). Always to the safe side of the time it hangs on: before sunset, earlier;
+   after any other time (nightfall, Mincha Gedola, Plag …), later. With an offset they are rounded already. */
+function tvRound5(name, t, anchor){
+  if(!t || !/מנחה|ערבית|מעריב/.test(name || '')) return t;
+  const step = 5 * 60000;
+  // (the time comes rounded up to the minute, so before sunset it steps back from just under it)
+  return new Date(/^שקיע/.test(anchor || '') ? Math.floor((t - 59999) / step) * step : Math.ceil(t / step) * step);
+}
+function tvRound5Item(name, value, r){
+  const v = String(value || '').trim();
+  if(!r || !r.time || /^\d{1,2}[:.]\d{2}/.test(v)) return r;                 // a fixed hour stays as written
+  const m = v.match(/^(.+?)\s*([+-])\s*(\d+)$/);
+  if(m && +m[3]) return r;                                                   // with an offset: rounded already
+  return Object.assign({}, r, { time: tvRound5(name, r.time, m ? m[1].trim() : v) });
+}
+
 const TV_QR_DEFAULT = 'https://www.limood.org.il';
 function tvQrParse(value){
   const v = String(value == null ? '' : value).trim();

@@ -346,7 +346,7 @@ function anchorsFor(day){
   a['צאת שבת'] = roundToMinute(calcSunEventUTC(sat, lat, lon, 98.5, false), 'up');
   return a;
 }
-function previewTime(it, day){
+function previewTime(it, day, kind){
   if(it.mode === 'fixed') return it.fixed ? { ok: true, text: '' } : { ok: false, text: 'חסרה שעה' };
   if(it.mode === 'text'){
     const t = (it.text || '').trim();
@@ -360,6 +360,7 @@ function previewTime(it, day){
   let t = new Date(base.getTime() + (it.sign === '-' ? -min : min) * 60000);
   const step = 5 * 60000;
   t = min ? new Date(it.sign === '-' ? Math.floor(t / step) * step : Math.ceil(t / step) * step) : roundToMinute(t, 'up');
+  if(kind === 'weekday' && !min) t = tvRound5(it.name || '', t, ANCHORS_HE[it.anchor] || it.anchor);   // as the board shows it
   return { ok: true, text: t.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', hour12: false }) };
 }
 function previewDay(kind, it){
@@ -400,7 +401,7 @@ function itemHtml(kind, it, i, n){
     if(kind === 'lesson') body += '<input data-f="by" maxlength="60" placeholder="מעביר השיעור (לא חובה) — למשל: הרב משה כהן" value="' + esc(it.by || '') + '" style="margin-bottom:8px;">';
     if(kind === 'lesson') body += '<div class="days" data-f="days">' + DAY_BTNS.map(([l, d]) => '<button type="button" data-v="' + d + '" class="' + ((it.days || []).indexOf(d) !== -1 ? 'on' : '') + '">' + l + '</button>').join('') + '</div>';
     body += timeEditor(it, kind);
-    const pd = previewDay(kind, it), p = previewTime(it, pd.day);
+    const pd = previewDay(kind, it), p = previewTime(it, pd.day, kind);
     body += '<div class="preview' + (p.ok ? '' : ' bad') + '">' + (p.ok ? (p.label ? esc(p.label) : p.text ? pd.label + ' יוצא: <b>' + p.text + '</b>' : '') : '⚠ ' + esc(p.text)) + '</div>';
   }
   return '<div class="item" data-i="' + i + '"><div class="head">' + nameField +
@@ -472,7 +473,7 @@ document.querySelectorAll('.sec[data-kind]').forEach(sec => {
     it[f] = f === 'min' ? Math.max(0, parseInt(el.value || '0', 10) || 0) : el.value;
     // refresh only the preview line (keeps the keyboard open)
     if(kind !== 'message' && ['fixed', 'anchor', 'sign', 'min', 'text'].indexOf(f) !== -1){
-      const pv = el.closest('.item').querySelector('.preview'); const pd = previewDay(kind, it), p = previewTime(it, pd.day);
+      const pv = el.closest('.item').querySelector('.preview'); const pd = previewDay(kind, it), p = previewTime(it, pd.day, kind);
       pv.className = 'preview' + (p.ok ? '' : ' bad'); pv.innerHTML = p.ok ? (p.label ? esc(p.label) : p.text ? pd.label + ' יוצא: <b>' + p.text + '</b>' : '') : '⚠ ' + esc(p.text);
     }
     updateState();

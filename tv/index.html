@@ -1221,7 +1221,7 @@ function drawPrayerTimes(now, rp){
   const day = z0 && now >= z0.tzeit ? addDays(now, 1) : addDays(now, 0);
   const z = tvZmanim(day);
   $('tv-wk-note').textContent = (isoLocal(day) === isoLocal(now) ? 'היום' : 'מחר') + ', ' + noYearHeb(day);
-  const wkItems = sh.weekday.map(x => Object.assign({ name: x.name }, resolveTime(x.value, z, null, day)));
+  const wkItems = sh.weekday.map(x => Object.assign({ name: x.name }, tvRound5Item(x.name, x.value, resolveTime(x.value, z, null, day))));
   $('tv-wk').innerHTML = ptimesHtml(wkItems, now);
   let nextOf = [];          // the coming prayer, for the day's page (shown in the premium look)
   // Shabbat: the coming one
@@ -1254,7 +1254,7 @@ function drawPrayerTimes(now, rp){
   // (on the eve itself: the weekday list's morning prayers, then the Shabbat list)
   const eve = rp && addDays(now, 0) >= rp.start, rest = eve && rp.candles && now >= rp.candles;
   const wkAll = isoLocal(day) === isoLocal(now) ? wkItems      // after nightfall the list shows tomorrow — tonight's late prayers count too
-    : sh.weekday.map(x => Object.assign({ name: x.name }, resolveTime(x.value, z0, null, addDays(now, 0)))).concat(wkItems);
+    : sh.weekday.map(x => Object.assign({ name: x.name }, tvRound5Item(x.name, x.value, resolveTime(x.value, z0, null, addDays(now, 0))))).concat(wkItems);
   const wkNext = wkAll.filter(x => x.time && x.time > now && !/שיעור/.test(x.name) && (!eve || x.time.getHours() < 12));
   const cand = (rest ? nextOf : wkNext.concat(nextOf)).filter(x => x.time - now < 12 * 3600000);
   const np = cand.sort((a, b) => a.time - b.time)[0];
@@ -1278,7 +1278,7 @@ function tvWeekSchedule(offset){
     times: days.map((dd, i) => {
       if(dd.rest) return '';
       if(i === 5 && !/שחרית|ותיקין|נץ/.test(x.name)) return '';       // Friday: the morning only
-      const r = resolveTime(x.value, dd.z, null, dd.d);
+      const r = tvRound5Item(x.name, x.value, resolveTime(x.value, dd.z, null, dd.d));
       return r.time ? hm(r.time) : (r.text || '');
     })
   })).filter(r => r.times.some(Boolean));
