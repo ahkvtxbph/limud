@@ -339,14 +339,58 @@ function anchorsFor(day){
     'שקיעה': sunset, 'צאת': new Date(sunset.getTime() + (summer ? 18 * dayMin / 720 : 18) * 60000)
   };
   // Shabbat anchors: candle lighting on Friday, its end on Saturday
-  const fri = addDays(day, (5 - day.getDay() + 7) % 7), sat = addDays(fri, 1);
+  // (for a Saturday, the Friday before it — not the next one)
+  const fri = day.getDay() === 6 ? addDays(day, -1) : addDays(day, (5 - day.getDay() + 7) % 7), sat = addDays(fri, 1);
   const fs = calcSunEventUTC(fri, lat, lon, 90.833, false);
   const cm = isJerusalemArea(lat, lon, name) ? JERUSALEM_CANDLE_MINUTES : 18;
   a['הדלקה'] = fs && roundToMinute(new Date(fs.getTime() - cm * 60000), 'down');
   a['צאת שבת'] = roundToMinute(calcSunEventUTC(sat, lat, lon, 98.5, false), 'up');
   return a;
 }
+/* The previews are worked out by the board itself, in a hidden frame, once it is ready — the same
+   sunrise/sunset data, candle lighting and Shabbat's end the TV uses (until then: an estimate here). */
+let engine = null;
+function startEngine(){
+  if(engine || !conn.url) return;
+  const f = document.createElement('iframe');
+  f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+  f.style.cssText = 'position:fixed; left:-4000px; top:0; width:1280px; height:720px; border:0;';
+  f.src = '/tv/?snapshot=1&sheet=' + encodeURIComponent(conn.url);
+  document.body.appendChild(f);
+  engine = { f, ready: false };
+  waitFor(() => { const d = f.contentDocument, w = f.contentWindow;
+    return d && d.querySelector('#tv-sh li') && d.getElementById('tv-place').textContent.trim() && w.resolveTime && w.tvZmanim && w.tvRestPeriod; }, 30000)
+    .then(ok => { if(!ok) return; setTimeout(() => { engine.ready = true; refreshPreviews(); }, 2500); });
+}
+function enginePreview(it, day, kind){
+  if(!engine || !engine.ready || it.mode !== 'rel') return null;
+  const w = engine.f.contentWindow, d = engine.f.contentDocument;
+  if(!w || !d || d.getElementById('tv-place').textContent.trim() !== (model.settings.city || '')) return null;   // another place (not saved yet)
+  try{
+    const v = timeValue(it), z = w.tvZmanim(day);
+    let rp = null;
+    if(/^הדלק|^צאת שבת/.test(v)){
+      const fri = day.getDay() === 6 ? addDays(day, -1) : addDays(day, (5 - day.getDay() + 7) % 7);
+      rp = w.tvRestPeriod(new Date(fri.getFullYear(), fri.getMonth(), fri.getDate(), 12));
+    }
+    let r = w.resolveTime(v, z, rp, day);
+    if(kind === 'weekday') r = tvRound5Item(it.name || '', v, r);
+    if(!r || !r.time) return null;
+    return { ok: true, text: r.time.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', hour12: false }) };
+  }catch(e){ return null; }
+}
+function refreshPreviews(){
+  ['weekday', 'shabbat', 'lesson'].forEach(kind => {
+    document.querySelectorAll('.sec[data-kind="' + kind + '"] .item').forEach(el => {
+      const it = model[kind][+el.dataset.i], pv = el.querySelector('.preview'); if(!it || !pv) return;
+      const pd = previewDay(kind, it), p = previewTime(it, pd.day, kind);
+      pv.className = 'preview' + (p.ok ? '' : ' bad'); pv.innerHTML = p.ok ? (p.label ? esc(p.label) : p.text ? pd.label + ' יוצא: <b>' + p.text + '</b>' : '') : '⚠ ' + esc(p.text);
+    });
+  });
+}
 function previewTime(it, day, kind){
+  const fromBoard = enginePreview(it, day, kind);
+  if(fromBoard) return fromBoard;
   if(it.mode === 'fixed') return it.fixed ? { ok: true, text: '' } : { ok: false, text: 'חסרה שעה' };
   if(it.mode === 'text'){
     const t = (it.text || '').trim();
@@ -572,6 +616,7 @@ async function connect(url, password, remember){
     $('e-where').textContent = model.settings.city ? '· ' + model.settings.city : '';
     $('e-open').href = '/tv/?sheet=' + encodeURIComponent(conn.url);
     drawAll();
+    startEngine();
     return true;
   }catch(e){
     note('c-msg', 'לא הצלחנו להגיע לסקריפט. בדקו שהכתובת נכונה ושבפריסה נבחר "למי יש גישה: כל אחד".');
