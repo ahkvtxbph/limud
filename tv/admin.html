@@ -294,7 +294,7 @@ function fromRows(rows){
     }
     else if(/^חול/.test(type)) return void m.weekday.push(Object.assign({ name }, parseTime(value, false)));
     else if(/^שבת/.test(type)) return void m.shabbat.push(Object.assign({ name, eve: /ערב/.test(extra) }, parseTime(value, true)));
-    else if(/^שיעור/.test(type)) return void m.lesson.push(Object.assign({ name, days: parseDays(extra) }, parseTime(value, true)));
+    else if(/^שיעור/.test(type)) return void m.lesson.push(Object.assign(tvLessonSplit(name), { days: parseDays(extra) }, parseTime(value, true)));
     else if(/^הודע/.test(type)) return void m.message.push({ title: name, text: value, until: toIsoDate(extra) });
     if(type || name || value || extra) m.extra.push(r);            // anything else: kept as it is
   });
@@ -319,7 +319,7 @@ function toRows(m){
   rows.push(['הגדרה', 'פס זמני היום', m.settings.scoops === false ? 'לא' : 'כן', '']);
   m.weekday.forEach(x => rows.push(['חול', x.name, timeValue(x), '']));
   m.shabbat.forEach(x => rows.push(['שבת', x.name, timeValue(x), x.eve ? 'ערב שבת' : 'שבת']));
-  m.lesson.forEach(x => rows.push(['שיעור', x.name, timeValue(x), daysValue(x.days)]));
+  m.lesson.forEach(x => rows.push(['שיעור', tvLessonJoin(x.name, x.by), timeValue(x), daysValue(x.days)]));
   m.message.forEach(x => rows.push(['הודעה', x.title, x.text, x.until || '']));
   return rows.concat(m.extra).filter(r => r[1] || r[2]);
 }
@@ -397,6 +397,7 @@ function itemHtml(kind, it, i, n){
       '<label class="f">להציג עד (לא חובה)</label><input type="date" data-f="until" value="' + esc(it.until || '') + '">';
   }else{
     if(kind === 'shabbat') body += '<div class="seg" data-f="eve"><button type="button" data-v="1" class="' + (it.eve ? 'on' : '') + '">ערב שבת</button><button type="button" data-v="0" class="' + (!it.eve ? 'on' : '') + '">שבת</button></div>';
+    if(kind === 'lesson') body += '<input data-f="by" maxlength="60" placeholder="מעביר השיעור (לא חובה) — למשל: הרב משה כהן" value="' + esc(it.by || '') + '" style="margin-bottom:8px;">';
     if(kind === 'lesson') body += '<div class="days" data-f="days">' + DAY_BTNS.map(([l, d]) => '<button type="button" data-v="' + d + '" class="' + ((it.days || []).indexOf(d) !== -1 ? 'on' : '') + '">' + l + '</button>').join('') + '</div>';
     body += timeEditor(it, kind);
     const pd = previewDay(kind, it), p = previewTime(it, pd.day);

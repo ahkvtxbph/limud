@@ -40,6 +40,14 @@ function tvNusachParse(value){
 }
 function tvNusachHe(key){ return (TV_NUSACHIM.find(n => n[0] === key) || TV_NUSACHIM[0])[1]; }
 
+/* A lesson's teacher is kept in the same cell as its name, after " | " ("דף יומי | הרב משה כהן"),
+   so the sheet keeps its four columns (and the admin script needs no change). */
+function tvLessonSplit(cell){
+  const s = String(cell || ''), i = s.indexOf('|');
+  return i === -1 ? { name: s.trim(), by: '' } : { name: s.slice(0, i).trim(), by: s.slice(i + 1).trim() };
+}
+function tvLessonJoin(name, by){ return String(name || '').trim() + (String(by || '').trim() ? ' | ' + String(by).trim() : ''); }
+
 const TV_QR_DEFAULT = 'https://www.limood.org.il';
 function tvQrParse(value){
   const v = String(value == null ? '' : value).trim();
