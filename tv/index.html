@@ -246,11 +246,11 @@ body.theme-premium{--serif:'Frank Ruhl Libre', 'David Libre', 'Times New Roman',
 .theme-premium .place{grid-area:place; align-self:start; display:flex; align-items:center; gap:calc(var(--u) * 1.2); font-size:calc(var(--u) * 1.9); color:var(--text); margin-top:calc(var(--u) * .3);}
 .theme-premium .place::before, .theme-premium .place::after{content:''; flex:1; height:2px; background:linear-gradient(90deg, transparent, var(--gold));}
 .theme-premium .place::after{background:linear-gradient(90deg, var(--gold), transparent);}
-.theme-premium .top .labels{grid-area:labels; grid-column:auto; align-self:center; text-align:left; font-size:calc(var(--u) * 1.7); color:var(--gold-2); margin:0;}
+.theme-premium .top .labels{grid-area:labels; grid-column:labels; align-self:center; text-align:left; font-size:calc(var(--u) * 1.7); color:var(--gold-2); margin:0;}
 /* the QR code: top left, in the same column as the day's labels (which then keep to its right) */
-.theme-premium .qr{display:flex; grid-area:labels; justify-self:end; align-self:center; flex-direction:column; align-items:center; gap:calc(var(--u) * .3);}
+.theme-premium .qr{display:flex; grid-area:labels; justify-self:start; margin-inline-start:calc(var(--u) * 2); align-self:center; flex-direction:column; align-items:center; gap:calc(var(--u) * .3);}
 .theme-premium .qr[hidden]{display:none;}
-.theme-premium .qr:not([hidden]) ~ .labels, .theme-premium .top:has(.qr:not([hidden])) .labels{justify-self:start; max-width:55%; text-align:right;}
+.theme-premium .qr:not([hidden]) ~ .labels, .theme-premium .top:has(.qr:not([hidden])) .labels{justify-self:end; max-width:40%; text-align:left;}
 .theme-premium .qr-box{width:calc(var(--u) * 8.6); height:calc(var(--u) * 8.6); background:#fff; border-radius:calc(var(--u) * .5); padding:calc(var(--u) * .25);
   box-shadow:0 0 0 calc(var(--u) * .15) var(--gold), 0 calc(var(--u) * .3) calc(var(--u) * .8) rgba(0,0,0,.45);}
 .theme-premium .qr-box svg, .theme-premium .qr-box img{display:block; width:100%; height:100%; object-fit:contain;}
