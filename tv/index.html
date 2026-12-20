@@ -880,7 +880,8 @@ function sheetFromCsv(text){
   parseCsv(text).forEach(([type, name, value, extra]) => {
     if(!type || !name) return;
     if(/^הגדר/.test(type)){
-      if(/QR|קיו.?אר/i.test(name)){ if(/כיתוב|טקסט/.test(name)) out.qrCap = value; else out.qr = value; }   // "קוד QR", "כיתוב QR"
+      if(/^נוסח/.test(name)) out.nusach = value;                                  // "נוסח"
+      else if(/QR|קיו.?אר/i.test(name)){ if(/כיתוב|טקסט/.test(name)) out.qrCap = value; else out.qr = value; }   // "קוד QR", "כיתוב QR"
       else if(/עיצוב/.test(name)) out.theme = /פרימיום|חדש|premium/i.test(value) ? 'premium' : 'classic';
       else if(/^שם/.test(name)) out.shul = value;                                  // "שם בית הכנסת"
       else if(/פס זמני|סקופ|רוטר/.test(name)) out.scoops = yes(value);        // the strip ("סקופים מרוטר": its former name) — before "זמנ"
@@ -1105,7 +1106,7 @@ function drawAll(){
   // what the prayer needs now
   const pn = tvPrayerNow(now, z);
   const f = tvFacts(pn.day);
-  const g = sdDeriveFlags(f, 'ashkenaz', pn.pr);
+  const g = sdDeriveFlags(f, tvNusachParse(tvSheet && tvSheet.nusach), pn.pr);       // the synagogue's nusach (admin page)
   let pills = sdDescribe(g, pn.pr);
   if(pn.pr === 'mincha') pills = pills.filter(x => !/^(משיב|מוריד|ותן)/.test(x));
   pills = pills.filter(x => !/^אין אומרים (למנצח|מזמור לתודה)/.test(x));

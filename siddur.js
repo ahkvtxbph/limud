@@ -234,7 +234,8 @@ function sdDescribe(g, prayer){
   if(g.av9 && isMin) out.push('נחם');
   if(g.motzash && isMaariv) out.push('אתה חוננתנו · ויהי נועם');
   out.push(g.mashiv ? 'משיב הרוח ומוריד הגשם' : 'מוריד הטל');
-  out.push(g.talUmatar ? 'ותן טל ומטר לברכה' : 'ותן ברכה');
+  if(g.nusach === 'edot') out.push(g.talUmatar ? 'ברך עלינו' : 'ברכנו');          // Edot HaMizrach: the whole blessing changes
+  else out.push(g.talUmatar ? 'ותן טל ומטר לברכה' : 'ותן ברכה');
   if(isShach && g.hallel === 'full') out.push('הלל שלם');
   if(isShach && g.hallel === 'half') out.push('חצי הלל');
   if(isShach && g.hoshanot) out.push('נטילת לולב והושענות');

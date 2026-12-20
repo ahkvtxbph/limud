@@ -27,6 +27,19 @@ const TV_CITIES = (function(){
 /* ---------- QR code at the top of the board (premium look) ----------
    The sheet's row "הגדרה, קוד QR, <value>": a link (the board draws its code), an uploaded picture
    (data:image/…, kept in the cell), or "ללא" to hide it. No row: a code to the site. */
+/* The synagogue's nusach, from the sheet's row "הגדרה, נוסח, …" (the admin page) — what the prayer card says
+   (Avinu Malkenu on fasts, "ברך עלינו", Anenu in Shacharit …). No row: Ashkenaz, as before. */
+const TV_NUSACHIM = [['ashkenaz', 'אשכנז'], ['sefard', 'ספרד'], ['edot', 'עדות המזרח'], ['chabad', 'חב״ד'], ['baladi', 'תימן (בלדי)']];
+function tvNusachParse(value){
+  const v = String(value || '');
+  if(/תימ|בלדי|baladi/i.test(v)) return 'baladi';
+  if(/עדות|מזרח|edot/i.test(v)) return 'edot';
+  if(/חב.?ד|chabad/i.test(v)) return 'chabad';
+  if(/ספרד|sefard/i.test(v)) return 'sefard';
+  return 'ashkenaz';
+}
+function tvNusachHe(key){ return (TV_NUSACHIM.find(n => n[0] === key) || TV_NUSACHIM[0])[1]; }
+
 const TV_QR_DEFAULT = 'https://www.limood.org.il';
 function tvQrParse(value){
   const v = String(value == null ? '' : value).trim();
