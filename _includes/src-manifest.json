@@ -763,7 +763,7 @@
 "file":"data-arukh-10.json",
 "from":639,
 "to":697,
-"v":"dc4d500e36c3"
+"v":"514ccf77b11e"
 }
 ]
 },
@@ -24289,7 +24289,7 @@
 "file":"data-tosafot-6.json",
 "from":1,
 "to":112,
-"v":"16f49245b6e1"
+"v":"0cf3ffa4c22a"
 }
 ],
 "talmud":true
@@ -24384,7 +24384,7 @@
 "file":"data-tosafot-6.json",
 "from":1,
 "to":79,
-"v":"16f49245b6e1"
+"v":"0cf3ffa4c22a"
 }
 ],
 "talmud":true
@@ -24461,7 +24461,7 @@
 "file":"data-tosafot-6.json",
 "from":1,
 "to":61,
-"v":"16f49245b6e1"
+"v":"0cf3ffa4c22a"
 }
 ],
 "talmud":true
@@ -24540,7 +24540,7 @@
 "file":"data-tosafot-6.json",
 "from":1,
 "to":63,
-"v":"16f49245b6e1"
+"v":"0cf3ffa4c22a"
 }
 ],
 "talmud":true
@@ -31974,5 +31974,5 @@
 }
 ]
 },
-"updated":"2026-12-19"
+"updated":"2026-12-26"
 }
