@@ -2,8 +2,8 @@
 "note":"נוצר אוטומטית מ־Hebcal.com (CC BY 4.0) — לא לערוך ידנית",
 "sets":{
 "maj=on&mf=on&min=on&mod=on&nx=on":{
-"start":"2026-11-14",
-"end":"2028-01-23",
+"start":"2026-11-21",
+"end":"2028-01-30",
 "items":[
 {
 "title":"Chanukah: 1 Candle",
@@ -1469,12 +1469,26 @@
 },
 "link":"https://hebcal.com/h/asara-btevet-20280109?us=js&um=api",
 "memo":"Fast commemorating the siege of Jerusalem"
+},
+{
+"title":"Rosh Chodesh Sh’vat",
+"date":"2028-01-29",
+"hdate":"1 Sh'vat 5788",
+"category":"roshchodesh",
+"title_orig":"Rosh Chodesh Sh'vat",
+"hebrew":"ראש חודש שבט",
+"leyning":{
+"haftarah":"Isaiah 66:1-24",
+"maftir":"Numbers 28:9-28:15"
+},
+"link":"https://hebcal.com/h/rosh-chodesh-shvat-2028?us=js&um=api",
+"memo":"Start of month of Sh’vat on the Hebrew calendar. שְׁבָט (transliterated Sh’vat or Shevat) is the 5th month of the civil Hebrew year and the 11th month of the biblical Hebrew year. It has 30 days and corresponds to January or February on the Gregorian calendar. רֹאשׁ חוֹדֶשׁ, transliterated Rosh Chodesh or Rosh Hodesh, is a minor holiday that occurs at the beginning of every month in the Hebrew calendar. It is marked by the birth of a new moon"
 }
 ]
 },
 "maj=on&min=on&mod=on&nx=on":{
-"start":"2026-11-14",
-"end":"2028-01-23",
+"start":"2026-11-21",
+"end":"2028-01-30",
 "items":[
 {
 "title":"Chanukah: 1 Candle",
@@ -2846,23 +2860,27 @@
 },
 "link":"https://hebcal.com/h/chanukah-2027?us=js&um=api",
 "memo":"Hanukkah, the Jewish festival of rededication. Also known as the Festival of Lights, the eight-day festival is observed by lighting the candles of a hanukkiah (menorah)"
+},
+{
+"title":"Rosh Chodesh Sh’vat",
+"date":"2028-01-29",
+"hdate":"1 Sh'vat 5788",
+"category":"roshchodesh",
+"title_orig":"Rosh Chodesh Sh'vat",
+"hebrew":"ראש חודש שבט",
+"leyning":{
+"haftarah":"Isaiah 66:1-24",
+"maftir":"Numbers 28:9-28:15"
+},
+"link":"https://hebcal.com/h/rosh-chodesh-shvat-2028?us=js&um=api",
+"memo":"Start of month of Sh’vat on the Hebrew calendar. שְׁבָט (transliterated Sh’vat or Shevat) is the 5th month of the civil Hebrew year and the 11th month of the biblical Hebrew year. It has 30 days and corresponds to January or February on the Gregorian calendar. רֹאשׁ חוֹדֶשׁ, transliterated Rosh Chodesh or Rosh Hodesh, is a minor holiday that occurs at the beginning of every month in the Hebrew calendar. It is marked by the birth of a new moon"
 }
 ]
 },
 "i=on&maj=on&min=on&mod=on&nx=on":{
-"start":"2026-11-14",
-"end":"2028-01-23",
+"start":"2026-11-21",
+"end":"2028-01-30",
 "items":[
-{
-"title":"Ben-Gurion Day",
-"date":"2026-11-16",
-"hdate":"6 Kislev 5787",
-"category":"holiday",
-"subcat":"modern",
-"hebrew":"יום בן־גוריון",
-"link":"https://hebcal.com/h/ben-gurion-day-2026?i=on&us=js&um=api",
-"memo":"Commemorates the life and vision of Israel’s first Prime Minister David Ben-Gurion"
-},
 {
 "title":"Chanukah: 1 Candle",
 "date":"2026-12-04",
@@ -4246,21 +4264,27 @@
 "hebrew":"יום השפה העברית",
 "link":"https://hebcal.com/h/hebrew-language-day-2028?i=on&us=js&um=api",
 "memo":"Promotes the Hebrew language in Israel and around the world. Occurs on the birthday of Eliezer Ben Yehuda, the father of modern spoken Hebrew"
+},
+{
+"title":"Rosh Chodesh Sh’vat",
+"date":"2028-01-29",
+"hdate":"1 Sh'vat 5788",
+"category":"roshchodesh",
+"title_orig":"Rosh Chodesh Sh'vat",
+"hebrew":"ראש חודש שבט",
+"leyning":{
+"haftarah":"Isaiah 66:1-24",
+"maftir":"Numbers 28:9-28:15"
+},
+"link":"https://hebcal.com/h/rosh-chodesh-shvat-2028?i=on&us=js&um=api",
+"memo":"Start of month of Sh’vat on the Hebrew calendar. שְׁבָט (transliterated Sh’vat or Shevat) is the 5th month of the civil Hebrew year and the 11th month of the biblical Hebrew year. It has 30 days and corresponds to January or February on the Gregorian calendar. רֹאשׁ חוֹדֶשׁ, transliterated Rosh Chodesh or Rosh Hodesh, is a minor holiday that occurs at the beginning of every month in the Hebrew calendar. It is marked by the birth of a new moon"
 }
 ]
 },
 "leyning=off&maj=on&s=on":{
-"start":"2026-11-14",
-"end":"2028-01-23",
+"start":"2026-11-21",
+"end":"2028-01-30",
 "items":[
-{
-"title":"Parashat Toldot",
-"date":"2026-11-14",
-"hdate":"4 Kislev 5787",
-"category":"parashat",
-"hebrew":"פרשת תולדות",
-"link":"https://hebcal.com/s/5787/6?us=js&um=api"
-},
 {
 "title":"Parashat Vayetzei",
 "date":"2026-11-21",
@@ -5233,21 +5257,21 @@
 "category":"parashat",
 "hebrew":"פרשת שמות",
 "link":"https://hebcal.com/s/5788/13?us=js&um=api"
+},
+{
+"title":"Parashat Vaera",
+"date":"2028-01-29",
+"hdate":"1 Sh'vat 5788",
+"category":"parashat",
+"hebrew":"פרשת וארא",
+"link":"https://hebcal.com/s/5788/14?us=js&um=api"
 }
 ]
 },
 "i=on&leyning=off&maj=on&s=on":{
-"start":"2026-11-14",
-"end":"2028-01-23",
+"start":"2026-11-21",
+"end":"2028-01-30",
 "items":[
-{
-"title":"Parashat Toldot",
-"date":"2026-11-14",
-"hdate":"4 Kislev 5787",
-"category":"parashat",
-"hebrew":"פרשת תולדות",
-"link":"https://hebcal.com/s/5787i/6?us=js&um=api"
-},
 {
 "title":"Parashat Vayetzei",
 "date":"2026-11-21",
@@ -6195,6 +6219,14 @@
 "category":"parashat",
 "hebrew":"פרשת שמות",
 "link":"https://hebcal.com/s/5788i/13?us=js&um=api"
+},
+{
+"title":"Parashat Vaera",
+"date":"2028-01-29",
+"hdate":"1 Sh'vat 5788",
+"category":"parashat",
+"hebrew":"פרשת וארא",
+"link":"https://hebcal.com/s/5788i/14?us=js&um=api"
 }
 ]
 }
