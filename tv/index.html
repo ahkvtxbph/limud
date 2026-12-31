@@ -1203,7 +1203,8 @@ function fitLists(){
   document.querySelectorAll('.page.main .panel, .page.one .panel').forEach(panel => {
     const page = panel.closest('.page'), wasOn = page.classList.contains('on');
     if(!wasOn){ page.style.visibility = 'hidden'; page.classList.add('on'); }
-    const fits = k => { panel.style.setProperty('--fit', k.toFixed(3)); return panel.scrollHeight <= panel.clientHeight + 1; };
+    const wide = [...panel.querySelectorAll('.nextp, .now')];        // big words and hours must also fit their width
+    const fits = k => { panel.style.setProperty('--fit', k.toFixed(3)); return panel.scrollHeight <= panel.clientHeight + 1 && wide.every(e => e.scrollWidth <= e.clientWidth + 1); };
     let lo = 0.55, hi = 2.2;
     if(fits(hi)) lo = hi;
     else for(let i = 0; i < 9; i++){ const mid = (lo + hi) / 2; if(fits(mid)) lo = mid; else hi = mid; }
