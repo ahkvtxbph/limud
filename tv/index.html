@@ -602,6 +602,24 @@ async function tvResolveLocation(){
 function tvIsIsrael(){ return isLikelyIsrael(tvLoc.lat, tvLoc.lon); }
 function tvTz(){ return tvIsIsrael() ? 'Asia/Jerusalem' : undefined; }
 function hm(d){ return d ? fmtZmanTime(d, tvTz()) : '—'; }
+/* A TV whose own clock is set to another time zone (GMT, say) still shows Israel's times: a fixed hour
+   ("ערבית 20:45") is 20:45 in Israel on that day, and "what hour is it" is asked in Israel's time. */
+function tvZoneParts(t, tz){
+  const p = {}; new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' })
+    .formatToParts(t).forEach(x => { p[x.type] = +x.value; });
+  return p;
+}
+function tvWallTime(day, h, m){
+  const tz = tvTz();
+  if(!tz) return new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m);
+  try{
+    const d = tvZoneParts(day, tz), want = Date.UTC(d.year, d.month - 1, d.day, h, m);
+    let t = want;
+    for(let i = 0; i < 2; i++){ const q = tvZoneParts(new Date(t), tz); t += want - Date.UTC(q.year, q.month - 1, q.day, q.hour % 24, q.minute); }
+    return new Date(t);
+  }catch(e){ return new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m); }
+}
+function tvHour(t){ const tz = tvTz(); if(!tz) return t.getHours(); try{ return tvZoneParts(t, tz).hour % 24; }catch(e){ return t.getHours(); } }
 
 /* ---------- sun times (same rules as the site's זמני היום page) ---------- */
 // Hebcal's sunrise and sunset for the city (the site's copy, 180 days ahead), kept on the device too
@@ -796,7 +814,7 @@ function shabbatSpecial(rp, now){
 /* ---------- which prayer now, and what it needs ---------- */
 function tvPrayerNow(now, z){
   if(z && now >= z.sunset) return { pr: 'maariv', day: addDays(now, 1) };
-  if(z && now < z.alot && now.getHours() < 4) return { pr: 'maariv', day: addDays(now, 0) };
+  if(z && now < z.alot && tvHour(now) < 4) return { pr: 'maariv', day: addDays(now, 0) };
   if(z && now >= z.chatzot) return { pr: 'mincha', day: addDays(now, 0) };
   return { pr: 'shacharit', day: addDays(now, 0) };
 }
@@ -810,8 +828,8 @@ function tvLevanaLines(now, pr){
   const by = k => ev.find(x => x.kind === k), soon = t => t && t > now && t - now < 36 * 3600000;
   const when = t => {
     const d0 = addDays(now, 0), dt = addDays(t, 0), days = Math.round((dt - d0) / 86400000);
-    const night = t.getHours() >= 17 || t.getHours() < 7;
-    const word = days === 0 ? (night && t.getHours() >= 17 ? 'הערב' : 'היום') : days === 1 && t.getHours() < 7 ? 'הלילה' : days === 1 ? 'מחר' : 'ביום ' + WEEKDAY_NAMES[t.getDay()];
+    const th = tvHour(t), night = th >= 17 || th < 7;
+    const word = days === 0 ? (night && th >= 17 ? 'הערב' : 'היום') : days === 1 && th < 7 ? 'הלילה' : days === 1 ? 'מחר' : 'ביום ' + WEEKDAY_NAMES[t.getDay()];
     return word + ' ' + hm(t);
   };
   const part = (label, t) => soon(t) ? '<span>' + label + ' — ' + when(t) + '</span>' : '';    // each kept on one line
@@ -930,7 +948,7 @@ async function loadSheet(){
 function resolveTime(value, z, rp, day){
   const v = String(value || '').replace(/\s+/g, ' ').trim();
   let m = v.match(/^(\d{1,2})[:.](\d{2})(?:[:.]\d{2})?$/);
-  if(m) return { time: new Date(day.getFullYear(), day.getMonth(), day.getDate(), +m[1], +m[2]), how: '' };
+  if(m) return { time: tvWallTime(day, +m[1], +m[2]), how: '' };
   m = v.match(/^(.+?)\s*([+-])\s*(\d+)$/) || [null, v, '+', '0'];
   const anchor = m[1].trim(), sign = m[2], min = +m[3];
   let base = null;
@@ -1255,7 +1273,7 @@ function drawPrayerTimes(now, rp){
   const eve = rp && addDays(now, 0) >= rp.start, rest = eve && rp.candles && now >= rp.candles;
   const wkAll = isoLocal(day) === isoLocal(now) ? wkItems      // after nightfall the list shows tomorrow — tonight's late prayers count too
     : sh.weekday.map(x => Object.assign({ name: x.name }, tvRound5Item(x.name, x.value, resolveTime(x.value, z0, null, addDays(now, 0))))).concat(wkItems);
-  const wkNext = wkAll.filter(x => x.time && x.time > now && !/שיעור/.test(x.name) && (!eve || x.time.getHours() < 12));
+  const wkNext = wkAll.filter(x => x.time && x.time > now && !/שיעור/.test(x.name) && (!eve || tvHour(x.time) < 12));
   const cand = (rest ? nextOf : wkNext.concat(nextOf)).filter(x => x.time - now < 12 * 3600000);
   const np = cand.sort((a, b) => a.time - b.time)[0];
   $('tv-next-prayer').closest('.panel').classList.toggle('has-next', !!np);
