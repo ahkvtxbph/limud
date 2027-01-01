@@ -171,6 +171,9 @@ code{background:var(--tint); padding:1px 5px; border-radius:4px; font-size:14px;
       </div>
       <label class="f" for="s-city">עיר (לחישוב הזמנים)</label>
       <select id="s-city"></select>
+      <label class="f" for="s-place">שם המקום שמוצג בלוח</label>
+      <input id="s-place" type="text" maxlength="40">
+      <p class="muted" style="margin:4px 0 0;">כברירת מחדל — שם העיר שנבחרה. אפשר לשנות (למשל שם היישוב או השכונה); הזמנים עדיין מחושבים לפי העיר.</p>
       <label class="f">דפים שמוצגים בטלוויזיה</label>
       <div class="toggles" id="s-pages"></div>
       <label class="f">פס זמני היום בתחתית המסך</label>
@@ -284,6 +287,7 @@ function fromRows(rows){
       if(/עיצוב/.test(name)){ m.settings.theme = /פרימיום|חדש|premium/i.test(value) ? 'premium' : 'classic'; return; }
       if(/QR|קיו.?אר/i.test(name)){ if(/כיתוב|טקסט/.test(name)) m.settings.qrCap = value; else m.settings.qr = value; return; }
       if(/^נוסח/.test(name)){ m.settings.nusach = tvNusachParse(value); return; }
+      if(/^שם (ה)?מקום/.test(name)){ m.settings.place = value; return; }        // "שם המקום": the place as the board shows it
       if(/^שם/.test(name)){ m.settings.shul = value; return; }                     // "שם בית הכנסת"
       if(/^עיר|^מיקום/.test(name)){ m.settings.city = value; return; }
       if(/החלפה/.test(name)){ m.settings.rotate = value; return; }
@@ -311,6 +315,7 @@ function toRows(m){
   if(m.settings.shul) rows.push(['הגדרה', 'שם בית הכנסת', m.settings.shul, '']);
   rows.push(['הגדרה', 'נוסח', tvNusachHe(m.settings.nusach), '']);
   if(m.settings.city) rows.push(['הגדרה', 'עיר', m.settings.city, '']);
+  if(m.settings.place && m.settings.place !== m.settings.city) rows.push(['הגדרה', 'שם המקום', m.settings.place, '']);
   if(m.settings.qr) rows.push(['הגדרה', 'קוד QR', m.settings.qr, '']);
   if(m.settings.qrCap != null) rows.push(['הגדרה', 'כיתוב QR', m.settings.qrCap, '']);
   rows.push(['הגדרה', 'עיצוב', m.settings.theme === 'premium' ? 'פרימיום' : 'קלאסי', '']);
@@ -365,7 +370,7 @@ function startEngine(){
 function enginePreview(it, day, kind){
   if(!engine || !engine.ready || it.mode !== 'rel') return null;
   const w = engine.f.contentWindow, d = engine.f.contentDocument;
-  if(!w || !d || d.getElementById('tv-place').textContent.trim() !== (model.settings.city || '')) return null;   // another place (not saved yet)
+  if(!w || !d || (d.getElementById('tv-place').dataset.city || '') !== (model.settings.city || '')) return null;   // another place (not saved yet)
   try{
     const v = timeValue(it), z = w.tvZmanim(day);
     let rp = null;
@@ -464,6 +469,7 @@ function drawSettings(){
   $('s-pages').innerHTML = PAGES.map(p => '<label><input type="checkbox" data-page="' + p.key + '"' + (model.settings.pages[p.key] !== false ? ' checked' : '') + '> ' + p.he + '</label>').join('');
   $('s-scoops').checked = model.settings.scoops !== false;
   $('s-shul').value = model.settings.shul || '';
+  drawPlace();
   $('s-nusach').value = model.settings.nusach || 'ashkenaz';
   drawQrSettings();
   $('s-theme').value = model.settings.theme === 'premium' ? 'premium' : 'classic';
@@ -525,7 +531,15 @@ document.querySelectorAll('.sec[data-kind]').forEach(sec => {
   list.addEventListener('change', e => { if(e.target.tagName === 'SELECT'){ drawList(kind); updateState(); } });
 });
 function confirmDelete(it){ const n = it.name || it.title; return !n || window.confirm('למחוק את "' + n + '"?'); }
-$('s-city').addEventListener('change', () => { model.settings.city = $('s-city').value; ['weekday', 'shabbat', 'lesson'].forEach(drawList); updateState(); });
+function drawPlace(){
+  const city = model.settings.city || '';
+  $('s-place').value = model.settings.place || city;
+  $('s-place').placeholder = city || 'שם העיר שנבחרה בטלוויזיה';
+}
+$('s-place').addEventListener('input', () => { model.settings.place = $('s-place').value.trim(); updateState(); });
+$('s-city').addEventListener('change', () => {
+  if(!model.settings.place || model.settings.place === model.settings.city) model.settings.place = '';   // it followed the city: it still does
+  model.settings.city = $('s-city').value; drawPlace(); ['weekday', 'shabbat', 'lesson'].forEach(drawList); updateState(); });
 /* QR code: a link (the code is made from it), or an uploaded picture of a ready code, or hidden */
 function drawQrSettings(){
   const q = tvQrParse(model.settings.qr);
