@@ -599,6 +599,8 @@ async function tvResolveLocation(){
   }catch(e){}
   return TV_CITIES[0];
 }
+/* the place as the board shows it: the sheet's "שם המקום", or the city's name */
+function tvPlaceName(){ return (tvSheet && tvSheet.place) || tvLoc.name; }
 function tvIsIsrael(){ return isLikelyIsrael(tvLoc.lat, tvLoc.lon); }
 function tvTz(){ return tvIsIsrael() ? 'Asia/Jerusalem' : undefined; }
 function hm(d){ return d ? fmtZmanTime(d, tvTz()) : '—'; }
@@ -905,6 +907,7 @@ function sheetFromCsv(text){
       if(/^נוסח/.test(name)) out.nusach = value;                                  // "נוסח"
       else if(/QR|קיו.?אר/i.test(name)){ if(/כיתוב|טקסט/.test(name)) out.qrCap = value; else out.qr = value; }   // "קוד QR", "כיתוב QR"
       else if(/עיצוב/.test(name)) out.theme = /פרימיום|חדש|premium/i.test(value) ? 'premium' : 'classic';
+      else if(/^שם (ה)?מקום/.test(name)) out.place = value;                       // "שם המקום": the place's name as shown
       else if(/^שם/.test(name)) out.shul = value;                                  // "שם בית הכנסת"
       else if(/פס זמני|סקופ|רוטר/.test(name)) out.scoops = yes(value);        // the strip ("סקופים מרוטר": its former name) — before "זמנ"
       else if(/בתפיל/.test(name)) return;                                     // "דף היום בתפילה": a page that is no more — not "דף תפילות"
@@ -998,7 +1001,7 @@ function drawScoops(now){
   const next = zs ? zs.list.find(x => x.time > now) : null;
   const items = zs ? zs.list.map(x => '<span class="it' + (x === next ? ' next' : (x.time <= now ? ' past' : '')) + '">' + x.label + '<b>' + hm(x.time) + '</b></span>')
                    : ['<span class="it">אין זמנים למיקום זה</span>'];
-  const label = (tomorrow ? 'זמני מחר' : 'זמני היום') + ' · ' + tvLoc.name;
+  const label = (tomorrow ? 'זמני מחר' : 'זמני היום') + ' · ' + tvPlaceName();
   const sig = label + items.join('') + window.innerWidth;
   if(sig === tvTickerSig) return;                            // the same: let it keep running smoothly
   tvTickerSig = sig;
@@ -1078,7 +1081,7 @@ function applyTheme(){
     tvFontWait = true;
     document.fonts.ready.then(() => { fitWidth($('tv-heb')); fitLists(); });
   }
-  $('tv-shul').textContent = (tvSheet && tvSheet.shul) || 'לוח זמנים · ' + tvLoc.name;
+  $('tv-shul').textContent = (tvSheet && tvSheet.shul) || 'לוח זמנים · ' + tvPlaceName();
   drawQr();
   // the running strip: inside the premium frame, or on its own in the classic look
   const tk = $('tv-ticker'), zs = $('tv-zstrip'), inZs = tk.parentNode === zs;
@@ -1123,7 +1126,7 @@ function drawAll(){
 
   const par = tvParasha && tvParasha.days && tvParasha.days[isoLocal(hebDay)];
   $('tv-parasha').innerHTML = par && par.length ? '<span>' + sdEsc('פרשת ' + par.join('–')) + '</span>' : '';
-  $('tv-place').textContent = tvLoc.name;
+  $('tv-place').textContent = tvPlaceName(); $('tv-place').dataset.city = tvLoc.name;
 
   // what the prayer needs now
   const pn = tvPrayerNow(now, z);
@@ -1144,7 +1147,7 @@ function drawAll(){
   const rp = tvRestPeriod(now);
   if(rp){
     const onlyShabbat = rp.names.length === 1 && rp.names[0] === 'שבת';
-    $('tv-shabbat-title').innerHTML = (onlyShabbat ? 'שבת' : 'שבת ומועד') + ' <small>' + sdEsc(tvLoc.name) + '</small>';
+    $('tv-shabbat-title').innerHTML = (onlyShabbat ? 'שבת' : 'שבת ומועד') + ' <small>' + sdEsc(tvPlaceName()) + '</small>';
     let shPar = null;
     if(rp.shabbatDay){ const p = tvParasha && tvParasha.days && tvParasha.days[isoLocal(rp.shabbatDay)]; if(p && p.length) shPar = p; }
     $('tv-shabbat-name').textContent = rp.names.join(' · ') + (onlyShabbat && shPar ? ' — פרשת ' + shPar.join('–') : '');
@@ -1328,7 +1331,7 @@ function tvWeekSchedule(offset){
     };
   }
   return {
-    place: tvLoc.name,
+    place: tvPlaceName(),
     title: offset ? 'השבוע הבא' : 'השבוע',
     range: days[0].heb + ' – ' + (shabbat ? noYearHeb(addDays(sun, 6)) : days[5].heb),
     gregRange: days[0].greg + ' – ' + addDays(sun, 6).getDate() + '.' + (addDays(sun, 6).getMonth() + 1) + '.' + addDays(sun, 6).getFullYear(),
